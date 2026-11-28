@@ -1,0 +1,37 @@
+---
+title: "Where does a child-prose cabinet sit?"
+accTitle: "Child-prose cabinet stack placement"
+accDescr: "On area and project cards the new Prose cabinet sits with the other child catalogs. On prose cards it sits above Outline. Empty membership omits it."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 18
+    wrappingWidth: 220
+---
+flowchart LR
+  subgraph AREA["Area or project card"]
+    direction TB
+    A1["`**Areas**`"]
+    A2["`**Projects**`"]
+    A3["`**Notebooks**`"]
+    A4["`**Albums**`"]
+    A5["`**Prose**`"]
+    A6["`**Properties**`"]
+    A1 --> A2 --> A3 --> A4 --> A5 --> A6
+  end
+  subgraph PROSE["Prose card"]
+    direction TB
+    P1["`**Prose**`"]
+    P2["`**Outline**`"]
+    P3["`**Properties**`"]
+    P1 --> P2 --> P3
+  end
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class A5,P1 focus
+  class A1,A2,A3,A4,P2 outcome
+  class A6,P3 muted
+  style AREA fill:none,stroke:#3B78C2
+  style PROSE fill:none,stroke:#2E7D4F
