@@ -1,0 +1,36 @@
+---
+title: "Who computes Gap Time, and who only paints it?"
+accTitle: "Gap Time data flow"
+accDescr: "One day-span engine in bob-cli reads the daily ledger and feeds the x= timeline, stats and periods, the capture agenda, and an optional pomodoro status token; Obsidian strips, the capture idle view, and the menu bar only render."
+config:
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 10
+    wrappingWidth: 150
+---
+flowchart LR
+  ENGINE["`**day_span engine**<br/>reads ledger`"]
+  subgraph BOB["bob-cli owns every fact"]
+    direction TB
+    TL["`**x=~n timeline**<br/>same gap edges`"]
+    STATS["`**bob stats, periods**<br/>gaps, coverage`"]
+    AGENDA["`**capture-pomodoros**<br/>agenda JSON`"]
+    POM["`**bob pomodoro**<br/>gap token`"]
+  end
+  STRIP["`**Strips, Stats Dash**`"]
+  MAC["`**Capture idle view**`"]
+  HS["`**Menu bar**`"]
+  ENGINE --> TL
+  ENGINE --> STATS
+  ENGINE --> AGENDA
+  ENGINE -.->|"optional"| POM
+  STATS --> STRIP
+  AGENDA --> MAC
+  POM -.-> HS
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef proposed stroke-dasharray:5 3
+  class ENGINE,TL,STATS,AGENDA,POM focus
+  class POM proposed
+  class STRIP,MAC,HS outcome
+  style BOB fill:none,stroke:#3B78C2

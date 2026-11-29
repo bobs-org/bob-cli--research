@@ -1,0 +1,19 @@
+---
+title: "When does time after a Pomodoro become Gap Time?"
+accTitle: "Open gap lifecycle"
+accDescr: "Time after a session ends is an open gap. A later session start settles it into gap time; the day ending first turns it into after-hours time, which is never counted. A fill turns gap time into tracked time."
+config:
+  state:
+    nodeSpacing: 30
+---
+stateDiagram-v2
+  state "Open gap<br/>live, provisional, shown apart" as OPEN
+  state "Settled gap<br/>counts as Gap Time" as GAP
+  state "After hours<br/>outside the span, never counted" as AFTER
+  state "Tracked<br/>worked or off-clock session" as TRACKED
+  [*] --> OPEN : a session closes
+  OPEN --> TRACKED : x=~ records the tail
+  OPEN --> GAP : the next session starts
+  OPEN --> AFTER : the day ends first
+  GAP --> TRACKED : an x= fill covers it
+  TRACKED --> [*]
