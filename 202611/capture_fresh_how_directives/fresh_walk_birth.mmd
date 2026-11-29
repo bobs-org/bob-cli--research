@@ -1,0 +1,26 @@
+---
+title: "Does this new task walk in morning review today?"
+accTitle: "Capture birth gestures and the morning GTD walk"
+accDescr: "A new task walks in NEW only when it is Ready and unstamped. Percent-f0 confirms Ready into the pool. Percent-f, schedule, priority, and snooze skip today's walk."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 18
+    wrappingWidth: 220
+---
+flowchart TD
+  Q1{{"`**Ready and unstamped?**`"}}
+  Q2{{"`**Ready and stamped?**`"}}
+  NEW["`**NEW today**<br/>bare capture`"]
+  READY["`**READY pool**<br/>%f0`"]
+  SKIP["`**Skip today's walk**<br/>%f %s %p %z`"]
+  Q1 -->|Yes| NEW
+  Q1 -->|No| Q2
+  Q2 -->|Yes| READY
+  Q2 -->|No| SKIP
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class Q1,Q2 decision
+  class NEW focus
+  class READY,SKIP outcome

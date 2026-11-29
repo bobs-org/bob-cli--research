@@ -1,0 +1,35 @@
+---
+title: "Where should schedule, snooze, and priority live?"
+accTitle: "Percent how-family before and after"
+accDescr: "Today percent owns clip, note, template, and listen at item edges, while schedule, priority, and snooze sit in the terminal region. The proposal moves those three into the percent family and keeps the old spellings as silent aliases."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 28
+    wrappingWidth: 240
+---
+flowchart LR
+  subgraph NOW["Today"]
+    direction TB
+    PCT["`**Percent edge**<br/>%c %n %t %l`"]
+    END["`**Line end**<br/>s: $ z:`"]
+  end
+  subgraph NEXT["Proposed"]
+    direction TB
+    HOW["`**Percent how**<br/>%c %n %t %l<br/>%f %s %z %p`"]
+    ALIAS["`**Silent aliases**<br/>s: $ z:`"]
+  end
+  PCT -->|"keep letters"| HOW
+  END -.->|"join the family"| HOW
+  END -->|"still type"| ALIAS
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class PCT,END focus
+  class HOW outcome
+  class ALIAS muted
+  class HOW proposed
+  class ALIAS proposed
+  style NOW fill:none,stroke:#3B78C2
+  style NEXT fill:none,stroke:#2E7D4F
