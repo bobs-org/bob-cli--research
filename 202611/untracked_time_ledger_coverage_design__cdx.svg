@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="1130" viewBox="0 0 1360 1130" role="img" aria-labelledby="title desc">
+<title id="title">Untracked time across Bob: proposed visual design</title><desc id="desc">A daily note and capture panel separate thirty minutes of gaps between recorded sessions from an eighteen-minute provisional tail. A weekly note shows daily coverage bars; Stats shows trends and a gap repair list. Synthetic examples, not shipped UI.</desc>
+<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#32363d"/><circle cx="3" cy="3" r="1" fill="#b6bbc5"/></pattern><pattern id="tail" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#3e3529"/><circle cx="3" cy="3" r="1" fill="#e0b97c"/></pattern></defs>
+<style>text{font-family:Inter,system-ui,sans-serif;fill:#edf0f5}.muted{fill:#a4aebb}.label{fill:#a4aebb;font-size:12px;letter-spacing:1.4px}.title{font-size:23px;font-weight:600}.body{font-size:15px}.small{font-size:13px}.num{font-variant-numeric:tabular-nums}.accent{fill:#9ccfc0}.warm{fill:#e7c68f}.line{stroke:#353d48;stroke-width:1}</style>
+<rect width="1360" height="1130" fill="#10151c"/>
+<text x="48" y="53" class="label">BOB / INDEPENDENT DESIGN RESEARCH / CDX</text>
+<text x="48" y="101" font-size="35" font-weight="650">See the spaces in your day.</text>
+<text x="48" y="133" class="body muted">Recorded time stays visible. Gaps stay honest. A live tail is always provisional.</text>
+<rect x="40" y="172" width="766" height="430" rx="18" fill="#1b232e" stroke="#303b49"/>
+<text x="66" y="205" class="label">DAILY NOTE · TIME COVERAGE</text><text x="66" y="248" class="title">30m untracked</text>
+<text x="66" y="277" class="body muted">85% covered · 09:00–12:20 · 2 gaps</text>
+<rect x="595" y="221" width="185" height="33" rx="16" fill="#393328"/>
+<text x="609" y="242" class="small warm">+18m since last session</text>
+<text x="66" y="328" class="small muted">09:00</text><text x="361" text-anchor="middle" y="328" class="small muted">10:30</text><text x="721" text-anchor="middle" y="328" class="small muted">12:20</text><text x="780" text-anchor="end" y="328" class="small warm">now</text>
+<rect x="66" y="342" width="714" height="34" rx="6" fill="#121922"/>
+<rect x="66" y="342" width="164" height="34" rx="4" fill="#679a8a"/>
+<rect x="230" y="342" width="33" height="34" fill="url(#dots)"/>
+<rect x="265" y="344" width="94" height="30" rx="4" fill="#2a3540" stroke="#9caebb" stroke-dasharray="5 3"/>
+<rect x="361" y="342" width="164" height="34" fill="#679a8a"/>
+<rect x="525" y="342" width="65" height="34" fill="url(#dots)"/>
+<rect x="590" y="342" width="131" height="34" fill="#679a8a"/>
+<rect x="721" y="342" width="59" height="34" rx="4" fill="url(#tail)"/>
+<path d="M721 333v53" stroke="#d2d8e1" stroke-width="1"/>
+<text x="66" y="407" class="small muted">Filled: recorded work</text><text x="253" y="407" class="small muted">Dashed: off-clock</text><text x="430" y="407" class="small muted">Dotted: untracked</text>
+<path d="M66 431H780" class="line"/>
+<text x="66" y="466" class="body">09:50–10:00</text><text x="229" y="466" class="body muted">10m · between sessions</text><text x="679" y="466" class="body accent">Record…</text>
+<text x="66" y="505" class="body">11:20–11:40</text><text x="229" y="505" class="body muted">20m · between sessions</text><text x="679" y="505" class="body accent">Record…</text>
+<text x="66" y="560" class="small muted">The live tail joins the daily total only when a later session bounds it.</text>
+<rect x="830" y="172" width="490" height="430" rx="18" fill="#22262d" stroke="#3b4049"/>
+<text x="856" y="205" class="label">CAPTURE PANEL · EMPTY DRAFT</text>
+<rect x="856" y="223" width="438" height="44" rx="10" fill="#151a22"/><text x="871" y="251" class="body muted">Capture anything…</text>
+<text x="856" y="307" class="title">Today</text><text x="1169" y="307" class="small muted">4 sessions</text>
+<text x="856" y="344" class="body">30m untracked</text><text x="1043" y="344" class="body warm">+18m since 12:20</text>
+<rect x="856" y="360" width="438" height="9" rx="4" fill="#121922"/><rect x="856" y="360" width="330" height="9" rx="4" fill="#679a8a"/><rect x="1186" y="360" width="72" height="9" fill="url(#dots)"/><rect x="1258" y="360" width="36" height="9" fill="url(#tail)"/>
+<text x="856" y="408" class="small muted">NEXT</text><text x="856" y="440" class="body">BUILD · Coverage engine</text><text x="1219" y="440" class="body accent">Start</text>
+<path d="M856 467H1294" class="line"/><text x="856" y="502" class="body accent">Record the last 18 minutes…</text>
+<text x="856" y="534" class="small muted">Opens a draft. Your input stays in place.</text><text x="856" y="574" class="small muted">Hide live tail for today</text>
+<rect x="40" y="626" width="620" height="418" rx="18" fill="#1b232e" stroke="#303b49"/>
+<text x="66" y="661" class="label">PERIOD NOTE · WEEK</text><text x="66" y="704" class="title">4h 30m untracked</text><text x="66" y="733" class="body muted">82% time coverage · 20h 30m recorded / 25h span</text>
+<text x="66" y="773" class="small muted">Time coverage by day · no data is never a perfect day</text>
+<g fill="#679a8a"><rect x="81" y="839" width="45" height="84" rx="4"/><rect x="158" y="821" width="45" height="102" rx="4"/><rect x="235" y="815" width="45" height="108" rx="4"/><rect x="312" y="827" width="45" height="96" rx="4"/><rect x="389" y="821" width="45" height="102" rx="4"/></g>
+<g fill="url(#dots)"><rect x="81" y="803" width="45" height="36" rx="3"/><rect x="158" y="803" width="45" height="18" rx="3"/><rect x="235" y="803" width="45" height="12" rx="3"/><rect x="312" y="803" width="45" height="24" rx="3"/><rect x="389" y="803" width="45" height="18" rx="3"/></g>
+<text x="478" y="872" class="title muted">—</text><text x="555" y="872" class="title muted">—</text>
+<g class="small muted"><text x="88" y="949">Mon</text><text x="166" y="949">Tue</text><text x="241" y="949">Wed</text><text x="319" y="949">Thu</text><text x="400" y="949">Fri</text><text x="475" y="949">Sat</text><text x="550" y="949">Sun</text></g>
+<text x="66" y="1007" class="small muted">5 measured days · each column opens its daily note</text>
+<rect x="684" y="626" width="636" height="418" rx="18" fill="#1b232e" stroke="#303b49"/>
+<text x="710" y="661" class="label">STATS DASH · COVERAGE</text><text x="710" y="704" class="title">A clearer record over time</text><text x="710" y="733" class="body muted">Compare completed days. Keep today visible as provisional.</text>
+<path d="M727 786H1276 M727 829H1276 M727 872H1276" class="line"/>
+<path d="M728 866L800 846L871 856L943 815L1015 827L1087 798L1159 807" fill="none" stroke="#8bbfae" stroke-width="3" stroke-linejoin="round"/>
+<path d="M1159 807L1230 788" fill="none" stroke="#8bbfae" stroke-width="3" stroke-dasharray="5 5"/>
+<circle cx="1230" cy="788" r="5" fill="#1b232e" stroke="#8bbfae" stroke-width="2"/>
+<text x="727" y="900" class="small muted">Completed days</text><text x="1190" y="900" class="small muted">Today</text>
+<text x="710" y="947" class="body">Selected day: 30m in 2 gaps</text><text x="710" y="976" class="small muted">Largest gap: 11:20–11:40 · 20m</text><text x="710" y="1007" class="body accent">Inspect timeline and record what happened →</text>
+<text x="48" y="1085" class="small muted">Concept only · synthetic examples · time coverage measures the ledger, not effort or the value of a day.</text>
+</svg>
