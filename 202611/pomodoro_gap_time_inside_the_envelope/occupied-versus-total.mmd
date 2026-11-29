@@ -1,0 +1,27 @@
+---
+title: "Why is Total not occupied time?"
+accTitle: "Occupied time versus Total"
+accDescr: "Timed sessions union into occupied minutes inside the envelope. Total sums clocks and can double-count overlaps. Gap Time is the envelope minus occupied."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 220
+---
+flowchart TD
+  SESS["`**Timed sessions**<br/>Worked and off-clock spans`"]
+  ENV["`**Envelope**<br/>First start to last end`"]
+  UNION["`**Occupied**<br/>Union of those spans`"]
+  TOTAL["`**Total clock**<br/>Sum of session minutes`"]
+  GAP["`**Gap Time**<br/>Envelope minus occupied`"]
+  SESS ==> UNION
+  SESS --> ENV
+  SESS --> TOTAL
+  ENV ==> GAP
+  UNION ==> GAP
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class SESS,ENV focus
+  class TOTAL muted
+  class UNION,GAP outcome

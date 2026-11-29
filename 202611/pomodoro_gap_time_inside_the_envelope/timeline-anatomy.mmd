@@ -1,0 +1,27 @@
+---
+title: "What sits between the first Pomodoro and the last?"
+accTitle: "Today's Pomodoro timeline"
+accDescr: "Head and tail sit outside the envelope. Inside it, closed Pomodoros occupy time and numbered gaps of five or more minutes are the unoccupied stretches."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 10
+    wrappingWidth: 140
+---
+flowchart LR
+  HEAD["`**Head**<br/>To first start`"]
+  P1["`**PLAN**<br/>0730-0800`"]
+  GAP["`**Gap**<br/>0800-0830`"]
+  P2["`**BUILD**<br/>0830-0900`"]
+  TAIL["`**Tail**<br/>To now`"]
+  HEAD --> P1
+  P1 ==> GAP
+  GAP ==> P2
+  P2 --> TAIL
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class GAP focus
+  class P1,P2 outcome
+  class HEAD,TAIL muted
