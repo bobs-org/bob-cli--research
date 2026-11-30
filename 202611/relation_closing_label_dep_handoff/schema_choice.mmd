@@ -1,0 +1,28 @@
+---
+title: "Where should the handoff flag live in config?"
+accTitle: "Config schema choice for closing-label handoff"
+accDescr: "Handoff composes with cancel or complete, so it is not a fifth exclusive effect list. Existing label lists stay strings. A sibling handoff_labels list is the recommended home."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart TD
+  Q1{{"`**Fifth exclusive effect?**`"}}
+  Q2{{"`**Change list item type?**`"}}
+  FIFTH["`**Reject**<br/>cannot also cancel or complete`"]
+  MIXED["`**Acceptable**<br/>string or one-key mapping`"]
+  SIBLING["`**Recommend**<br/>sibling handoff_labels list`"]
+  Q1 -->|Yes| FIFTH
+  Q1 -->|No| Q2
+  Q2 -->|Yes| MIXED
+  Q2 -->|No| SIBLING
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q1,Q2 decision
+  class SIBLING outcome
+  class MIXED muted
+  class FIFTH risk
