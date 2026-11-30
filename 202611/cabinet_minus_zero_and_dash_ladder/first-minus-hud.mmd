@@ -1,0 +1,22 @@
+---
+title: "What does the first minus paint?"
+accTitle: "Armed cabinet pick hint surfaces"
+accDescr: "The first minus arms a hydra. At 0 ms it paints digits 0 through N on every cabinet, paints a double-dash keycap and next ring on the target, and leads the walker footer with the verb."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TD
+  ARM["`**First minus**<br/>arm the pick, stay armed`"]
+  DIGITS["`**On-card digits**<br/>0 Properties through N`"]
+  NEXT["`**On-card next ring**<br/>target keycap reads --`"]
+  FOOT["`**Footer action chip**<br/>-- close Properties`"]
+  ARM ==> DIGITS
+  ARM ==> NEXT
+  ARM ==> FOOT
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class ARM focus
+  class DIGITS,NEXT,FOOT outcome

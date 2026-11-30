@@ -1,0 +1,30 @@
+---
+title: "Which cabinet does a second minus act on?"
+accTitle: "Double-dash target selection"
+accDescr: "If Properties is open, close it. Else open the lowest closed extra. Else close the highest open extra. With no extras and Properties closed, do nothing."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Is Properties open?**`"}}
+  Q2{{"`**Any extra closed?**`"}}
+  Q3{{"`**Any extra open?**`"}}
+  CLOSE0["`**Close Properties**<br/>same as -0`"]
+  OPENL["`**Open lowest closed extra**<br/>closest to the floor`"]
+  CLOSET["`**Close highest open extra**<br/>closest to the top`"]
+  NOOP["`**No-op**<br/>only Properties, already closed`"]
+  Q1 -->|Yes| CLOSE0
+  Q1 -->|No| Q2
+  Q2 -->|Yes| OPENL
+  Q2 -->|No| Q3
+  Q3 -->|Yes| CLOSET
+  Q3 -->|No| NOOP
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q1,Q2,Q3 decision
+  class CLOSE0,OPENL,CLOSET outcome
+  class NOOP muted

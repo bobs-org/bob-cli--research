@@ -1,0 +1,32 @@
+---
+title: "What does double-dash do on a mixed stack?"
+accTitle: "Today peels mixed stacks; the proposal fills them"
+accDescr: "Today a mixed extras stack closes the highest open cabinet. The proposal opens the lowest closed cabinet so a bottom-aligned open band fills before it peels."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 18
+    wrappingWidth: 240
+---
+flowchart TB
+  subgraph TODAY["Today: peel from the top"]
+    direction TB
+    MIX["`**Mixed extras**<br/>1 and 3 open, 2 closed`"]
+    PEEL["`**Close 3**<br/>highest open extra`"]
+    MIX ==> PEEL
+  end
+  subgraph NEXT["Proposed: fill from the floor"]
+    direction TB
+    MIX2["`**Mixed extras**<br/>1 and 3 open, 2 closed`"]
+    FILL["`**Open 2**<br/>lowest closed extra`"]
+    MIX2 -.-> FILL
+  end
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class MIX,MIX2 focus
+  class PEEL muted
+  class FILL outcome
+  class FILL proposed
+  style TODAY fill:none,stroke:#6B7280
+  style NEXT fill:none,stroke:#2E7D4F
