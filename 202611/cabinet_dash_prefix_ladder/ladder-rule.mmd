@@ -1,0 +1,32 @@
+---
+title: "What does -- do on this card?"
+accTitle: "Consolidated double-dash cabinet ladder rule"
+accDescr: "Properties closes first; otherwise a fully open stack collapses from the top, a fully closed stack expands from the bottom, and a mixed stack continues in the direction of the last move."
+config:
+  flowchart:
+    rankSpacing: 22
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Properties open?**`"}}
+  Q2{{"`**Every rung open?**`"}}
+  Q3{{"`**Every rung closed?**`"}}
+  Q4{{"`**Which way did it last move?**`"}}
+  CLOSEP["`**Close Properties**<br/>heading unchanged`"]
+  DOWN["`**Head down**<br/>close the highest open rung`"]
+  UP["`**Head up**<br/>open the lowest closed rung`"]
+  Q1 ==>|No| Q2
+  Q1 -->|Yes| CLOSEP
+  Q2 -->|"Yes: turn down"| DOWN
+  Q2 -->|No| Q3
+  Q3 -->|"Yes: turn up"| UP
+  Q3 -->|"No: mixed"| Q4
+  Q4 -->|"closed something"| DOWN
+  Q4 -->|"opened something,<br/>or no history"| UP
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  class Q1,Q2,Q3,Q4 decision
+  class DOWN,UP outcome
+  class CLOSEP focus
