@@ -1,0 +1,36 @@
+---
+title: "What does typing #f do today, and what should it do?"
+accTitle: "Today versus proposed #f unique-apply"
+accDescr: "Today #f opens a two-row menu and Tab writes the type plus lead. Proposed unique-apply writes #fix space; Tab still adds the lead; Backspace peels to hash."
+config:
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 16
+    wrappingWidth: 220
+---
+flowchart LR
+  subgraph CURRENT["Today"]
+    direction TB
+    T1["`**Type f**<br/>draft #f`"]
+    T2["`**Menu**<br/>FIX and refused F`"]
+    T3["`**Tab / Return**<br/>#fix Fix space`"]
+    T1 --> T2 --> T3
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    P1["`**Type f**<br/>draft #f`"]
+    P2["`**Unique-apply**<br/>#fix space`"]
+    P3["`**Tab**<br/>adds lead Fix`"]
+    P4["`**Backspace**<br/>peels to #`"]
+    P1 ==> P2
+    P2 -.-> P3
+    P2 -.-> P4
+  end
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class T1,T2,P1 focus
+  class T3,P2,P3 outcome
+  class P4 muted
+  style CURRENT fill:none,stroke:#3B78C2
+  style PROPOSED fill:none,stroke:#2E7D4F
