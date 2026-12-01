@@ -1,0 +1,37 @@
+---
+title: "What actually changes in the marker slot?"
+accTitle: "Today versus proposed leftover discs"
+accDescr: "Notes already wear the default disc and keep it. The leftover disc on a managed link line is hidden, and each log entry swaps its disc for a timeline tick."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 18
+    wrappingWidth: 180
+---
+flowchart TB
+  subgraph TODAY["Today"]
+    direction LR
+    LINK1["`**Link line**<br/>leftover disc`"]
+    NOTE1["`**Note**<br/>default disc`"]
+    ENTRY1["`**Log entry**<br/>default disc`"]
+  end
+  subgraph PROPOSED["Proposed"]
+    direction LR
+    LINK2["`**Link line**<br/>disc hidden`"]
+    NOTE2["`**Note**<br/>default disc`"]
+    ENTRY2["`**Log entry**<br/>timeline tick`"]
+  end
+  LINK1 -.-> LINK2
+  NOTE1 --> NOTE2
+  ENTRY1 -.-> ENTRY2
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef proposed stroke-dasharray:5 3
+  class NOTE1,NOTE2 focus
+  class LINK1,ENTRY1 risk
+  class LINK2,ENTRY2 outcome
+  class LINK2 proposed
+  class ENTRY2 proposed
+  style TODAY fill:none,stroke:#C0392B
+  style PROPOSED fill:none,stroke:#2E7D4F

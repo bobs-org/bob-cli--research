@@ -1,0 +1,38 @@
+---
+title: "Which marker does this task child wear?"
+accTitle: "Task-child marker classifier"
+accDescr: "A nested task keeps a checkbox, a requirement a diamond, a drawer header a tray, a link or log header hides the disc so its source emoji marks the row, a log entry wears a timeline tick, and every remaining plain bullet keeps the default disc as a note bullet."
+config:
+  flowchart:
+    rankSpacing: 8
+    nodeSpacing: 8
+    wrappingWidth: 160
+---
+flowchart TD
+  Q1{{"`**Nested task?**`"}}
+  Q2{{"`**Requirement?**`"}}
+  Q3{{"`**Drawer?**`"}}
+  Q4{{"`**Link or log?**`"}}
+  Q5{{"`**Under a log?**`"}}
+  TASK["`**Checkbox**`"]
+  REQ["`**Diamond**`"]
+  DRAWER["`**Tray**`"]
+  HEADER["`**Hide disc**`"]
+  ENTRY["`**Tick**`"]
+  NOTE["`**Default disc**`"]
+  Q1 -->|Yes| TASK
+  Q1 -->|No| Q2
+  Q2 -->|Yes| REQ
+  Q2 -->|No| Q3
+  Q3 -->|Yes| DRAWER
+  Q3 -->|No| Q4
+  Q4 -->|Yes| HEADER
+  Q4 -->|No| Q5
+  Q5 -->|Yes| ENTRY
+  Q5 -->|No| NOTE
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  class Q1,Q2,Q3,Q4,Q5 decision
+  class TASK,REQ,DRAWER,HEADER,ENTRY outcome
+  class NOTE focus
