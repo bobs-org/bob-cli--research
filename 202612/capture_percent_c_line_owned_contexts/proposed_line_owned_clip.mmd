@@ -1,0 +1,37 @@
+---
+title: "Where should %c paste?"
+accTitle: "Proposed line-owned percent-c"
+accDescr: "Percent-c pastes under the entity its physical line writes, when that host can take children the same way an authored nested bullet would."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 220
+---
+flowchart TD
+  LINE["`**%c on this physical line**`"]
+  HOST{{"`**Does the line write a host?**`"}}
+  KIDS{{"`**Can that host take children?**`"}}
+  PASTE["`**Paste clipboard as those children**`"]
+  TEACH["`**Disable the menu row**<br/>Teach the host that can`"]
+  KEEP["`**Keep today's refusal**<br/>Session ops, toggles, templates`"]
+  LINE ==> HOST
+  HOST -->|No| KEEP
+  HOST -->|Yes| KIDS
+  KIDS -->|Yes| PASTE
+  KIDS -->|No| TEACH
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef proposed stroke-dasharray:5 3
+  class LINE focus
+  class HOST,KIDS decision
+  class PASTE outcome
+  class TEACH,KEEP risk
+  class LINE proposed
+  class HOST proposed
+  class KIDS proposed
+  class PASTE proposed
+  class TEACH proposed
+  class KEEP proposed

@@ -1,0 +1,30 @@
+---
+title: "Why does child-line %c fail today?"
+accTitle: "Today percent-c is item-wide"
+accDescr: "The lexer and menu accept percent-c on a child line, then one item-wide clip slot either refuses a multi-note item or pastes under the parent."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 220
+---
+flowchart TD
+  DRAFT["`**Screenshot draft**<br/>@bob+gap-time<br/>- [ ] Fix issue %c`"]
+  LEX["`**Lexer and menu**<br/>Accept %c on that line`"]
+  SLOT["`**One item clip slot**<br/>Absorb every physical line`"]
+  Q{{"`**Note-less with bullets?**`"}}
+  FAIL["`**Refuse**<br/>decorates a single note`"]
+  PARENT["`**Paste under the parent**<br/>even if %c sat on a child`"]
+  DRAFT ==> LEX
+  LEX ==> SLOT
+  SLOT ==> Q
+  Q -->|Yes| FAIL
+  Q -->|No| PARENT
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class DRAFT,LEX,SLOT focus
+  class Q decision
+  class FAIL risk
+  class PARENT outcome
