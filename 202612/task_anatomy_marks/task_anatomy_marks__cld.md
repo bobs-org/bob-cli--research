@@ -12,7 +12,7 @@
 > Critique the plan, call out justified requirement changes, and end with a
 > recommendation. Reference screenshot: `~/tmp/screenshots/20261201_101300.png`.
 
-![Today vs. the recommended design, rendered from the same task block as the screenshot](task_anatomy_bullet_marks__cld_assets/today_vs_recommended.png)
+![Today vs. the recommended design, rendered from the same task block as the screenshot](task_anatomy_marks__cld_assets/today_vs_recommended.png)
 
 _Figure 1. The screenshot's task block re-rendered as an HTML mockup (Apple emoji
 cropped from the screenshot). Left: today. Right: the recommended design. Nothing in the
@@ -137,7 +137,7 @@ outside `done/`. Treat them as proportions, not a census.
 | E. Zone rails or brackets | — | Geometry-brittle across Live Preview, Reading view, and Mac | — | Reject |
 | F. Leave dots, restyle *notes* instead | — | — | Inverts the request: notes are 14% of rows | Reject |
 
-![Full mockup: today, the recommended design, the zone-mark alternative, edge states, and the legend](task_anatomy_bullet_marks__cld_assets/anatomy_mockup.png)
+![Full mockup: today, the recommended design, the zone-mark alternative, edge states, and the legend](task_anatomy_marks__cld_assets/anatomy_mockup.png)
 
 _Figure 2. All four panels. The bottom-left "Alternative · Zone stroke marks" is option
 A. The bottom-right panel shows edge states with the recommended design._

@@ -10,7 +10,7 @@ Use a source-backed row-role model in Bob Ledger Tools, grounded in bob-cli's cl
 
 Two important discoveries: **the Notes placement policy already exists**, and **Reopen Log is missing from the shared child classification inspected here**, despite being a real writer-produced log. The requirement adjustments in §3 address these and other boundaries.
 
-![Proposed task anatomy in light and dark themes](task_anatomy_marks_and_note_bullets__cdx.svg)
+![Proposed task anatomy in light and dark themes](task_anatomy_marks__cdx.svg)
 
 *Figure 1. Design specimen, not an Obsidian screenshot. It illustrates hierarchy, alignment, and relative emphasis. Exact geometry still needs validation inside Obsidian.*
 

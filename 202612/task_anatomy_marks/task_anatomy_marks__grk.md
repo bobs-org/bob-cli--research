@@ -59,7 +59,7 @@ Call these out as changes to the request as written.
 
 ## What the screenshot shows today
 
-![Current task anatomy in Live Preview](task_anatomy_note_bullet_marks__grk_assets/current-task-anatomy.png)
+![Current task anatomy in Live Preview](task_anatomy_marks__grk_assets/current-task-anatomy.png)
 
 The attached task (`Rank each task link with a number starting at 1!`) is a complete anatomy specimen:
 
@@ -135,7 +135,7 @@ Depends-On is the first child except after a Cancel Log. New managed logs append
 
 **Caption:** A project task always files notes in the note's Notes section. A req-owning task files them in a Notes drawer born with the first note. A zero-req task keeps them as top-level note bullets, which are implicit Notes members.
 
-![Note-bullet home](task_anatomy_note_bullet_marks__grk_assets/notes-home.svg)
+![Note-bullet home](task_anatomy_marks__grk_assets/notes-home.svg)
 
 Rendered size: 682.5 × 562 px; fit scale: 95.6%.
 
@@ -172,7 +172,7 @@ flowchart TD
 
 **Caption:** Notes already wear the default disc and keep it. The leftover disc on a managed link line is hidden, and each log entry swaps its disc for a timeline tick.
 
-![Today versus proposed leftover discs](task_anatomy_note_bullet_marks__grk_assets/today-vs-proposed.svg)
+![Today versus proposed leftover discs](task_anatomy_marks__grk_assets/today-vs-proposed.svg)
 
 Rendered size: 620 × 424 px; fit scale: 100.0%.
 
@@ -245,7 +245,7 @@ That deletes the orphan disc above "linked from" in the screenshot.
 
 **Caption:** A nested task keeps a checkbox, a requirement a diamond, a drawer header a tray, a link or log header hides the disc so its source emoji marks the row, a log entry wears a timeline tick, and every remaining plain bullet keeps the default disc as a note bullet.
 
-![Task-child marker classifier](task_anatomy_note_bullet_marks__grk_assets/classifier.svg)
+![Task-child marker classifier](task_anatomy_marks__grk_assets/classifier.svg)
 
 Rendered size: 814.2 × 1108 px; fit scale: 80.2%.
 
@@ -588,6 +588,6 @@ Independent design research for the 2026-12-01 task-anatomy swarm (`__grk`). Pee
 - bob-mac-capture `bab65923` — `BlockDiffCard.drawerHeaderRow` uses SF Symbol `tray`; `RequirementMark` for reqs; protocol `copy.glyph: "requirement"` / `req: {depth, state}`.
 - Memory: `glossary:task-drawer`, `glossary:task-requirement`, `glossary:task-relation`, `glossary:work-log`, `glossary:rotten-log`, `glossary:schedule-log`; decisions listed in the header.
 - Prior research: `research:202611/task_reqs_display_redesign/task_reqs_display_redesign.md` (shape grammar: square / ring / diamond / dot).
-- Screenshot: `task_anatomy_note_bullet_marks__grk_assets/current-task-anatomy.png` (copy of `~/tmp/screenshots/20261201_101300.png`).
+- Screenshot: `task_anatomy_marks__grk_assets/current-task-anatomy.png` (copy of `~/tmp/screenshots/20261201_101300.png`).
 
 Figures: mermaid-cli 12.0.0, measured fit ≥ 75% under the Highlights PDF box (652.8 × 892.8 px).
