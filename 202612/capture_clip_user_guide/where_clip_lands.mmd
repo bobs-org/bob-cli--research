@@ -1,0 +1,28 @@
+---
+title: "Where will my %c clip land?"
+accTitle: "Line-owned percent-c placement"
+accDescr: "A percent-c alone on a bullet is a slot that the clipboard rows replace. Otherwise the clip nests beneath the line it is typed on when that line writes a block; lines that write nothing are refused before the clipboard is read."
+config:
+  flowchart:
+    rankSpacing: 18
+    nodeSpacing: 26
+    wrappingWidth: 280
+---
+flowchart TD
+  LINE["`**%c typed on a line**<br/>one per line, many lines OK`"]
+  ONLY{{"`**Is %c alone on its bullet?**`"}}
+  WRITES{{"`**Does the line write a block?**`"}}
+  SLOT["`**Slot**<br/>clip rows replace the bullet<br/>at its depth and position`"]
+  UNDER["`**Nested under that line**<br/>task, note, requirement, drawer,<br/>Work Log entry, section`"]
+  REFUSE["`**Refused before any read**<br/>list header, link close, toggle,<br/>session operator`"]
+  LINE ==> ONLY
+  ONLY -->|"Yes"| SLOT
+  ONLY -->|"No"| WRITES
+  WRITES -->|"Yes"| UNDER
+  WRITES -->|"No"| REFUSE
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class LINE focus
+  class SLOT,UNDER outcome
+  class REFUSE risk

@@ -1,0 +1,27 @@
+---
+title: "How does the preview promise the clip you capture?"
+accTitle: "Percent-c preview to commit flow"
+accDescr: "Parsing never reads the clipboard. The dry run reads it once and returns exact preview rows plus a digest. A submit that carries the digest is refused with clip_changed, writing nothing, if the clipboard changed."
+config:
+  sequence:
+    actorMargin: 24
+    messageMargin: 28
+---
+sequenceDiagram
+  autonumber
+  participant P as Panel
+  participant B as bob
+  participant C as Clipboard
+  participant V as Vault
+  P->>B: parse each keystroke
+  B-->>P: %c anchors, no read
+  P->>B: capture --dry-run
+  B->>C: read once
+  B-->>P: preview rows + digest
+  P->>B: submit + digest
+  B->>C: read again
+  alt clipboard changed
+    B-->>P: clip_changed, no write
+  else same values
+    B->>V: write all sites, atomic
+  end
