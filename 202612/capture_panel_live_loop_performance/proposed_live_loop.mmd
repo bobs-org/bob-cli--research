@@ -1,0 +1,37 @@
+---
+title: "How should the live loop stay interactive?"
+accTitle: "Proposed capture-panel live loop"
+accDescr: "Hold the last honest preview, answer menus on a fast lane, and settle-gate vault-wide snapshots and pomodoro-start dry-runs."
+config:
+  flowchart:
+    rankSpacing: 8
+    nodeSpacing: 10
+    wrappingWidth: 200
+---
+flowchart TD
+  KEY["`**Keystroke**`"]
+  HOLD["`**Hold last cards**`"]
+  FAST["`**Fast lane**<br/>Parse plus menus`"]
+  SLOW["`**Settle lane**<br/>150 to 350 ms`"]
+  MENU["`**# and = menus**`"]
+  CACHE["`**Cached + snapshot**`"]
+  PREV["`**Preview dry-run**`"]
+  KEY ==> HOLD
+  HOLD ==> FAST
+  HOLD -.-> SLOW
+  FAST ==> MENU
+  SLOW --> CACHE
+  SLOW --> PREV
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class KEY,HOLD,FAST focus
+  class MENU,CACHE,PREV outcome
+  class SLOW muted
+  class HOLD proposed
+  class FAST proposed
+  class SLOW proposed
+  class MENU proposed
+  class CACHE proposed
+  class PREV proposed
