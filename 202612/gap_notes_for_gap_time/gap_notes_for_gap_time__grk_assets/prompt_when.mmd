@@ -1,0 +1,32 @@
+---
+title: "When should Bob offer to name a gap?"
+accTitle: "Gap note offer rule"
+accDescr: "A start or past record that brackets an unnoted 30-minute back-gap offers name, fill, or skip. A close is only a second chance for that same back-gap. Filling a gap and the open tail stay silent."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 220
+---
+flowchart TD
+  Q1{{"`**What is writing?**`"}}
+  Q2{{"`**Does it bracket a back-gap?**`"}}
+  Q3{{"`**At least 30 minutes?**`"}}
+  Q4{{"`**Already noted?**`"}}
+  OFFER["`**Offer name, fill, or skip**`"]
+  SILENT["`**Write the session with no prompt**`"]
+  Q1 -->|"Start `=` or past `x=`"| Q2
+  Q1 -->|"Close `x`"| Q2
+  Q1 -->|"Fill `x=~HHMM`"| SILENT
+  Q2 -->|"Yes: previous end to this start"| Q3
+  Q2 -->|"No: only the open tail"| SILENT
+  Q3 -->|Yes| Q4
+  Q3 -->|"Shorter breathing room"| SILENT
+  Q4 -->|Unnoted| OFFER
+  Q4 -->|Noted| SILENT
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q1,Q2,Q3,Q4 decision
+  class OFFER outcome
+  class SILENT muted

@@ -1,0 +1,28 @@
+---
+title: "Should this stretch become a session or a note?"
+accTitle: "Fill versus gap note"
+accDescr: "A known activity should fill as off-clock so Gap Time shrinks. A gap note only labels absence and leaves coverage unchanged. Skip leaves the thread bare."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 230
+---
+flowchart TD
+  Q1{{"`**Do you know what this was?**`"}}
+  Q2{{"`**Was it a real activity?**`"}}
+  FILL["`**Fill off-clock**<br/>occupies the timeline`"]
+  NOTE["`**Gap note**<br/>labels absence only`"]
+  SKIP["`**Skip**<br/>bare thread, no bullet`"]
+  Q1 -->|No| SKIP
+  Q1 -->|Yes| Q2
+  Q2 -->|"Lunch, gym, pickup, commute"| FILL
+  Q2 -->|"Unknown, interruption, did not track"| NOTE
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q1,Q2 decision
+  class FILL outcome
+  class NOTE focus
+  class SKIP muted

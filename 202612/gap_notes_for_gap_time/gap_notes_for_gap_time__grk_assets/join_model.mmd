@@ -1,0 +1,38 @@
+---
+title: "How does a gap note survive ledger edits?"
+accTitle: "Pin-keyed gap note join"
+accDescr: "Bob derives gaps from Pomodoro spans at read time. A gap note stores only a clock pin and a phrase under Gaps. Join attaches the phrase to the derived gap that starts at or contains that pin."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 18
+    wrappingWidth: 240
+---
+flowchart TB
+  subgraph LEDGER["Ledger bytes"]
+    direction TB
+    Poms["`**## Pomodoros**<br/>timed session rows`"]
+  end
+  subgraph NOTES["Authored notes"]
+    direction TB
+    Gaps["`**## Gaps**<br/>pin 0950 lunch then train`"]
+  end
+  Engine["`**day_span engine**<br/>span minus union`"]
+  Join["`**Join at read time**<br/>pin equals start, else pin inside gap`"]
+  Seg["`**Gap segment + note**<br/>pebble, tooltip, fill row`"]
+  Orphan["`**Orphan**<br/>filled or pin now inside a session`"]
+  Poms ==> Engine
+  Engine -->|"derived gaps, no rows written"| Join
+  Gaps -->|"pin plus phrase only"| Join
+  Join -->|"match"| Seg
+  Join -->|"no match"| Orphan
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  class Poms,Gaps,Engine focus
+  class Join decision
+  class Seg outcome
+  class Orphan muted
+  style LEDGER fill:none,stroke:#3B78C2
+  style NOTES fill:none,stroke:#2E7D4F
