@@ -1,0 +1,40 @@
+---
+title: "When does Bob offer a gap note?"
+accTitle: "Gap note offer trigger decision flow"
+accDescr: "A session gesture is classified by what it does to gap geometry; only a settled back-gap or an elapsed late-close tail of fifteen minutes or more that is unnoted and undismissed opens the optional post-write prompt."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 240
+---
+flowchart TD
+  WRITE["`**Session gesture lands**<br/>write commits first, always`"]
+  KIND{{"`**What did it do?**`"}}
+  BACK["`**Settled a back-gap**<br/>start or x= tail record brackets the stretch behind it`"]
+  TAIL["`**Late close**<br/>elapsed open tail since the planned end`"]
+  NONE["`**No new stretch**<br/>on-time close, fill, resize, sync, hand edit`"]
+  SIZE{{"`**15 minutes or more?**`"}}
+  SEEN{{"`**Unnoted and undismissed?**`"}}
+  OFFER["`**Optional note card**<br/>USED BEFORE recall, fill chip, Esc or blank skips`"]
+  QUIET["`**Stay silent**<br/>annotate later from ribbon, dash, or bob gaps`"]
+  WRITE ==> KIND
+  KIND -->|"brackets elapsed time"| BACK
+  KIND -->|"leaves elapsed time"| TAIL
+  KIND -->|"neither"| NONE
+  BACK --> SIZE
+  TAIL --> SIZE
+  NONE --> QUIET
+  SIZE -->|"No"| QUIET
+  SIZE -->|"Yes"| SEEN
+  SEEN -->|"No"| QUIET
+  SEEN -->|"Yes"| OFFER
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class WRITE focus
+  class KIND,SIZE,SEEN decision
+  class OFFER outcome
+  class BACK,TAIL muted
+  class NONE,QUIET muted
