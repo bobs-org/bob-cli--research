@@ -1,0 +1,39 @@
+---
+title: "Where does a parent walk end?"
+accTitle: "Vault parent terminus today versus proposed"
+accDescr: "Today job.md walks area.md then type.md to org.md, and all_time.md parents to org.md. Proposed root.md is the shared terminus for areas, periods, and the type catalog."
+config:
+  flowchart:
+    rankSpacing: 8
+    nodeSpacing: 10
+    wrappingWidth: 160
+---
+flowchart TB
+  T_JOB["`**job.md**`"]
+  T_AREA["`**area.md**`"]
+  T_TYPE["`**type.md**`"]
+  T_ORG["`**org.md**`"]
+  T_ALL["`**all_time.md**`"]
+  T_JOB -->|today| T_AREA
+  T_AREA --> T_TYPE
+  T_TYPE --> T_ORG
+  T_ALL --> T_ORG
+  T_ORG -.->|rename| P_ROOT
+  P_JOB["`**job.md**`"]
+  P_ALL["`**all_time.md**`"]
+  P_AREA["`**area.md**`"]
+  P_TYPE["`**type.md**`"]
+  P_ROOT["`**root.md**`"]
+  T_ORG -.-> P_JOB
+  T_ORG -.-> P_ALL
+  T_ORG -.-> P_AREA
+  P_JOB --> P_ROOT
+  P_ALL --> P_ROOT
+  P_AREA --> P_TYPE
+  P_TYPE --> P_ROOT
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class T_JOB,T_ALL,P_JOB,P_ALL,P_AREA,P_TYPE focus
+  class T_AREA,T_TYPE,T_ORG muted
+  class P_ROOT outcome

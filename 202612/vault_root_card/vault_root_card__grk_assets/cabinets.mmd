@@ -1,0 +1,30 @@
+---
+title: "Which cabinets belong on the Root Card?"
+accTitle: "Root Card cabinet choices"
+accDescr: "Keep Areas and Properties. Skip Projects, Notebooks, Albums, Prose, Setup, and a Periods cabinet. Now chips sit in the identity block."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart TD
+  Q1{{"`**Is it the area map?**`"}}
+  Q2{{"`**Is it Properties?**`"}}
+  Q3{{"`**Is it current time?**`"}}
+  AREAS["`**Areas cabinet**<br/>default open`"]
+  PROPS["`**Properties foot**<br/>always last`"]
+  NOW["`**Now chips**<br/>not a cabinet`"]
+  SKIP["`**Skip**<br/>Projects, Notebooks,<br/>Albums, Prose, Setup`"]
+  Q1 -->|Yes| AREAS
+  Q1 -->|No| Q2
+  Q2 -->|Yes| PROPS
+  Q2 -->|No| Q3
+  Q3 -->|Yes| NOW
+  Q3 -->|No| SKIP
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q1,Q2,Q3 decision
+  class AREAS,PROPS,NOW outcome
+  class SKIP muted
