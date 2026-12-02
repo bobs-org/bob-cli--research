@@ -1,0 +1,48 @@
+---
+title: "Why does each capture keystroke pay for the whole vault?"
+accTitle: "Capture keystroke cost today versus a warm bob session"
+accDescr: "Today each keystroke spawns fresh bob processes that rebuild vault-wide facts; the proposal keeps one warm read-only bob session that vault events invalidate, while submit stays a fresh bob capture."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 10
+    wrappingWidth: 200
+---
+flowchart LR
+  subgraph TODAY["Today: fresh processes"]
+    direction TB
+    K1["`**Keystroke**<br/>preview blanked`"]
+    P1["`**capture-parse**<br/>new process`"]
+    C1["`**complete or preview**<br/>new process`"]
+    W1["`**Rebuild vault facts**<br/>every call`"]
+    R1["`**Answer on Mac**<br/>140–350 ms; links 1.7 s`"]
+    K1 -->|"50 ms debounce"| P1
+    P1 --> C1
+    C1 --> W1
+    W1 --> R1
+  end
+  subgraph PROPOSED["Proposed: warm session"]
+    direction TB
+    K2["`**Keystroke**<br/>preview held`"]
+    S2["`**bob session**<br/>same JSON`"]
+    F2["`**Warm vault facts**<br/>in memory`"]
+    R2["`**Answer**<br/>budget 50 ms`"]
+    E2["`**Vault events**<br/>mark dirty`"]
+    K2 -->|"pipe request"| S2
+    S2 -->|"reads"| F2
+    F2 --> R2
+    E2 -.->|"invalidate"| F2
+  end
+  TODAY ~~~ PROPOSED
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef proposed stroke-dasharray:5 3
+  class K1,P1,C1,K2,S2 focus
+  class W1,R1 risk
+  class F2,R2,E2 outcome
+  class S2 proposed
+  class F2 proposed
+  class E2 proposed
+  style TODAY fill:none,stroke:#C0392B
+  style PROPOSED fill:none,stroke:#2E7D4F
