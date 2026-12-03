@@ -1,0 +1,40 @@
+---
+title: "Who writes a track file, and what can never happen?"
+accTitle: "Album track ownership and refresh lifecycle"
+accDescr: "Record notes stay the only editable source. Three lazy triggers run bob albums sync, the only track writer. A hand-edited track is reported and never overwritten; deleting it heals it. Capture never touches tracks."
+config:
+  flowchart:
+    rankSpacing: 18
+    nodeSpacing: 20
+    wrappingWidth: 240
+---
+flowchart TB
+  REC["`**Record notes**<br/>the only editable source`"]
+  subgraph TRIG["Lazy refresh triggers"]
+    direction LR
+    NIGHT["`**Nightly**<br/>album sync`"]
+    AUTO["`**Plugin auto-sync**<br/>frontmatter change`"]
+    OPEN["`**Open a stale track**<br/>single-flight sync`"]
+  end
+  SYNC["`**bob albums sync**<br/>the only track writer`"]
+  TRACK["`**Track file**<br/>album/tracks/field/value.md<br/>projection + digest footer`"]
+  EDITED["`**Edited by hand**<br/>reported, never overwritten`"]
+  CAP["`**Capture and bob records**<br/>never read or write tracks`"]
+
+  REC -->|"fields and body<br/>projected"| SYNC
+  TRIG --> SYNC
+  SYNC ==>|"changed bytes only,<br/>one scoped commit"| TRACK
+  TRACK -->|"digest mismatch"| EDITED
+  EDITED -.->|"delete the file<br/>to regenerate"| SYNC
+
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class REC focus
+  class SYNC,TRACK outcome
+  class EDITED risk
+  class NIGHT,AUTO,OPEN,CAP muted
+  class OPEN proposed
+  style TRIG fill:none,stroke:#6B7280
