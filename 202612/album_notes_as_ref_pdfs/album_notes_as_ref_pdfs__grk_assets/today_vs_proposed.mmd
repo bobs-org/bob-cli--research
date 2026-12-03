@@ -1,0 +1,36 @@
+---
+title: "What does an album snapshot contain today versus the proposal?"
+accTitle: "Today versus proposed album snapshot"
+accDescr: "Today albums classify as ordinary notes and print the records callout as Obsidian links. The proposal classifies Album, loads folder members from the registry, and emits a contents list plus record cards."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart TB
+  subgraph TODAY["Today"]
+    direction TB
+    T1["`**Ordinary note**<br/>kicker NOTE`"]
+    T2["`**[!records] callout**<br/>wikilinks to Obsidian`"]
+    T3["`**Record files unread**<br/>notes never print`"]
+    T1 --> T2
+    T2 --> T3
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    P1["`**Album species**<br/>kicker ALBUM`"]
+    P2["`**Registry members**<br/>grouped by walk_by`"]
+    P3["`**Contents plus cards**<br/>claims, chips, notes`"]
+    P1 ==> P2
+    P2 ==> P3
+  end
+  T3 -.->|"assemble records"| P1
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class T1,T2 focus
+  class T3 risk
+  class P1,P2,P3 outcome
+  style TODAY fill:none,stroke:#C0392B
+  style PROPOSED fill:none,stroke:#2E7D4F

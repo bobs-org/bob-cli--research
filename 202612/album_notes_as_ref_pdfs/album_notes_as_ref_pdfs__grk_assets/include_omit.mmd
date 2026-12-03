@@ -1,0 +1,26 @@
+---
+title: "What from an album and its records belongs in the PDF?"
+accTitle: "Album snapshot include and omit rules"
+accDescr: "Walk rails, teaching lines, the stored records callout, and Source import dumps are omitted as chrome. Remaining authored fields print as chips unless they are the grouping field, which the group heading owns."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Is it chrome?**`"}}
+  Q2{{"`**Grouping field?**`"}}
+  OMIT["`**Omit**<br/>walk, teaching, callout, Source`"]
+  GROUP["`**Group heading owns it**`"]
+  KEEP["`**Print**<br/>title, claim, chips, notes`"]
+  Q1 -->|walk, teaching,<br/>callout, Source| OMIT
+  Q1 -->|authored body| Q2
+  Q2 -->|Yes| GROUP
+  Q2 -->|No| KEEP
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q1,Q2 decision
+  class KEEP,GROUP outcome
+  class OMIT risk

@@ -1,0 +1,26 @@
+---
+title: "In what order should a reader meet an album packet?"
+accTitle: "Album packet reading order"
+accDescr: "Masthead and optional album notes, then a contents list of internal PDF destinations, then group headings with packed record cards, rendered by the existing note-profile XeLaTeX engine."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 16
+    wrappingWidth: 260
+---
+flowchart TD
+  M["`**Masthead**<br/>ALBUM kicker, emoji, dek, group chips`"]
+  N["`**Album Notes**<br/>authored H2 only`"]
+  C["`**Contents**<br/>title plus claim, PDF dests`"]
+  G["`**Group heading**<br/>emoji, label, count`"]
+  R["`**Record cards**<br/>needspace; pack the short ones`"]
+  X["`**Note-profile XeLaTeX**<br/>highlightable text layer`"]
+  M ==> N
+  N --> C
+  C ==> G
+  G ==> R
+  R --> X
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class M,C,G,R focus
+  class N,X outcome
