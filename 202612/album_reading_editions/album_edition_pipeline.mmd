@@ -1,0 +1,41 @@
+---
+title: "Where does the album PDF lose its records?"
+accTitle: "Album snapshot pipeline, today versus proposed"
+accDescr: "Today an album classifies as an ordinary note, so the PDF prints only the stored records index inside an unbreakable callout that clips. The proposed album edition classifies the album, loads members from the album registry, and renders a contents list plus full record cards through the existing XeLaTeX note profile."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 230
+---
+flowchart TB
+  subgraph PROPOSED["Proposed: album edition"]
+    direction TB
+    P_IN["`**bob ref create album**<br/>detects frontmatter type: album`"]
+    P_REG["`**Album registry**<br/>members, groups, index order`"]
+    P_CARDS["`**Contents + record cards**<br/>typed fields and authored notes`"]
+    P_PDF["`**Existing XeLaTeX note profile**<br/>breakable, bookmarked PDF`"]
+    P_IN -->|"NoteKind::Album"| P_REG
+    P_REG -->|"full record bytes"| P_CARDS
+    P_CARDS -->|"one render"| P_PDF
+  end
+  subgraph TODAY["Today: ordinary-note fallthrough"]
+    direction TB
+    T_IN["`**bob ref create album**<br/>reads the album note only`"]
+    T_KIND["`**NoteKind::Ordinary**<br/>album type unrecognized`"]
+    T_BOX["`**Stored records index**<br/>link rows in an unbreakable box; clips`"]
+    T_IN -->|"falls through"| T_KIND
+    T_KIND -->|"prints the index"| T_BOX
+  end
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef proposed stroke-dasharray:5 3
+  class T_IN,P_IN focus
+  class T_KIND,T_BOX risk
+  class P_REG,P_CARDS,P_PDF outcome
+  class P_REG proposed
+  class P_CARDS proposed
+  class P_PDF proposed
+  style TODAY fill:none,stroke:#C0392B
+  style PROPOSED fill:none,stroke:#2E7D4F
