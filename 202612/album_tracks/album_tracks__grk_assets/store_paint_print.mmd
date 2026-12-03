@@ -1,0 +1,43 @@
+---
+title: "Where do the full record bodies live?"
+accTitle: "Store paint and print layers"
+accDescr: "Track notes store a membership callout. The Track Card paints record bodies lazily on open. A Highlights PDF compiles the same members through the album edition filter."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TB
+  RECS["`**Canonical records**<br/>eat folder Markdown`"]
+  subgraph STORE["Stored in the vault"]
+    direction TB
+    FILE["`**Track note**<br/>type album-track`"]
+    CALLOUT["`**Track callout**<br/>member wikilinks`"]
+    FILE --> CALLOUT
+  end
+  subgraph PAINT["Painted on open"]
+    direction TB
+    TITLE["`**Track Card**<br/>choice tile and crumb`"]
+    BODY["`**Packed records**<br/>viewport-lazy bodies`"]
+    TITLE --> BODY
+  end
+  subgraph PRINT["Printed on request"]
+    direction TB
+    ED["`**Album edition filter**<br/>field plus value`"]
+    PDF["`**bob ref create**<br/>Highlights packet`"]
+    ED --> PDF
+  end
+  CALLOUT --> TITLE
+  CALLOUT --> ED
+  RECS --> BODY
+  RECS --> ED
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class RECS,FILE,CALLOUT muted
+  class TITLE,BODY focus
+  class ED,PDF outcome
+  style STORE fill:none,stroke:#6B7280
+  style PAINT fill:none,stroke:#3B78C2
+  style PRINT fill:none,stroke:#2E7D4F

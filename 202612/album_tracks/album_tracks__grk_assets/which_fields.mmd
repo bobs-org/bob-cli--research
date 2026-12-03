@@ -1,0 +1,26 @@
+---
+title: "Which album fields mint a track file?"
+accTitle: "Track minting rule"
+accDescr: "A choices field with at least one record on a declared value writes a track file. Text, date, URL, number, and empty declared choices do not."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 12
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Choices field?**`"}}
+  Q2{{"`**Any record uses<br/>this value?**`"}}
+  YES["`**Write track file**<br/>album/tracks/field/value`"]
+  NO1["`**Skip**<br/>text, date, URL, number`"]
+  NO2["`**Skip**<br/>empty declared choice`"]
+  Q1 -->|Yes| Q2
+  Q1 -->|No| NO1
+  Q2 -->|Yes| YES
+  Q2 -->|No| NO2
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q1,Q2 decision
+  class YES outcome
+  class NO1,NO2 muted

@@ -1,0 +1,40 @@
+---
+title: "What does a slice of an album open as?"
+accTitle: "Today versus album tracks"
+accDescr: "Today a slice is an index group, a Bases table, or one record. The proposal adds a track note that paints packed records and can print as a filtered edition."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 16
+    wrappingWidth: 260
+---
+flowchart TB
+  SLICE["`**Occupied choice**<br/>Coffee and treats`"]
+  subgraph TODAY["Today"]
+    direction TB
+    IDX["`**Records index**<br/>link catalog`"]
+    BASE["`**eat.base table**<br/>sortable rows`"]
+    ONE["`**One record note**<br/>one body`"]
+    IDX ~~~ BASE
+    BASE ~~~ ONE
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    TR["`**Track note**<br/>eat/tracks/category/coffee`"]
+    CARD["`**Track Card**<br/>H2 per record`"]
+    PDF["`**Highlights PDF**<br/>filtered edition`"]
+  end
+  SLICE --> IDX
+  SLICE --> BASE
+  SLICE --> ONE
+  SLICE ==> TR
+  TR --> CARD
+  TR --> PDF
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class SLICE focus
+  class IDX,BASE,ONE muted
+  class TR,CARD,PDF outcome
+  style TODAY fill:none,stroke:#6B7280
+  style PROPOSED fill:none,stroke:#2E7D4F
