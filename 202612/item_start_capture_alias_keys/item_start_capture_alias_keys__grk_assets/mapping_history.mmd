@@ -1,0 +1,27 @@
+---
+title: "How did the item-start keys move?"
+accTitle: "Item-start alias history"
+accDescr: "Grammar 41 paired dot with at and backslash with hash while slash owned Go To. Grammar 43 gave hash to dot. bob-cli-ud then hung at on backslash. The proposal restores the grammar 41 pair and keeps slash Go To."
+config:
+  flowchart:
+    rankSpacing: 18
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TD
+  G41["`**Grammar 41**<br/>dot types at, backslash types hash`"]
+  G42["`**Grammar 42**<br/>slash types hash, backslash is Go To`"]
+  G43["`**Grammar 43**<br/>dot types hash, slash is Go To`"]
+  UD["`**bob-cli-ud today**<br/>backslash types at, dot types hash`"]
+  PROP["`**Restore the pair**<br/>dot types at, backslash types hash`"]
+  G41 -->|"Dec 2 Go To move"| G42
+  G42 -->|"Dec 3 restore slash"| G43
+  G43 -->|"Dec 4 leftover key"| UD
+  UD -.->|"this request"| PROP
+  G41 -.->|"same item-start pair"| PROP
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class G41,G42,G43 muted
+  class UD decision
+  class PROP outcome

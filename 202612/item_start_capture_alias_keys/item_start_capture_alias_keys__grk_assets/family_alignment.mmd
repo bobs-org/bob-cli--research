@@ -1,0 +1,38 @@
+---
+title: "Do unshifted keys stay in one sigil family?"
+accTitle: "Alias family alignment"
+accDescr: "Today the dot types hash at item start and at after text, while backslash types at at item start and percent after text. The proposal keeps the dot in the where family and puts leftover item-start hash on backslash."
+config:
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 10
+    wrappingWidth: 200
+---
+flowchart TD
+  Tdot{{"`**Today: dot**`"}}
+  TdotStart["`**Hash at start**`"]
+  TdotAfter["`**At after text**`"]
+  Tbs{{"`**Today: backslash**`"}}
+  TbsStart["`**At at start**`"]
+  TbsAfter["`**Percent after text**`"]
+  Pdot{{"`**Proposed: dot**`"}}
+  Pat["`**At at start and after text**`"]
+  Pbs{{"`**Proposed: backslash**`"}}
+  Phash["`**Hash at start**`"]
+  Ppct["`**Percent after text**`"]
+  Tdot --> TdotStart
+  Tdot --> TdotAfter
+  TdotStart --> Tbs
+  Tbs --> TbsStart
+  Tbs --> TbsAfter
+  TbsAfter ==> Pdot
+  Pdot --> Pat
+  Pat --> Pbs
+  Pbs --> Phash
+  Pbs --> Ppct
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Tdot,Tbs,Pdot,Pbs decision
+  class TdotStart,TdotAfter,TbsAfter,Pat,Phash,Ppct outcome
+  class TbsStart risk
