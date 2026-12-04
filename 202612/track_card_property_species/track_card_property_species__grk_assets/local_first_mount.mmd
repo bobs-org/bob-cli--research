@@ -1,0 +1,37 @@
+---
+title: "When should the Track Card paint?"
+accTitle: "Local-first Track Card mount"
+accDescr: "A track path and type paint identity from the note. The albums report patches state and the ring. Missing album_tracks_v1 no longer restores native Properties."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 14
+    wrappingWidth: 240
+---
+flowchart TD
+  Q1{{"`**Track path and type?**`"}}
+  Q2{{"`**Title in frontmatter?**`"}}
+  Q3{{"`**albums report ready?**`"}}
+  OTHER["`**Other species**<br/>or native Properties`"]
+  ID["`**Paint identity**<br/>tile kicker title dek rail`"]
+  PATCH["`**Patch from report**<br/>state pill ring restore`"]
+  TODAY["`**Today: unmount**<br/>native Properties stay`"]
+  STAY["`**Proposed: stay mounted**<br/>identity from the note`"]
+  Q1 -->|No| OTHER
+  Q1 -->|Yes| Q2
+  Q2 -->|No| OTHER
+  Q2 -->|Yes| ID
+  ID --> Q3
+  Q3 -->|Yes| PATCH
+  Q3 -->|"No today"| TODAY
+  Q3 -.->|"No"| STAY
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class Q1,Q2,Q3 decision
+  class ID,PATCH,STAY outcome
+  class TODAY risk
+  class OTHER muted
+  class STAY proposed

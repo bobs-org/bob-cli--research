@@ -1,0 +1,20 @@
+---
+title: "What belongs in the Track Card?"
+accTitle: "Track Card anatomy"
+accDescr: "The card owns identity, the docked rail, and cabinets. Record headings stay in the body with hairline styling. Native Properties, the walk line, and the track callout are absorbed while mounted."
+config:
+  flowchart:
+    rankSpacing: 8
+    nodeSpacing: 8
+    wrappingWidth: 220
+---
+flowchart TD
+  ID["`**Identity**<br/>tile kicker title dek`"]
+  RAIL["`**Docked rail**<br/>field ring k of n`"]
+  CAB["`**Cabinets**<br/>Records closed Properties`"]
+  BODY["`**Record headings**<br/>hairline muted meta quote`"]
+  ID ==> RAIL ==> CAB ==> BODY
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  class ID,RAIL,CAB focus
+  class BODY outcome
