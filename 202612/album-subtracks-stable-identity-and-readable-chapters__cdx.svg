@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1000" viewBox="0 0 1440 1000">
+<title>Album subtracks: branch reading page and child reading page</title>
+<desc>Illustrative design with stable file identity, a compact contents hierarchy, subtree counts, and a parent breadcrumb. It is not an implemented screenshot.</desc>
+<rect x="0" y="0" width="1440" height="1000" rx="0" fill="#f1f3f3"/>
+<text x="48" y="59" font-family="DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#263d46">Album subtracks</text>
+<text x="48" y="96" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#526970">One outline. Read the whole branch, or step into one section.</text>
+<text x="48" y="124" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#63777b">CDX DESIGN CONCEPT  /  Illustrative layout; counts use the proposed 66-record pilot.</text>
+<rect x="48" y="158" width="846" height="772" rx="16" fill="#ffffff" stroke="#dce3e5"/>
+<rect x="928" y="158" width="464" height="772" rx="16" fill="#ffffff" stroke="#dce3e5"/>
+<text x="80" y="196" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#6c8087">BRANCH PAGE</text>
+<text x="80" y="233" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#526970">TRACK  /  SASE Blog Zettel  /  Section</text>
+<text x="80" y="285" font-family="DejaVu Sans, sans-serif" font-size="34" font-weight="700" fill="#263d46">What is SASE?</text>
+<text x="80" y="318" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#526970">45 zettels  ·  6 here, 39 in subtracks</text>
+<text x="80" y="355" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#206d7d">+ Zettel</text>
+<text x="736" y="353" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#6c8087">Generated</text>
+<path d="M80,378 L862,378" stroke="#dfe5e6" fill="none"/>
+<text x="80" y="413" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#263d46">v  Contents</text>
+<text x="710" y="411" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#6c8087">9 subtracks</text>
+<text x="108" y="457" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#263d46">In this section</text>
+<text x="820" y="457" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#526970">6</text>
+<path d="M114,483 L114,638" stroke="#d2dfe2" fill="none"/>
+<text x="137" y="496" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#206d7d">Prompt language (macros)</text>
+<text x="820" y="496" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#526970">6</text>
+<text x="137" y="538" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#206d7d">Agent CLIs</text>
+<text x="820" y="538" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#526970">4</text>
+<text x="137" y="580" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#206d7d">Memory</text>
+<text x="820" y="580" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#526970">3</text>
+<text x="137" y="622" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#206d7d">Turn &lt; Session &lt; Clan &lt; Tribe</text>
+<text x="820" y="622" font-family="DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#526970">8</text>
+<text x="137" y="664" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#526970">Show 5 more subtracks</text>
+<path d="M80,688 L862,688" stroke="#dfe5e6" fill="none"/>
+<text x="80" y="722" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#206d7d">&lt;  Intro</text>
+<text x="358" y="722" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#63777b">2 of 7 sections</text>
+<text x="677" y="722" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#206d7d">How I use SASE  &gt;</text>
+<path d="M80,747 L862,747" stroke="#dfe5e6" fill="none"/>
+<text x="80" y="796" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#263d46">In this section</text>
+<text x="80" y="839" font-family="DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#263d46">Breadth and Depth</text>
+<text x="80" y="864" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#6c8087">Open source zettel  /  Seed</text>
+<text x="80" y="896" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#526970">The record body follows here. Child sections continue below.</text>
+<text x="956" y="196" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="700" fill="#6c8087">CHILD PAGE  /  NARROW PANE</text>
+<text x="956" y="235" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#526970">SASE Blog Zettel</text>
+<text x="956" y="264" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#206d7d">What is SASE?  /  Memory</text>
+<text x="956" y="325" font-family="DejaVu Sans, sans-serif" font-size="31" font-weight="700" fill="#263d46">Memory</text>
+<text x="956" y="359" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#526970">3 zettels</text>
+<text x="956" y="394" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#206d7d">+ Zettel</text>
+<path d="M956,419 L1364,419" stroke="#dfe5e6" fill="none"/>
+<text x="956" y="458" font-family="DejaVu Sans, sans-serif" font-size="17" font-weight="700" fill="#263d46">&gt;  Contents</text>
+<text x="1276" y="456" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#6c8087">3 zettels</text>
+<path d="M956,481 L1364,481" stroke="#dfe5e6" fill="none"/>
+<text x="956" y="517" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#206d7d">&lt; Agent CLIs</text>
+<text x="1214" y="517" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#206d7d">Turn... &gt;</text>
+<text x="1028" y="550" font-family="DejaVu Sans, sans-serif" font-size="14" font-weight="400" fill="#206d7d">Up to What is SASE?</text>
+<text x="1072" y="577" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#6c8087">3 of 9</text>
+<path d="M956,599 L1364,599" stroke="#dfe5e6" fill="none"/>
+<text x="956" y="649" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#263d46">AGENTS.md Files</text>
+<text x="956" y="681" font-family="DejaVu Sans, sans-serif" font-size="23" font-weight="700" fill="#263d46">are Not Enough</text>
+<text x="956" y="714" font-family="DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#6c8087">Open source zettel  /  Seed</text>
+<rect x="956" y="745" width="3" height="89" rx="0" fill="#206d7d"/>
+<text x="974" y="763" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#526970">The existing record treatment</text>
+<text x="974" y="791" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#526970">continues: calm typography,</text>
+<text x="974" y="819" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#526970">one accent, generous space.</text>
+<text x="956" y="884" font-family="DejaVu Sans, sans-serif" font-size="12" font-weight="400" fill="#6c8087">Same file before and after reparenting.</text>
+<text x="48" y="970" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#526970">Disclosure buttons expand; linked labels navigate. Counts describe distinct records. No nested scroll containers.</text>
+</svg>
