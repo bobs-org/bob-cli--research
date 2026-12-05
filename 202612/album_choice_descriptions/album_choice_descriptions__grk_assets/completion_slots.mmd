@@ -1,0 +1,36 @@
+---
+title: "Where does a choice description sit in a completion row?"
+accTitle: "Choice description versus label and breadcrumb"
+accDescr: "Today the label is primary and the outline breadcrumb occupies secondary text. The proposal keeps the label primary, puts the description on the second line, and moves the breadcrumb to the existing third line."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 14
+    wrappingWidth: 240
+---
+flowchart TD
+  subgraph TODAY["Today"]
+    direction TB
+    TL["`**Label**<br/>Seed`"]
+    TD["`**detail as secondary**<br/>in What is SASE?`"]
+    TL --> TD
+  end
+  subgraph NEXT["Proposed"]
+    direction TB
+    NL["`**Label**<br/>Seed`"]
+    ND["`**description as secondary**<br/>A claim captured, not yet drafted`"]
+    NB["`**detail as third line**<br/>in What is SASE?`"]
+    NL ==> ND
+    ND --> NB
+  end
+  TD -.->|"breadcrumb moves down"| NB
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class TL,NL focus
+  class ND outcome
+  class TD,NB muted
+  class ND,NB proposed
+  style TODAY fill:none,stroke:#6B7280
+  style NEXT fill:none,stroke:#2E7D4F

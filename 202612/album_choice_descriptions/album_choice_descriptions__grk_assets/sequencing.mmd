@@ -1,0 +1,34 @@
+---
+title: "What can start while bob-cli-uj is still in flight?"
+accTitle: "Choice-description work sequenced against bob-cli-uj"
+accDescr: "Work that rewrites the Track Card, pickers, zettel section YAML, or track pages waits for a named uj phase. Parser, JSON, and update ops start now."
+config:
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 10
+    wrappingWidth: 220
+---
+flowchart TD
+  Q1{{"`**Track Card?**`"}}
+  Q2{{"`**Pickers?**`"}}
+  Q3{{"`**Zettel sections?**`"}}
+  Q4{{"`**Track pages?**`"}}
+  W9["`**After uj.9**<br/>Track Card subtitle`"]
+  W11["`**After uj.11**<br/>picker two-line rows`"]
+  W12["`**After uj.12**<br/>zettel section copy`"]
+  W4["`**After uj.4**<br/>track summary key`"]
+  NOW["`**Start now**<br/>parser, JSON, update ops`"]
+  Q1 -->|Yes| W9
+  Q1 -->|No| Q2
+  Q2 -->|Yes| W11
+  Q2 -->|No| Q3
+  Q3 -->|Yes| W12
+  Q3 -->|No| Q4
+  Q4 -->|Yes| W4
+  Q4 -->|No| NOW
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class Q1,Q2,Q3,Q4 decision
+  class NOW focus
+  class W9,W11,W12,W4 outcome
