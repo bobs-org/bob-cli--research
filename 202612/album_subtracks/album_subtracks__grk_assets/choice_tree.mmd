@@ -1,0 +1,27 @@
+---
+title: "Where does the parent pointer live?"
+accTitle: "Choice parent versus record membership"
+accDescr: "Parent is a property of the choice in the album schema. Records keep one section key and join exactly one track; ancestors inline that track as a chapter."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TD
+  Q{{"`**What is being nested?**`"}}
+  CHOICE["`**Choice in the schema**<br/>macros.parent: what`"]
+  RECORD["`**Record frontmatter**<br/>section: macros`"]
+  LEAF["`**Leaf track**<br/>exact members only`"]
+  PARENT["`**Parent track**<br/>own members plus inlined children`"]
+  Q -->|"the outline"| CHOICE
+  Q -->|"the zettel"| RECORD
+  CHOICE --> PARENT
+  RECORD --> LEAF
+  LEAF -->|"inlined as a chapter"| PARENT
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class Q decision
+  class CHOICE,RECORD focus
+  class LEAF,PARENT outcome

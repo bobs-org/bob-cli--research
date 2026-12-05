@@ -1,0 +1,34 @@
+---
+title: "Where does a nested album track live?"
+accTitle: "Album subtrack path layout"
+accDescr: "Root tracks keep today's path. A child lives in the parent folder-note directory; the parent page keeps its original file."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 12
+    wrappingWidth: 260
+---
+flowchart TD
+  subgraph TODAY["Today, every choice is a sibling file"]
+    direction TB
+    T1["`**what.md**<br/>tracks/section/what.md`"]
+    T2["`**macros.md**<br/>tracks/section/macros.md`"]
+  end
+  subgraph PROPOSED["Proposed, macros nested under what"]
+    direction TB
+    P1["`**what.md parent page**<br/>tracks/section/what.md stays`"]
+    P2["`**what/ children folder**<br/>tracks/section/what/`"]
+    P3["`**macros.md subtrack**<br/>tracks/section/what/macros.md`"]
+    P1 -->|"gains children"| P2
+    P2 -->|"holds"| P3
+  end
+  T1 -.->|"same path"| P1
+  T2 -.->|"moves once"| P3
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class T1,T2 muted
+  class P1,P3 outcome
+  class P2 focus
+  style TODAY fill:none,stroke:#6B7280
+  style PROPOSED fill:none,stroke:#2E7D4F

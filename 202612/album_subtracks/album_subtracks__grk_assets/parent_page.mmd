@@ -1,0 +1,26 @@
+---
+title: "What does a parent track page contain?"
+accTitle: "Parent track page composition"
+accDescr: "A parent track keeps its own records as H2s, then inlines each child as an H2 chapter with a subtrack callout and the child's records as H3s."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 14
+    wrappingWidth: 260
+---
+flowchart TB
+  HDR["`**Header**<br/>sibling walk · album hub · tally`"]
+  OWN["`**Own records**<br/>H2 plus meta line`"]
+  CHILD["`**Child chapter**<br/>H2 label linking the subtrack`"]
+  CALL["`**Subtrack callout**<br/>child tally and open-track link`"]
+  NEST["`**Child records**<br/>H3, same projection as today`"]
+  HDR ==> OWN
+  OWN ==> CHILD
+  CHILD --> CALL
+  CALL --> NEST
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class HDR focus
+  class OWN,NEST outcome
+  class CHILD,CALL muted
