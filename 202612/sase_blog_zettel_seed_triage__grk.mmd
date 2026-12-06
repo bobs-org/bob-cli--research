@@ -1,0 +1,53 @@
+---
+title: "Which album sections earn a dictation sitting?"
+accTitle: "Section sittings after the proposed triage"
+accDescr: "Ten sittings hold the 17 proposed anchors. Four zero-anchor sections collapse into a sibling sitting or leave v1."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 10
+    wrappingWidth: 160
+---
+flowchart TB
+  subgraph SIT["Earn a sitting"]
+    direction LR
+    subgraph L[" "]
+      direction TB
+      INTRO["`**Intro**<br/>1 anchor`"]
+      WHAT["`**What is SASE?**<br/>2 anchors`"]
+      MACROS["`**Macros**<br/>2 anchors`"]
+      MEM["`**Memory**<br/>1 anchor`"]
+      TURN["`**Turn + Gates**<br/>2 anchors`"]
+      INTRO ~~~ WHAT ~~~ MACROS ~~~ MEM ~~~ TURN
+    end
+    subgraph R[" "]
+      direction TB
+      WB["`**Workbench**<br/>2 anchors`"]
+      TUI["`**TUI**<br/>1 after move`"]
+      HOW["`**How I use SASE**<br/>1 anchor`"]
+      NOTR["`**Not ready**<br/>2 anchors`"]
+      CLOSE["`**Close**<br/>3 anchors`"]
+      WB ~~~ TUI ~~~ HOW ~~~ NOTR ~~~ CLOSE
+    end
+  end
+  subgraph SKIP["No sitting of their own"]
+    direction LR
+    CLI["`**Agent CLIs**<br/>list in What`"]
+    ART["`**Artifacts**<br/>into Turn`"]
+    CFG["`**Config**<br/>into Mayor`"]
+    FUT["`**Future Work**<br/>Later`"]
+  end
+  CLI -.->|"collapse"| WHAT
+  ART -.->|"collapse"| TURN
+  CFG -.->|"collapse"| WHAT
+  FUT -.->|"collapse"| NOTR
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class INTRO,WHAT,MACROS,MEM,TURN,WB,TUI,HOW,NOTR,CLOSE outcome
+  class CLI,ART,CFG,FUT muted
+  class CLI,ART,CFG,FUT proposed
+  style SIT fill:none,stroke:#2E7D4F
+  style SKIP fill:none,stroke:#6B7280
+  style L fill:none,stroke:none
+  style R fill:none,stroke:none
