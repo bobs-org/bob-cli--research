@@ -1,0 +1,22 @@
+---
+title: "Who writes the numbers so every reader agrees?"
+accTitle: "Single writer for track section numbers"
+accDescr: "bob albums sync writes the prose house token into stored headings. The Track Card styles that token. A PDF print treats the page as already numbered."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 12
+    wrappingWidth: 260
+---
+flowchart TD
+  SYNC["`**bob albums sync**<br/>emits 1. / 1.1`"]
+  STORE["`**Stored track page**<br/>Source, GitHub, mobile`"]
+  CARD["`**Track Card**<br/>.bob-secno style`"]
+  PDF["`**Track PDF**<br/>author numbers only`"]
+  SYNC ==> STORE
+  STORE --> CARD
+  STORE --> PDF
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class SYNC focus
+  class STORE,CARD,PDF outcome

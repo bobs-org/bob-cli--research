@@ -1,0 +1,36 @@
+---
+title: "What changes on a parent track page?"
+accTitle: "Today versus proposed numbered track headings"
+accDescr: "Today every generated heading is unnumbered. The proposal numbers nested subtrack headings and the records under them, and leaves the chapter lede and Notes unnumbered."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 28
+    wrappingWidth: 260
+---
+flowchart LR
+  subgraph TODAY["Today"]
+    direction TB
+    T1["`**H2 Breadth and Depth**<br/>own record`"]
+    T2["`**H3 Notes**<br/>record body`"]
+    T3["`**H2 Prompt language**<br/>nested subtrack`"]
+    T4["`**H3 Agent Control Flow**<br/>nested record`"]
+    T1 --> T2
+    T3 --> T4
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    P1["`**H2 Breadth and Depth**<br/>lede, no number`"]
+    P2["`**H3 Notes**<br/>still unnumbered`"]
+    P3["`**H2 1. Prompt language**<br/>house token`"]
+    P4["`**H3 1.1 Agent Control Flow**<br/>next decimal`"]
+    P1 --> P2
+    P3 --> P4
+  end
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class T1,T2,T3,T4 muted
+  class P1,P2,P3,P4 outcome
+  style TODAY fill:none,stroke:#6B7280
+  style PROPOSED fill:none,stroke:#2E7D4F
