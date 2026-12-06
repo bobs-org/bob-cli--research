@@ -1,0 +1,43 @@
+---
+title: "How does an empty gap bullet stay accurate without losing prose?"
+accTitle: "Empty gap bullet lifecycle"
+accDescr: "A settled unnoted gap of at least the threshold gets a Bob-written empty gap bullet. Adding text turns it into an authored Gap Note that follows its stretch. A head backfill re-pins the bullet. When the gap is filled, covered, or shrinks below threshold, a childless bullet is auto-pruned while one with indented children is kept."
+config:
+  flowchart:
+    rankSpacing: 20
+    nodeSpacing: 10
+    wrappingWidth: 150
+---
+flowchart TD
+  GAP["`**Settled unnoted gap**<br/>at least gaps.note_prompt minutes`"]
+  EMPTY["`**Empty gap bullet**<br/>pin-only row, no text`"]
+  NOTE["`**Authored Gap Note**<br/>pin plus phrase, never deleted`"]
+  FOLLOW["`**Follows its stretch**<br/>moves forward, or kept muted`"]
+  REPIN["`**Re-pinned bullet**<br/>new gap-start pin written`"]
+  Q{{"`**Has indented children?**`"}}
+  PRUNE["`**Auto-pruned**<br/>row removed, no warning`"]
+  KEPT["`**Kept as prose**<br/>children preserved`"]
+
+  GAP -.->|"capture, reconcile,<br/>or gcal sync<br/>writes"| EMPTY
+  EMPTY ==>|"text added:<br/>card, keymap,<br/>CLI, or typing"| NOTE
+  NOTE -->|"later covered<br/>by a session"| FOLLOW
+  EMPTY -.->|"head backfill,<br/>noteworthy rest"| REPIN
+  EMPTY -.->|"gap filled,<br/>covered, or<br/>below threshold"| Q
+  Q -.->|"No"| PRUNE
+  Q -->|"Yes"| KEPT
+
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+
+  class GAP focus
+  class EMPTY focus
+  class EMPTY proposed
+  class REPIN muted
+  class REPIN proposed
+  class PRUNE muted
+  class PRUNE proposed
+  class Q decision
+  class NOTE,FOLLOW,KEPT outcome
