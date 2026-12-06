@@ -1,0 +1,30 @@
+---
+title: "How should Bob encode intra-group walk order?"
+accTitle: "Encoding intra-group walk order"
+accDescr: "Authored pedagogy needs an album-owned list. A dict walk_by breaks the JSON string contract. Sibling walk_sort and walk_order keys keep grouping unchanged."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart TD
+  Q1{{"`**Need authored order?**`"}}
+  Q2{{"`**List on the album?**`"}}
+  Q3{{"`**Make walk_by a dict?**`"}}
+  TITLE["`**Keep title_order**<br/>eat, adventures`"]
+  WRONG["`**Wrong owner**<br/>seq field or track write-back`"]
+  DICT["`**Dict walk_by**<br/>JSON contract break`"]
+  SIB["`**walk_sort + walk_order**<br/>walk_by stays a string`"]
+  Q1 -->|No| TITLE
+  Q1 -->|Yes, zettel| Q2
+  Q2 -->|No| WRONG
+  Q2 -->|Yes| Q3
+  Q3 -->|Yes| DICT
+  Q3 -->|No| SIB
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q1,Q2,Q3 decision
+  class TITLE,SIB outcome
+  class WRONG,DICT risk

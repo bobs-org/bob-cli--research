@@ -1,0 +1,40 @@
+---
+title: "What shares a record's place inside its group?"
+accTitle: "Shared intra-group member order"
+accDescr: "Today walk lines, the records index, stored tracks, and PDF editions all hardcode title order inside each walk_by group. The proposal keeps grouping on walk_by and routes every consumer through one walk_sort comparator."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 28
+    wrappingWidth: 260
+---
+flowchart TB
+  subgraph TODAY["Today"]
+    direction TB
+    GROUPT["`**walk_by**<br/>outline groups`"]
+    TITLE["`**title_order**<br/>hardcoded`"]
+    GROUPT --> TITLE
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    GROUPP["`**walk_by**<br/>outline groups`"]
+    SORT["`**walk_sort**<br/>title, created, explicit`"]
+    GROUPP --> SORT
+  end
+  TITLE ==> WALK["`**Walk lines**`"]
+  TITLE --> INDEX["`**Index**`"]
+  TITLE --> TRACKS["`**Tracks**`"]
+  TITLE --> PDF["`**PDF edition**`"]
+  SORT -.-> WALK
+  SORT -.-> INDEX
+  SORT -.-> TRACKS
+  SORT -.-> PDF
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class GROUPT,TITLE focus
+  class GROUPP,SORT outcome
+  class WALK,INDEX,TRACKS,PDF focus
+  style TODAY fill:none,stroke:#3B78C2
+  style PROPOSED fill:none,stroke:#2E7D4F
