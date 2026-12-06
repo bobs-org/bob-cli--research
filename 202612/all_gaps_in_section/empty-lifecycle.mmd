@@ -1,0 +1,27 @@
+---
+title: "What happens to an empty gap pin?"
+accTitle: "Empty gap pin lifecycle"
+accDescr: "Ensure writes an empty pin for each unnoted noteworthy gap. Saving TEXT turns it into a Gap Note. Filling or dropping the gap deletes the empty pin. Spent notes stay muted."
+config:
+  flowchart:
+    rankSpacing: 20
+    nodeSpacing: 18
+    wrappingWidth: 200
+---
+flowchart TD
+  NONE["`**No row**<br/>Unnoted gap`"]
+  EMPTY["`**Empty pin**<br/>- **HHMM**`"]
+  NOTE["`**Gap Note**<br/>pin plus phrase`"]
+  GONE["`**Row removed**<br/>Gap filled or gone`"]
+  SPENT["`**Spent note**<br/>Kept muted`"]
+  NONE ==>|"ensure ≥15m unnoted"| EMPTY
+  EMPTY ==>|"card or inline TEXT"| NOTE
+  EMPTY -->|"session covers pin"| GONE
+  NOTE -->|"follow remaining stretch"| NOTE
+  NOTE -->|"stretch fully recorded"| SPENT
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class EMPTY focus
+  class NOTE,GONE outcome
+  class NONE,SPENT muted

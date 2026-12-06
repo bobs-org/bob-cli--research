@@ -1,0 +1,35 @@
+---
+title: "What does today's Gaps section omit?"
+accTitle: "Today Gaps section versus noteworthy gaps"
+accDescr: "The stored Gaps section holds two morning notes. Two later noteworthy gaps, a 2 hour 55 minute settled hole and a live open tail, have no rows."
+config:
+  flowchart:
+    rankSpacing: 18
+    nodeSpacing: 18
+    wrappingWidth: 220
+---
+flowchart TB
+  subgraph SRC["Stored ## Gaps"]
+    direction TB
+    N1["`**06:20 · 35m**<br/>field descriptions`"]
+    N2["`**07:35 · 20m**<br/>Abby woke up`"]
+  end
+  subgraph ACT["Noteworthy gaps"]
+    direction TB
+    G1["`**06:20 · 35m**<br/>noted`"]
+    G2["`**07:35 · 20m**<br/>noted`"]
+    G3["`**08:35 · 2h 55m**<br/>MEET settle, no prompt`"]
+    G4["`**11:45 · 1h 13m**<br/>live open tail`"]
+  end
+  N1 -.-> G1
+  N2 -.-> G2
+  SRC -.->|"no row"| G3
+  SRC -.->|"no row"| G4
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class N1,N2,G1,G2 outcome
+  class G3,G4 risk
+  class SRC,ACT muted
+  style SRC fill:none,stroke:#6B7280
+  style ACT fill:none,stroke:#3B78C2
