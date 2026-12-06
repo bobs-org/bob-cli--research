@@ -1,0 +1,65 @@
+run_id,url,event,created_at,ny_date,order_in_day,outcome,jobs,detail,dry_run,gate_minutes,quiet_minutes_after_plan,sha
+42064721542,https://github.com/bobs-org/bob-cli/actions/runs/42064721542,schedule,2026-11-05T16:28:00Z,2026-11-05,1,no_runner,M,The job has exceeded the maximum execution time of 45m0s,False,,14.03,ecc3d32d2
+42082995767,https://github.com/bobs-org/bob-cli/actions/runs/42082995767,schedule,2026-11-05T18:18:41Z,2026-11-05,2,ci_red,LU,"Format, clippy, scripts, and release-tool tests; Run tests",False,,6.82,bfd7b0057
+42247457812,https://github.com/bobs-org/bob-cli/actions/runs/42247457812,schedule,2026-11-06T15:54:56Z,2026-11-06,1,timed_out,M,job deadline exceeded mid-step,False,,23.17,e0960045b
+42263993736,https://github.com/bobs-org/bob-cli/actions/runs/42263993736,schedule,2026-11-06T17:41:52Z,2026-11-06,2,timed_out,M,job deadline exceeded mid-step,False,,27.65,b6a962435
+42383729113,https://github.com/bobs-org/bob-cli/actions/runs/42383729113,schedule,2026-11-07T14:53:43Z,2026-11-07,1,shipped,,v0.5.0,False,30.8,283.15,41a2de71e
+42392336300,https://github.com/bobs-org/bob-cli/actions/runs/42392336300,schedule,2026-11-07T16:38:48Z,2026-11-07,2,guard_skip,,guard: already released today,False,,178.05,63836395a
+42493520164,https://github.com/bobs-org/bob-cli/actions/runs/42493520164,schedule,2026-11-08T15:11:13Z,2026-11-08,1,push_rejected,,Bump version and changelog: non-fast-forward,False,23.7,18.57,51d572d59
+42501669298,https://github.com/bobs-org/bob-cli/actions/runs/42501669298,schedule,2026-11-08T16:47:26Z,2026-11-08,2,ci_red,LM,"Format, clippy, scripts, and release-tool tests; Lint macOS-only targets",False,,4.17,c4d81e177
+42677143860,https://github.com/bobs-org/bob-cli/actions/runs/42677143860,schedule,2026-11-09T18:47:21Z,2026-11-09,1,ci_red,UM,Run tests,False,,30.95,0a74731b2
+42699476629,https://github.com/bobs-org/bob-cli/actions/runs/42699476629,schedule,2026-11-09T21:07:26Z,2026-11-09,2,ci_red,M,Run tests,False,,1.33,2455d9dbc
+42854244928,https://github.com/bobs-org/bob-cli/actions/runs/42854244928,schedule,2026-11-10T16:24:38Z,2026-11-10,1,ci_red,LUM,"Format, clippy, scripts, and release-tool tests; Lint macOS-only targets; Run tests",False,,74.83,8e2b93c7d
+42873834184,https://github.com/bobs-org/bob-cli/actions/runs/42873834184,schedule,2026-11-10T18:18:21Z,2026-11-10,2,ci_red,LUM,"Format, clippy, scripts, and release-tool tests; Lint macOS-only targets; Run tests",False,,0.98,ef45fe97e
+43055582330,https://github.com/bobs-org/bob-cli/actions/runs/43055582330,schedule,2026-11-11T16:10:02Z,2026-11-11,1,ci_red,LUM,"Format, clippy, scripts, and release-tool tests; Install full-test tools; Lint macOS-only targets",False,,9.88,8edd5a5ff
+43074564462,https://github.com/bobs-org/bob-cli/actions/runs/43074564462,schedule,2026-11-11T18:06:27Z,2026-11-11,2,ci_red,UM,Run tests,False,,15.05,07f1c7442
+43262523035,https://github.com/bobs-org/bob-cli/actions/runs/43262523035,schedule,2026-11-12T16:47:39Z,2026-11-12,1,no_runner,M,The job was not acquired by Runner of type hosted even after multiple attempts,False,,48.73,4ed4fdabf
+43281696762,https://github.com/bobs-org/bob-cli/actions/runs/43281696762,schedule,2026-11-12T18:37:03Z,2026-11-12,2,ci_red,UM,Run tests,False,,1.2,d71a3bf98
+43461960132,https://github.com/bobs-org/bob-cli/actions/runs/43461960132,schedule,2026-11-13T16:21:47Z,2026-11-13,1,ci_red,LU,"Format, clippy, scripts, and release-tool tests; Run tests",False,,7.13,cd6aefae7
+43479527650,https://github.com/bobs-org/bob-cli/actions/runs/43479527650,schedule,2026-11-13T18:07:31Z,2026-11-13,2,ci_red,LUM,"Format, clippy, scripts, and release-tool tests; Lint macOS-only targets; Run tests",False,,25.38,1501c0c3e
+43608122777,https://github.com/bobs-org/bob-cli/actions/runs/43608122777,schedule,2026-11-14T15:03:52Z,2026-11-14,1,timed_out,M,job deadline exceeded mid-step,False,,19.48,11abff0b6
+43617258255,https://github.com/bobs-org/bob-cli/actions/runs/43617258255,schedule,2026-11-14T16:44:37Z,2026-11-14,2,ci_red,UM,Run tests,False,,39.3,1a32cc1a6
+43731068955,https://github.com/bobs-org/bob-cli/actions/runs/43731068955,schedule,2026-11-15T15:39:10Z,2026-11-15,1,ci_red,LM,"Format, clippy, scripts, and release-tool tests; Run tests",False,,163.37,9c2c24048
+43741068718,https://github.com/bobs-org/bob-cli/actions/runs/43741068718,schedule,2026-11-15T17:25:59Z,2026-11-15,2,ci_red,L,"Format, clippy, scripts, and release-tool tests",False,,56.55,9c2c24048
+43929721463,https://github.com/bobs-org/bob-cli/actions/runs/43929721463,schedule,2026-11-16T18:31:30Z,2026-11-16,1,ci_red,M,Run tests,False,,182.93,0510aaf0e
+43952427371,https://github.com/bobs-org/bob-cli/actions/runs/43952427371,schedule,2026-11-16T20:41:46Z,2026-11-16,2,timed_out,M,job deadline exceeded mid-step,False,,52.67,0510aaf0e
+44139035475,https://github.com/bobs-org/bob-cli/actions/runs/44139035475,schedule,2026-11-17T17:37:29Z,2026-11-17,1,no_runner,M,The job was not acquired by Runner of type hosted even after multiple attempts,False,,22.53,b0bddbb98
+44158428163,https://github.com/bobs-org/bob-cli/actions/runs/44158428163,schedule,2026-11-17T19:25:29Z,2026-11-17,2,timed_out,M,job deadline exceeded mid-step,False,,28.13,99005975e
+44356531508,https://github.com/bobs-org/bob-cli/actions/runs/44356531508,schedule,2026-11-18T17:15:02Z,2026-11-18,1,ci_red,LM,"Format, clippy, scripts, and release-tool tests; Lint macOS-only targets",False,,25.72,41b1dab3f
+44377087238,https://github.com/bobs-org/bob-cli/actions/runs/44377087238,schedule,2026-11-18T19:07:16Z,2026-11-18,2,ci_red,LUM,"Format, clippy, scripts, and release-tool tests; Lint macOS-only targets; Run tests",False,,68.58,3b5490c1a
+44576516637,https://github.com/bobs-org/bob-cli/actions/runs/44576516637,schedule,2026-11-19T17:22:39Z,2026-11-19,1,ci_red,UM,Run tests,False,,30.05,5b4c26360
+44595574563,https://github.com/bobs-org/bob-cli/actions/runs/44595574563,schedule,2026-11-19T19:10:36Z,2026-11-19,2,push_rejected,,Bump version and changelog: non-fast-forward,False,24.48,1.83,f0e59e829
+44778554580,https://github.com/bobs-org/bob-cli/actions/runs/44778554580,schedule,2026-11-20T16:57:40Z,2026-11-20,1,push_rejected,,Bump version and changelog: non-fast-forward,False,44.92,29.17,1fa1b4e71
+44796784181,https://github.com/bobs-org/bob-cli/actions/runs/44796784181,schedule,2026-11-20T18:52:01Z,2026-11-20,2,push_rejected,,Bump version and changelog: non-fast-forward,False,41.95,32.35,2443e0a4e
+44922880669,https://github.com/bobs-org/bob-cli/actions/runs/44922880669,schedule,2026-11-21T16:08:08Z,2026-11-21,1,push_rejected,,Bump version and changelog: non-fast-forward,False,39.1,6.97,020ad4e62
+44931932025,https://github.com/bobs-org/bob-cli/actions/runs/44931932025,schedule,2026-11-21T17:47:11Z,2026-11-21,2,push_rejected,,Bump version and changelog: non-fast-forward,False,21.68,6.47,270b5b23f
+45042867392,https://github.com/bobs-org/bob-cli/actions/runs/45042867392,schedule,2026-11-22T16:16:08Z,2026-11-22,1,ci_red,U,Run tests,False,,5.12,bddf3868b
+45052928501,https://github.com/bobs-org/bob-cli/actions/runs/45052928501,schedule,2026-11-22T18:03:59Z,2026-11-22,2,shipped,,v0.6.0,False,12.73,32.65,b7945e75d
+45257022821,https://github.com/bobs-org/bob-cli/actions/runs/45257022821,schedule,2026-11-23T20:12:55Z,2026-11-23,1,ci_red,M,Run tests,False,,31.68,bd67dfc80
+45277877777,https://github.com/bobs-org/bob-cli/actions/runs/45277877777,schedule,2026-11-23T22:15:15Z,2026-11-23,2,ci_red,M,Run tests,False,,95.85,588c62102
+45470780242,https://github.com/bobs-org/bob-cli/actions/runs/45470780242,schedule,2026-11-24T19:29:40Z,2026-11-24,1,no_runner,U,The job has exceeded the maximum execution time of 45m0s,False,,32.93,976f53ba4
+45485415920,https://github.com/bobs-org/bob-cli/actions/runs/45485415920,schedule,2026-11-24T20:53:13Z,2026-11-24,2,push_rejected,,Bump version and changelog: non-fast-forward,False,42.02,34.33,2b3817fee
+45677215959,https://github.com/bobs-org/bob-cli/actions/runs/45677215959,schedule,2026-11-25T18:38:27Z,2026-11-25,1,ci_red,UM,Run tests,False,,0.53,8a1d16a62
+45692924677,https://github.com/bobs-org/bob-cli/actions/runs/45692924677,schedule,2026-11-25T20:13:49Z,2026-11-25,2,ci_red,UM,Run tests,False,,37.62,e6eb52a10
+45875773701,https://github.com/bobs-org/bob-cli/actions/runs/45875773701,schedule,2026-11-26T18:25:16Z,2026-11-26,1,ci_red,LUM,"Format, clippy, scripts, and release-tool tests; Lint macOS-only targets; Run tests",False,,21.38,3659edc09
+45886642140,https://github.com/bobs-org/bob-cli/actions/runs/45886642140,schedule,2026-11-26T19:50:41Z,2026-11-26,2,ci_red,UM,Run tests,False,,68.18,4168e2013
+46047534108,https://github.com/bobs-org/bob-cli/actions/runs/46047534108,schedule,2026-11-27T18:11:11Z,2026-11-27,1,ci_red,LUM,"Format, clippy, scripts, and release-tool tests; Lint macOS-only targets; Run tests",False,,31.62,eff5d9866
+46058284450,https://github.com/bobs-org/bob-cli/actions/runs/46058284450,schedule,2026-11-27T19:39:58Z,2026-11-27,2,ci_red,LUM,"Format, clippy, scripts, and release-tool tests; Lint macOS-only targets; Run tests",False,,16.82,6f12dd0d2
+46167500391,https://github.com/bobs-org/bob-cli/actions/runs/46167500391,schedule,2026-11-28T16:52:56Z,2026-11-28,1,ci_red,M,Run tests,False,,33.78,e1ecaafc8
+46176278112,https://github.com/bobs-org/bob-cli/actions/runs/46176278112,schedule,2026-11-28T18:30:58Z,2026-11-28,2,ci_red,M,Run tests,False,,1055.5,d8ecbccef
+46286731796,https://github.com/bobs-org/bob-cli/actions/runs/46286731796,schedule,2026-11-29T16:55:49Z,2026-11-29,1,ci_red,M,Run tests,False,,0.05,976fa79fb
+46297792503,https://github.com/bobs-org/bob-cli/actions/runs/46297792503,schedule,2026-11-29T18:53:47Z,2026-11-29,2,ci_red,M,Run tests,False,,19.42,ba3abf84d
+46516533678,https://github.com/bobs-org/bob-cli/actions/runs/46516533678,schedule,2026-11-30T21:25:12Z,2026-11-30,1,ci_red,L,"Format, clippy, scripts, and release-tool tests",False,,3.27,f44863a00
+46539287731,https://github.com/bobs-org/bob-cli/actions/runs/46539287731,schedule,2026-11-30T23:44:37Z,2026-11-30,2,ci_red,LM,"Format, clippy, scripts, and release-tool tests; Lint macOS-only targets",False,,9.62,9ce353b80
+46819529548,https://github.com/bobs-org/bob-cli/actions/runs/46819529548,schedule,2026-12-02T05:46:08Z,2026-12-02,1,ci_red,M,Run tests,False,,2.95,b46d23a9a
+46839894109,https://github.com/bobs-org/bob-cli/actions/runs/46839894109,schedule,2026-12-02T08:17:14Z,2026-12-02,2,ci_red,UM,Run tests,False,,29.48,a218a1771
+47083942873,https://github.com/bobs-org/bob-cli/actions/runs/47083942873,schedule,2026-12-03T10:13:51Z,2026-12-03,1,ci_red,LUM,"Format, clippy, scripts, and release-tool tests; Lint macOS-only targets; Run tests",False,,53.3,1157a309c
+47110506362,https://github.com/bobs-org/bob-cli/actions/runs/47110506362,schedule,2026-12-03T12:56:03Z,2026-12-03,2,ci_red,LM,"Format, clippy, scripts, and release-tool tests; Lint macOS-only targets",False,,5.77,e8c5aa74e
+47382085670,https://github.com/bobs-org/bob-cli/actions/runs/47382085670,schedule,2026-12-04T16:59:37Z,2026-12-04,1,no_runner,M,The job was not acquired by Runner of type hosted even after multiple attempts,False,,32.62,76cb35158
+47408601355,https://github.com/bobs-org/bob-cli/actions/runs/47408601355,schedule,2026-12-04T19:28:08Z,2026-12-04,2,no_runner,M,The job was not acquired by Runner of type hosted even after multiple attempts,False,,86.2,b6c3fdbb3
+47546550965,https://github.com/bobs-org/bob-cli/actions/runs/47546550965,schedule,2026-12-05T17:13:15Z,2026-12-05,1,ci_red,M,Run tests,False,,3.38,c6e024ad8
+47556832910,https://github.com/bobs-org/bob-cli/actions/runs/47556832910,schedule,2026-12-05T18:58:29Z,2026-12-05,2,ci_red,LM,"Format, clippy, scripts, and release-tool tests; Lint macOS-only targets",False,,23.12,3f839e724
+47646226134,https://github.com/bobs-org/bob-cli/actions/runs/47646226134,workflow_dispatch,2026-12-06T11:53:41Z,2026-12-06,1,ci_red,M,Run tests,True,,26.92,53da7f259
+47666049423,https://github.com/bobs-org/bob-cli/actions/runs/47666049423,workflow_dispatch,2026-12-06T15:17:59Z,2026-12-06,2,dry_run_green,,"dry run: guard GO, preview only",True,56.45,20.35,f0e1dbca6
+47672725238,https://github.com/bobs-org/bob-cli/actions/runs/47672725238,workflow_dispatch,2026-12-06T16:23:19Z,2026-12-06,3,shipped,,v0.7.0,False,59.55,0.32,73676be1d
+47677164582,https://github.com/bobs-org/bob-cli/actions/runs/47677164582,schedule,2026-12-06T17:07:18Z,2026-12-06,4,guard_skip,,guard: already released today,False,,12.05,e2e9705a4

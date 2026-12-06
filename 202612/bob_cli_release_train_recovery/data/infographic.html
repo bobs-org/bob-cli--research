@@ -1,0 +1,168 @@
+<!doctype html>
+<!--
+  Source of bob_cli_release_train_recovery_infographic.png. Every number comes from
+  data/derived/stats.json or the phase bead notes cited in the report. Render with:
+  google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+    --window-size=1100,1800 --screenshot=/tmp/infographic.png file://$PWD/infographic.html
+  then trim the blank bottom: python3 trim_png.py /tmp/infographic.png \
+    ../bob_cli_release_train_recovery_infographic.png
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>bob-cli's release train, unstuck</title>
+<style>
+  :root {
+    --ink: #191919; --ink2: #555; --line: #d6dde8; --panel: #f6f9fd;
+    --blue: #257de0; --blue-wash: #e8f1fb; --blue-ink: #0f2e52;
+    --green: #008a17; --green-wash: #e7f5ec; --green-ink: #123d24;
+    --red: #ec4647; --red-wash: #fdecec; --red-ink: #5f1414;
+    --yellow: #f2a600; --yellow-wash: #fff7e6; --yellow-ink: #4a3000;
+    --violet: #6a4ce2; --violet-wash: #efebfc; --violet-ink: #2a1a6e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { width: 1100px; background: #fff; color: var(--ink);
+         font-family: Inter, "Helvetica Neue", Arial, sans-serif; padding: 26px 28px 18px; }
+  h1 { font-family: "DejaVu Serif", Georgia, serif; font-size: 50px; letter-spacing: -1px;
+       text-align: center; line-height: 1.05; }
+  .sub { text-align: center; font-family: "DejaVu Serif", Georgia, serif; font-size: 20px;
+         color: #333; margin: 8px 0 16px; }
+  .banner { background: var(--green); color: #fff; border-radius: 12px; padding: 13px 20px;
+            font-size: 24px; font-weight: 800; text-align: center; letter-spacing: .2px; }
+  .banner small { font-weight: 600; font-size: 18px; opacity: .95; }
+  section { border: 1.5px solid var(--line); border-radius: 12px; margin-top: 14px;
+            overflow: hidden; }
+  section > h2 { font-family: "DejaVu Serif", Georgia, serif; font-size: 25px;
+                 background: var(--panel); padding: 9px 18px; border-bottom: 1.5px solid var(--line); }
+  section > h2 b { color: #333; margin-right: 10px; }
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
+  .cause { border-radius: 10px; padding: 10px 14px; display: grid;
+           grid-template-columns: 168px 1fr; gap: 4px 12px; align-items: center; }
+  .cause h3 { grid-column: 1 / 3; font-size: 17px; font-weight: 800; }
+  .stat { font-size: 36px; font-weight: 800; line-height: 1; }
+  .what { font-size: 14.5px; line-height: 1.3; }
+  .red { background: var(--red-wash); color: var(--red-ink); }
+  .violet { background: var(--violet-wash); color: var(--violet-ink); }
+  .blue { background: var(--blue-wash); color: var(--blue-ink); }
+  .yellow { background: var(--yellow-wash); color: var(--yellow-ink); }
+  .note { font-size: 13px; color: var(--ink2); font-style: italic; padding: 0 16px 10px; }
+  .fixes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
+  .fix { border: 1.5px solid #cfe6d7; background: var(--green-wash); color: var(--green-ink);
+         border-radius: 10px; padding: 10px 14px; }
+  .fix code { font-family: "DejaVu Sans Mono", monospace; font-size: 13px; background: #fff;
+              border: 1px solid #cfe6d7; border-radius: 5px; padding: 1px 5px; }
+  .fix h3 { font-size: 16px; margin: 4px 0 3px; }
+  .fix p { font-size: 13.5px; line-height: 1.3; }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; }
+  .panel { border-radius: 10px; padding: 8px 12px 6px; }
+  .panel h3 { font-size: 16px; margin-bottom: 2px; }
+  .panel p { font-size: 13px; line-height: 1.3; margin-top: 2px; }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 12px 12px 4px; }
+  .tile { background: var(--blue-wash); border-radius: 10px; padding: 10px 12px; color: var(--blue-ink); }
+  .tile .stat { font-size: 34px; }
+  .tile p { font-size: 13.5px; margin-top: 5px; line-height: 1.25; }
+  .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; padding: 6px 18px 12px;
+            font-size: 14px; }
+  .checks div::before { content: "✓"; color: var(--green); font-weight: 900; margin-right: 8px; }
+  .remain { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 12px; }
+  .chip { border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 13.5px;
+          line-height: 1.3; background: #fff; }
+  .chip b { display: block; font-size: 14.5px; margin-bottom: 2px; }
+  footer { text-align: center; font-size: 14px; font-style: italic; color: #444; margin-top: 12px; }
+</style>
+</head>
+<body>
+  <h1>bob-cli's Release Train, Unstuck</h1>
+  <p class="sub">Why 24 scheduled runs after v0.6.0 shipped nothing, and how v0.7.0 shipped on the first try.</p>
+  <div class="banner">✓ SHIPPED · v0.7.0 on Dec 6, 2026 &nbsp;<small>first dispatch · merged back over 1 raced commit</small></div>
+
+  <section>
+    <h2><b>01</b>Why it stalled: four causes</h2>
+    <div class="grid4">
+      <div class="cause red"><h3>Master stayed red</h3>
+        <div class="stat">40 of 64</div><div class="what">release runs failed full CI on the exact SHA; failures rotated through lint, Ubuntu and macOS</div></div>
+      <div class="cause violet"><h3>The push race</h3>
+        <div class="stat">7</div><div class="what">green runs then lost the fast-forward bump push because master moved during the gate</div></div>
+      <div class="cause blue"><h3>The schedule fires late</h3>
+        <div class="stat">8.2 h</div><div class="what">median delay; 90% of scheduled runs started in master's busiest landing hours</div></div>
+      <div class="cause yellow"><h3>Infrastructure</h3>
+        <div class="stat">11</div><div class="what">runs lost to macOS runners never acquired or a job deadline hit (no code fault)</div></div>
+    </div>
+    <p class="note">Nov 25 – Dec 5: 11 straight days without one green master push run · at the train's real start times, master stayed quiet for 60 minutes only 16% of the time.</p>
+  </section>
+
+  <section>
+    <h2><b>02</b>What fixed it</h2>
+    <div class="fixes">
+      <div class="fix"><code>ba961817</code> <code>test(ob)</code><h3>Fake clock for the lock-wait test</h3>
+        <p>macOS sleeps overshoot, so a real-clock probe count varied: 28 of 30 loops failed, then 0 of 30.</p></div>
+      <div class="fix"><code>f0e1dbca</code> <code>fix(vault-sync)</code><h3>Never enable Git fsmonitor</h3>
+        <p>A real product bug: macOS FSEvents never reports deleting a hard-linked note, so Git missed it. 30 of 30 failed, then 0 of 30.</p></div>
+      <div class="fix"><code>29654ba9</code> <code>test(highlights)</code><h3>Stub pandoc in meet_route fixtures</h3>
+        <p>The most-failed module: 161 failed runs from Nov 24 to Dec 5 on runners without pandoc.</p></div>
+      <div class="fix"><code>14d02c19</code> <code>feat(release)</code><h3>Merge the bump back</h3>
+        <p>Tag the bump on the tested SHA, then merge it into a moved master. Conflicts fail closed.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><b>03</b>The race, before and after</h2>
+    <div class="ba">
+      <div class="panel violet"><h3>Before: fast-forward only (Nov 24)</h3>
+        <svg style="width:100%;height:auto" viewBox="0 0 490 96" role="img" aria-label="Before: a commit lands mid-gate and the bump push is rejected">
+          <line x1="30" y1="30" x2="300" y2="30" stroke="#8a8a8a" stroke-width="5"/>
+          <path d="M60 30 C 90 30, 90 72, 130 72 L 300 72" fill="none" stroke="#6a4ce2" stroke-width="5"/>
+          <circle cx="60" cy="30" r="10" fill="#8a8a8a"/><circle cx="170" cy="30" r="10" fill="#8a8a8a"/>
+          <circle cx="300" cy="72" r="12" fill="#6a4ce2"/><path d="M293 65 l14 14 M307 65 l-14 14" stroke="#fff" stroke-width="3.5"/>
+          <text x="48" y="14" font-size="13" fill="#2a1a6e">S planned</text>
+          <text x="140" y="14" font-size="13" fill="#2a1a6e">raced commit</text>
+          <text x="318" y="68" font-size="13.5" font-weight="700" fill="#2a1a6e">bump B: push</text>
+          <text x="318" y="85" font-size="13.5" font-weight="700" fill="#2a1a6e">rejected, no tag</text>
+        </svg></div>
+      <div class="panel" style="background: var(--green-wash); color: var(--green-ink)"><h3>After: merge-back (Dec 6, v0.7.0)</h3>
+        <svg style="width:100%;height:auto" viewBox="0 0 490 96" role="img" aria-label="After: the bump is tagged v0.7.0 and merged into the moved master">
+          <line x1="30" y1="30" x2="420" y2="30" stroke="#8a8a8a" stroke-width="5"/>
+          <path d="M60 30 C 90 30, 90 72, 130 72 L 230 72 C 270 72, 270 30, 310 30" fill="none" stroke="#008a17" stroke-width="5"/>
+          <circle cx="60" cy="30" r="10" fill="#8a8a8a"/><circle cx="170" cy="30" r="10" fill="#8a8a8a"/>
+          <circle cx="230" cy="72" r="12" fill="#008a17"/><circle cx="310" cy="30" r="11" fill="#fff" stroke="#8a8a8a" stroke-width="4"/>
+          <circle cx="400" cy="30" r="10" fill="#8a8a8a"/>
+          <text x="38" y="14" font-size="13" fill="#123d24">S 73676be1</text>
+          <text x="140" y="14" font-size="13" fill="#123d24">e2e9705a</text>
+          <text x="258" y="14" font-size="13" fill="#123d24">merge M</text>
+          <text x="374" y="14" font-size="13" fill="#123d24">next</text>
+          <text x="250" y="80" dx="10" font-size="13.5" font-weight="700" fill="#123d24">B ce758da7 · tag v0.7.0</text>
+        </svg></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><b>04</b>The release, verified</h2>
+    <div class="tiles">
+      <div class="tile"><div class="stat">v0.7.0</div><p>bob-obsidian 0.6.0 → 0.7.0; the assets crate stayed at 0.1.0</p></div>
+      <div class="tile"><div class="stat">61 min</div><p>dispatch to GitHub Release; 80 min with both binary archives</p></div>
+      <div class="tile"><div class="stat">294</div><p>changelog entries: 184 added, 75 fixed, 27 breaking, 8 performance</p></div>
+      <div class="tile"><div class="stat">60 min</div><p>macOS tests, the gate's critical path (Ubuntu: 15 min)</p></div>
+    </div>
+    <div class="checks">
+      <div>Tag's parent is exactly the CI-tested SHA</div>
+      <div>Tag diff touches only versions and CHANGELOG.md</div>
+      <div>v0.7.0 is an ancestor of master</div>
+      <div>Linux archive: <code>bob --version</code> prints 0.7.0</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><b>05</b>What remains</h2>
+    <div class="remain">
+      <div class="chip"><b>Land on green only</b>Lands watch exact-SHA CI, and agents stop landing on a red master</div>
+      <div class="chip"><b>Retry lost runners</b>Rerun runner-acquisition failures automatically</div>
+      <div class="chip"><b>Atomic no-clobber installs</b>Rename instead of hard links, so Git sees deletions</div>
+      <div class="chip"><b>Honest dry-run output</b>integrate_bump.py says "would push" under <span style="white-space:nowrap">--dry-run</span></div>
+      <div class="chip"><b>Tidy merge subject</b>"chore(release): merge v0.7.0 into master"</div>
+      <div class="chip"><b>Fix a stale script test</b>install_ui's live PTY transcript test fails on clean master</div>
+    </div>
+  </section>
+
+  <footer>Source: bob-cli release train recovery · research report · 2026-12-06 · GitHub Actions data, Nov 5 – Dec 6</footer>
+</body>
+</html>

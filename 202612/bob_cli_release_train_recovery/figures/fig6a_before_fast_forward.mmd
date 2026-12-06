@@ -1,0 +1,17 @@
+---
+title: "Before: a raced push rejects the version bump (Nov 24)"
+accTitle: "Fast-forward-only release on Nov 24, 2026"
+accDescr: "The train planned 2b3817fe and ran a 42-minute CI gate. Commit 69e5fcb9 landed on master during the gate, so the release job's fast-forward push of the version bump was rejected and nothing was tagged."
+config:
+  gitGraph:
+    mainBranchName: "master"
+    showCommitLabel: true
+    rotateCommitLabel: false
+---
+gitGraph TB:
+  commit id: "2b3817fe planned SHA S"
+  branch release
+  checkout master
+  commit id: "69e5fcb9 lands mid-gate"
+  checkout release
+  commit id: "bump B: push rejected" type: REVERSE

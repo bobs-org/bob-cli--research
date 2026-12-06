@@ -1,0 +1,36 @@
+---
+title: "Where did the v0.7.0 run spend its 80 minutes?"
+accTitle: "Job graph of release run 47672725238"
+accDescr: "The plan job took 13 seconds and started four CI jobs in parallel on the planned SHA. macOS tests took 59 minutes 33 seconds and set the pace. The release job started only after all four passed, took 1 minute 33 seconds, and merged the bump back over one raced commit. Two binary jobs then took 8 minutes 34 seconds and 18 minutes 39 seconds."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 30
+    nodeSpacing: 14
+    wrappingWidth: 260
+---
+flowchart TD
+  PLAN["`**plan** · 13 s<br/>Guard says GO for SHA 73676be1`"]
+  PKG["`**package**<br/>3 min 12 s`"]
+  LINT["`**lint**<br/>8 min 2 s`"]
+  UBU["`**Ubuntu tests**<br/>14 min 49 s`"]
+  MAC["`**macOS tests**<br/>59 min 33 s`"]
+  REL["`**release** · 1 min 33 s<br/>Waits for all four CI jobs<br/>Merges the bump back over 1 raced commit<br/>Tags v0.7.0; publishes the Release`"]
+  BINL["`**Linux binaries**<br/>8 min 34 s`"]
+  BINM["`**macOS binaries**<br/>18 min 39 s`"]
+  PLAN -->|"starts"| PKG
+  PLAN -->|"starts"| LINT
+  PLAN -->|"starts"| UBU
+  PLAN -->|"starts"| MAC
+  PKG -->|"green"| REL
+  LINT -->|"green"| REL
+  UBU -->|"green"| REL
+  MAC ==>|"green last:<br/>critical path"| REL
+  REL -->|"build from tag"| BINL
+  REL -->|"build from tag"| BINM
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class PLAN,LINT,PKG,UBU,BINL,BINM focus
+  class MAC risk
+  class REL outcome

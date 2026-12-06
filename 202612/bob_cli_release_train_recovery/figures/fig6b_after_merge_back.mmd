@@ -1,0 +1,20 @@
+---
+title: "After: the bump is tagged, then merged back (Dec 6)"
+accTitle: "Merge-back release of v0.7.0 on Dec 6, 2026"
+accDescr: "The train planned 73676be1 and ran the full CI gate. Commit e2e9705a landed on master 19 seconds after dispatch. The release job committed the version bump ce758da7 on the planned SHA, tagged it v0.7.0, and merged it into master as 3d82320a."
+config:
+  gitGraph:
+    mainBranchName: "master"
+    showCommitLabel: true
+    rotateCommitLabel: false
+---
+gitGraph TB:
+  commit id: "73676be1 planned SHA S"
+  branch release
+  checkout master
+  commit id: "e2e9705a lands mid-gate"
+  checkout release
+  commit id: "ce758da7 bump B" tag: "v0.7.0"
+  checkout master
+  merge release id: "3d82320a merge-back M"
+  commit id: "55c2f49f next landing"

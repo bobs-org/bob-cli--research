@@ -1,0 +1,44 @@
+[
+ {
+  "isLatest": true,
+  "name": "bob-obsidian-v0.7.0",
+  "publishedAt": "2026-12-06T17:24:45Z",
+  "tagName": "v0.7.0"
+ },
+ {
+  "isLatest": false,
+  "name": "bob-obsidian-v0.6.0",
+  "publishedAt": "2026-11-22T18:18:25Z",
+  "tagName": "v0.6.0"
+ },
+ {
+  "isLatest": false,
+  "name": "bob-obsidian-v0.5.0",
+  "publishedAt": "2026-11-07T15:26:10Z",
+  "tagName": "v0.5.0"
+ },
+ {
+  "isLatest": false,
+  "name": "v0.4.0",
+  "publishedAt": "2026-10-27T14:46:42Z",
+  "tagName": "v0.4.0"
+ },
+ {
+  "isLatest": false,
+  "name": "v0.3.1",
+  "publishedAt": "2026-10-23T15:37:50Z",
+  "tagName": "v0.3.1"
+ },
+ {
+  "isLatest": false,
+  "name": "v0.3.0",
+  "publishedAt": "2026-10-22T15:51:48Z",
+  "tagName": "v0.3.0"
+ },
+ {
+  "isLatest": false,
+  "name": "v0.2.0",
+  "publishedAt": "2026-10-21T04:01:46Z",
+  "tagName": "v0.2.0"
+ }
+]
