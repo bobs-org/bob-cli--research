@@ -1,0 +1,53 @@
+---
+title: "How should a person specify a subtrack?"
+accTitle: "Schema Card subtrack authoring today versus proposed"
+accDescr: "Today only the Parent picker reparents an existing choice and c adds a root. The proposal treats the choice list as an outline: add as a child, indent, and keep the picker for a distant parent."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 12
+    wrappingWidth: 200
+---
+flowchart TB
+  subgraph TODAY["Today"]
+    direction TB
+    TSEL["`**Select a choice**`"]
+    TP["`**Press p**`"]
+    TPICK["`**Parent picker**`"]
+    TSET["`**choice.set parent**`"]
+    TADD["`**c always adds a root**`"]
+    TSEL --> TP
+    TP --> TPICK
+    TPICK --> TSET
+    TSEL -.-> TADD
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    PSEL["`**Select a choice**`"]
+    PJOB{{"`**What is the job?**`"}}
+    PCHILD["`**c adds a child**`"]
+    PTAB["`**Tab indents**`"]
+    PP["`**p for a distant parent**`"]
+    PBOB["`**bob albums update**`"]
+    PSEL --> PJOB
+    PJOB -->|new section| PCHILD
+    PJOB -->|nearby nest| PTAB
+    PJOB -->|jump| PP
+    PCHILD ==> PBOB
+    PTAB ==> PBOB
+    PP ==> PBOB
+  end
+  TSET -.->|complete the outline| PSEL
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef proposed stroke-dasharray:5 3
+  class PSEL,PCHILD,PTAB,PP focus
+  class PJOB decision
+  class PBOB outcome
+  class PCHILD proposed
+  class PTAB proposed
+  class PP proposed
+  style TODAY fill:none,stroke:#6B7280
+  style PROPOSED fill:none,stroke:#2E7D4F
