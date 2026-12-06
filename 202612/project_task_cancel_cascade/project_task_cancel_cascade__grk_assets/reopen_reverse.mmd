@@ -1,0 +1,31 @@
+---
+title: "What happens when a cancelled project is reopened?"
+accTitle: "Reopen reverse for cascade-cancelled children"
+accDescr: "Reopening the project task restores only children tagged #prj_is_canceled to their derived open rank in the same write. Person-authored cancels and completed work stay closed. Reconcile heals a hand edit."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 12
+    wrappingWidth: 260
+---
+flowchart TD
+  OPEN["`**Reopen ^prj**<br/>Alt+] or hand edit`"]
+  Q{{"`**Child has the tag?**`"}}
+  REST["`**Restore derived rank**<br/>strip tag and cancelled date`"]
+  HARD["`**Stay cancelled**<br/>person-authored close`"]
+  DONE["`**Stay done**<br/>completed work`"]
+  HEAL["`**Reconcile heals**<br/>if the gesture missed`"]
+  OPEN ==> Q
+  Q -->|Yes #prj_is_canceled| REST
+  Q -->|Cancelled without tag| HARD
+  Q -->|Done| DONE
+  REST -.->|"archive skip until then"| HEAL
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef proposed stroke-dasharray:5 3
+  class OPEN focus
+  class HEAL focus
+  class HEAL proposed
+  class Q decision
+  class REST,HARD,DONE outcome

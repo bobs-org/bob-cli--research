@@ -1,0 +1,38 @@
+---
+title: "What happens when you cancel a project task?"
+accTitle: "Today versus proposed project cancel"
+accDescr: "Today, cancelling a project task frees eligible residents. The proposal cancels those residents with the project and restores them if the project reopens."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 28
+    wrappingWidth: 220
+---
+flowchart LR
+  subgraph TODAY["Today"]
+    direction TB
+    T1["`**Cancel ^prj**`"]
+    T2["`**Strip #prj_is_blocked**`"]
+    T3["`**Residents stay open**<br/>eligible ones become Ready`"]
+    T1 ==> T2
+    T2 --> T3
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    P1["`**Cancel ^prj**`"]
+    P2["`**Cancel open residents**<br/>[-] plus #prj_is_canceled`"]
+    P3["`**Reopen restores them**<br/>derived open rank`"]
+    P1 ==> P2
+    P2 -.->|"later reopen"| P3
+  end
+  TODAY ~~~ PROPOSED
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef proposed stroke-dasharray:5 3
+  class T1,T2,P1 focus
+  class T3 risk
+  class P2,P3 outcome
+  class P2,P3 proposed
+  style TODAY fill:none,stroke:#C0392B
+  style PROPOSED fill:none,stroke:#2E7D4F
