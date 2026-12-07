@@ -1,0 +1,36 @@
+---
+title: "Which surfaces share the bob planner, and which is an editor twin?"
+accTitle: "Reparent surface routing"
+accDescr: "Library surfaces and bob task move call one bob planner. Ctrl+Shift+M stays an editor twin that writes YAML parent in the same undoable transaction."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 14
+    wrappingWidth: 240
+---
+flowchart TD
+  Q{{"`**Where is the gesture?**`"}}
+  LIB["`**Library surfaces**<br/>CLI, Lives under, Mac, Command Mode`"]
+  ROW{{"`**Editor move?**`"}}
+  TWIN["`**Plugin YAML twin**<br/>same undo as the move`"]
+  HOOK["`**task-move hook**<br/>CLI and capture routing`"]
+  PLAN["`**Shared bob planner**<br/>move task, project parent`"]
+  TASK["`**Reading task**<br/>new residence`"]
+  PARENT["`**Parent projection**<br/>YAML plus embed`"]
+  Q -->|"library note or panel"| LIB
+  Q -->|"task row"| ROW
+  ROW -->|Yes| TWIN
+  ROW -->|No| HOOK
+  LIB ==> PLAN
+  HOOK --> PLAN
+  PLAN --> TASK
+  PLAN --> PARENT
+  TWIN --> PARENT
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef proposed stroke-dasharray:5 3
+  class Q,ROW decision
+  class LIB,HOOK,PLAN,TWIN focus
+  class TASK,PARENT outcome
+  class PLAN,TWIN,HOOK,PARENT proposed

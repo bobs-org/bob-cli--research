@@ -1,0 +1,45 @@
+---
+title: "What does a reading-task refile write today versus under the proposal?"
+accTitle: "Today versus proposed writes after refiling a reading task"
+accDescr: "Today the task and managed embed update immediately while YAML parent, Ref Card crumbs, and follow-ups wait. The proposal writes the parent projection now and escorts co-resident follow-ups on library surfaces."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 220
+---
+flowchart LR
+  subgraph TODAY["Today after Ctrl+Shift+M"]
+    direction TB
+    T_TASK["`**Reading task**<br/>moves now`"]
+    T_EMBED["`**Managed embed**<br/>rewrites now`"]
+    T_YAML["`**YAML parent**<br/>waits for scan`"]
+    T_CRUMB["`**Ref Card crumbs**<br/>stay stale`"]
+    T_FOLLOW["`**Follow-up tasks**<br/>stay behind`"]
+    T_TASK --> T_EMBED
+    T_TASK -.->|"next scan"| T_YAML
+    T_YAML --> T_CRUMB
+    T_TASK -.->|"left in old note"| T_FOLLOW
+  end
+  subgraph PROPOSED["Proposed bob ref reparent"]
+    direction TB
+    P_TASK["`**Reading task**<br/>moves now`"]
+    P_EMBED["`**Managed embed**<br/>rewrites now`"]
+    P_YAML["`**YAML parent**<br/>writes now`"]
+    P_CRUMB["`**Ref Card crumbs**<br/>match residence`"]
+    P_FOLLOW["`**Co-resident follow-ups**<br/>escort on CLI`"]
+    P_TASK --> P_EMBED
+    P_TASK ==>|"same transaction"| P_YAML
+    P_YAML --> P_CRUMB
+    P_TASK -.->|"library surfaces"| P_FOLLOW
+  end
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef proposed stroke-dasharray:5 3
+  class T_TASK,T_EMBED,P_TASK,P_EMBED focus
+  class T_YAML,T_CRUMB,T_FOLLOW risk
+  class P_YAML,P_CRUMB,P_FOLLOW outcome
+  class P_YAML,P_CRUMB,P_FOLLOW proposed
+  style TODAY fill:none,stroke:#C0392B
+  style PROPOSED fill:none,stroke:#2E7D4F
