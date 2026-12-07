@@ -1,0 +1,30 @@
+---
+title: "How should a zettel triage verdict land?"
+accTitle: "Zettel triage verdict landing path"
+accDescr: "Review happens in one capture draft. One capture writes status, section, and a nested triage note onto each record. Album sync refreshes tracks once. Future hide is optional."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart TD
+  Q{{"`**Need to edit verdicts?**`"}}
+  DRAFT["`**Edit one capture draft**<br/>One item per record`"]
+  CAP["`**One bob capture**<br/>Set status and section<br/>Append one nested note`"]
+  SYNC["`**bob albums sync once**<br/>Status tracks refresh`"]
+  HIDE["`**Later #hide on #triage**<br/>Out of scope now`"]
+  Q -->|Yes| DRAFT
+  Q -->|Dry-run is enough| CAP
+  DRAFT ==> CAP
+  CAP ==> SYNC
+  SYNC -.->|"when hide ships"| HIDE
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q decision
+  class DRAFT,CAP focus
+  class SYNC outcome
+  class HIDE muted
+  class HIDE proposed
