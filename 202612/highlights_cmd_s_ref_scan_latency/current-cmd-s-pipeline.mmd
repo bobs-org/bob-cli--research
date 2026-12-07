@@ -1,0 +1,33 @@
+---
+title: "What actually runs after Command-S in Highlights?"
+accTitle: "Highlights Command-S scan pipeline"
+accDescr: "Command-S saves in Highlights. Bob Mac Capture listens without consuming the key, waits for the save to settle, then runs a full-library bob ref scan with attended marker writes."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 12
+    wrappingWidth: 260
+---
+flowchart TD
+  KEY["`**Command-S**<br/>Highlights Save`"]
+  LISTEN["`**Passive listener**<br/>key still reaches Highlights`"]
+  SAVE["`**Native PDF save**<br/>can hitch a few seconds`"]
+  SCOPE["`**Read front tab path**<br/>lib or xlib only`"]
+  WAIT["`**Settle wait**<br/>1s quiet, 2.5s fallback, 10s cap`"]
+  SCAN["`**bob ref scan -a -w**<br/>whole library, JSON report`"]
+  PLAN["`**Plan every PDF**<br/>about 8s for ~350 files`"]
+  MARK["`**Attended -w write**<br/>coordinate, save, reload`"]
+
+  KEY ==> LISTEN
+  KEY --> SAVE
+  LISTEN --> SCOPE
+  SCOPE --> WAIT
+  WAIT --> SCAN
+  SCAN --> PLAN
+  PLAN --> MARK
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class KEY,LISTEN,SCOPE,WAIT focus
+  class SCAN outcome
+  class SAVE,PLAN,MARK risk

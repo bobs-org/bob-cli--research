@@ -1,0 +1,31 @@
+---
+title: "Which command should each Highlights gesture run?"
+accTitle: "Recommended scan versus sync split"
+accDescr: "Highlights Command-S imports annotations from the saved PDF only. Bob Refs Command-S and the cron keep the full library scan. A new remote-host flag is not the fix."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 12
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Saved one library PDF?**`"}}
+  Q2{{"`**Who asked to scan?**`"}}
+  TARGET["`**Targeted note import**<br/>that PDF only, no -w`"]
+  FULL["`**Full library scan**<br/>bob ref scan -a -w`"]
+  CRON["`**Scheduled scan**<br/>bob ref scan -w, no -a`"]
+  FLAG["`**New remote flag**<br/>solves a retired hook`"]
+
+  Q1 -->|Yes, Highlights Command-S| TARGET
+  Q1 -->|No| Q2
+  Q2 -->|Bob Refs Command-S| FULL
+  Q2 -->|15-minute cron| CRON
+  Q1 -.->|user's flag idea| FLAG
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class Q1,Q2 decision
+  class TARGET,FULL,CRON outcome
+  class FLAG muted
+  class FLAG proposed
