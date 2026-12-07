@@ -1,0 +1,39 @@
+---
+title: "Which path changes where a reference lives?"
+accTitle: "Reference reparent routing"
+accDescr: "Ctrl+Shift+M uses the JavaScript move engine; bob task move, capture, and the proposed bob ref reparent use the Rust task-move engine; both engines apply one shared residence rule so the reading task, managed embed, and frontmatter parent change in one write batch; the scan only repairs hand edits."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 26
+    nodeSpacing: 14
+    wrappingWidth: 220
+---
+flowchart TB
+  T1["`**Ctrl+Shift+M**<br/>on the reading task`"]
+  T2["`**bob task move**<br/>capture, inbox route`"]
+  R1["`**Reference-side gestures**<br/>Ctrl+Shift+-, Ref Card, Bob Refs`"]
+  JS["`**Nav plugin engine**<br/>JavaScript, no commit`"]
+  REP["`**bob ref reparent**<br/>resolves reference and era`"]
+  RS["`**Rust task-move engine**<br/>guarded writes, one commit`"]
+  RULE["`**Shared residence rule**<br/>golden vectors keep twins equal`"]
+  OUT["`**One write batch**<br/>task, embed, and parent: agree`"]
+  SCAN["`**bob ref scan**<br/>backstop for hand edits`"]
+  T1 --> JS
+  T2 --> RS
+  R1 -.->|"proposed"| REP
+  REP -.->|"proposed"| RS
+  JS -.->|"proposed twin"| RULE
+  RS -.->|"proposed"| RULE
+  RULE ==> OUT
+  SCAN -->|"repairs, now loudly"| OUT
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class T1,T2,R1,SCAN muted
+  class JS,RS focus
+  class REP focus
+  class REP proposed
+  class RULE outcome
+  class RULE proposed
+  class OUT outcome
