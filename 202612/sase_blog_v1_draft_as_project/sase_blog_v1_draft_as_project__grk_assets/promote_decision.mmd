@@ -1,0 +1,28 @@
+---
+title: "Should you work the PLAN task today?"
+accTitle: "When to promote v1-draft"
+accDescr: "v1-draft has no children today. If sittings need lanes, seed requirements then promote. If they do not, cancel the PLAN task. Promoting empty creates a hollow leaf."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 16
+    wrappingWidth: 220
+---
+flowchart TD
+  Q1{{"`**Does v1-draft have**<br/>**child work?**`"}}
+  Q2{{"`**Will sittings need**<br/>**their own lanes?**`"}}
+  HOLLOW["`**Hollow leaf**<br/>Empty project in the catalog`"]
+  KEEP["`**Keep one outcome task**<br/>Cancel the PLAN task`"]
+  SEED["`**Seed 5-8 reqs first**<br/>Then promote`"]
+  Q1 -->|"No children"| Q2
+  Q1 -.->|"Promote empty anyway"| HOLLOW
+  Q2 -->|No| KEEP
+  Q2 -->|Yes| SEED
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef proposed stroke-dasharray:5 3
+  class Q1,Q2 decision
+  class KEEP,SEED outcome
+  class HOLLOW risk
+  class HOLLOW proposed

@@ -1,0 +1,41 @@
+---
+title: "Where should each kind of v1 work live?"
+accTitle: "Recommended homes for v1 draft work"
+accDescr: "The album and spine stay the content system. Sitting tasks and the ^prj live in a seeded leaf. Triage, refs, and intro-v1 stay on the parent."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 14
+    wrappingWidth: 200
+---
+flowchart TD
+  subgraph CONTENT["Content system"]
+    direction TB
+    ALBUM["`**zettel album**<br/>anchor, fold, placed`"]
+    SPINE["`**sase_blog_contents**<br/>the prose canvas`"]
+  end
+  subgraph LEAF["Proposed leaf sase_blog_v1_draft"]
+    direction TB
+    SITS["`**5-8 sitting tasks**<br/>own Ready cap of 5`"]
+    PRJ["`**^prj**<br/>The v1 draft is finished`"]
+  end
+  subgraph PARENT["sase_blog parent"]
+    direction TB
+    TRIAGE["`**Triage and freeze**<br/>stay on the parent`"]
+    REFS["`**Ref tasks**<br/>stay on the parent`"]
+    INTRO["`**intro-v1**<br/>write last`"]
+  end
+  CONTENT --> LEAF
+  LEAF --> PARENT
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class ALBUM,SPINE focus
+  class SITS,PRJ outcome
+  class TRIAGE,REFS,INTRO muted
+  class SITS proposed
+  class PRJ proposed
+  style CONTENT fill:none,stroke:#3B78C2
+  style LEAF fill:none,stroke:#2E7D4F
+  style PARENT fill:none,stroke:#6B7280

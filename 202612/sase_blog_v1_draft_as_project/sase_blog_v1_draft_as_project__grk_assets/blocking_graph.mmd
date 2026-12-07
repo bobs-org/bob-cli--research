@@ -1,0 +1,30 @@
+---
+title: "What does v1-draft currently gate?"
+accTitle: "v1-draft blocking graph"
+accDescr: "The PLAN task is the only open blocker of v1-draft. v1-draft blocks launch, pre-blog, and the intro-last task."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 200
+---
+flowchart TD
+  PLAN["`**PLAN task**<br/>Move v1-draft to a project`"]
+  V1["`**v1-draft**<br/>Finish the full v1 post`"]
+  subgraph WAIT["Blocked until v1-draft closes"]
+    direction TB
+    LAUNCH["`**sase_blog_launch**<br/>11 open, none shown`"]
+    PRE["`**sase_pre_blog**<br/>21 open, none shown`"]
+    INTRO["`**intro-v1**<br/>write last`"]
+  end
+  PLAN ==>|"only open blocker"| V1
+  V1 ==>|"blocks"| LAUNCH
+  V1 -->|"blocks"| PRE
+  V1 -->|"blocks"| INTRO
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class PLAN decision
+  class V1 focus
+  class LAUNCH,PRE,INTRO risk
+  style WAIT fill:none,stroke:#C0392B
