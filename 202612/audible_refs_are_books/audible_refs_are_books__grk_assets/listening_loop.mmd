@@ -1,0 +1,34 @@
+---
+title: "Where does an Audible book live while Bryan listens?"
+accTitle: "Audible book objects in Bob"
+accDescr: "Audible keeps the audio. Bob owns a catalog PDF, a books reference note, and a reading task that joins Today under a READ pomodoro."
+config:
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 12
+    wrappingWidth: 180
+---
+flowchart TB
+  subgraph APP["Audible app"]
+    AUDIO["`**Audio and position**`"]
+  end
+  subgraph LIB["Bob library"]
+    PDF["`**Catalog PDF**`"]
+    NOTE["`**Reference note**`"]
+    TASK["`**Reading task**`"]
+    PDF -->|"scan files"| NOTE
+    NOTE -->|"embed"| TASK
+    TASK -->|"projects parent"| NOTE
+  end
+  URL["`**Product URL**`"] ==> PDF
+  CHIP["`**Listen chip**`"] -.-> AUDIO
+  TODAY["`**bob ref today**`"] -->|"READ pomodoro"| TASK
+  CAP["`**Capture notes**`"] -->|"fleeting bullets"| TASK
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class URL,CHIP,TODAY,CAP focus
+  class PDF,NOTE,TASK outcome
+  class AUDIO muted
+  style APP fill:none,stroke:#6B7280
+  style LIB fill:none,stroke:#2E7D4F
