@@ -1,0 +1,26 @@
+---
+title: "Where does a #hide note bullet appear?"
+accTitle: "Hide surfaces for note bullets"
+accDescr: "Source notes stay visible. Stored tracks always omit tagged trees. Reading editions and their PDFs omit them unless --show-hidden is passed."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 12
+    wrappingWidth: 200
+---
+flowchart TD
+  SRC["`**Source note**`"]
+  SRC -->|"authoring"| VIS["`**Stay visible**`"]
+  SRC -->|"albums sync"| TRACK["`**Stored track**`"]
+  SRC -->|"ref create"| ED["`**Reading edition**`"]
+  ED --> PDF["`**Highlights PDF**`"]
+  TRACK ==> OMIT["`**Omit trees + count**`"]
+  ED -->|"default"| OMIT
+  PDF -->|"follows edition"| OMIT
+  ED -.->|"--show-hidden"| FULL["`**Today's full notes**`"]
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef proposed stroke-dasharray:5 3
+  class SRC,VIS,ED,PDF,TRACK focus
+  class OMIT,FULL outcome
+  class FULL proposed
