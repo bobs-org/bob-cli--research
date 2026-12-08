@@ -1,0 +1,37 @@
+---
+title: "What does typing #t do?"
+accTitle: "Capture panel #t today versus after adding TEST"
+accDescr: "Today #t opens a substring menu and does not auto-apply. After TEST is in types: with a type lead, #t unique-applies #test and types the lead E2E test."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 22
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart LR
+  subgraph TODAY["Today"]
+    direction TB
+    T1["`**Type #t**`"]
+    T2["`**Menu stays open**<br/>MEET, WRITE, typed T`"]
+    T3["`**auto_apply: none**<br/>capture of #test refuses`"]
+    T1 --> T2 --> T3
+  end
+  subgraph AFTER["After TEST in types:"]
+    direction TB
+    A1["`**Type #t**`"]
+    A2["`**Unique prefix of TEST**`"]
+    A3["`**#test E2E test ▌**<br/>type plus configured lead`"]
+    A1 --> A2 --> A3
+  end
+  TODAY ~~~ AFTER
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class T1,A1 muted
+  class T2,A2 focus
+  class T3 risk
+  class A3 outcome
+  style TODAY fill:none,stroke:#6B7280
+  style AFTER fill:none,stroke:#3B78C2
