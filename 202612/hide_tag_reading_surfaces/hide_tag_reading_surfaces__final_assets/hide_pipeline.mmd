@@ -1,0 +1,40 @@
+---
+title: "Where does #hide act, and where is the count shown?"
+accTitle: "Hidden note pipeline"
+accDescr: "Each record body passes once through a shared hide pass before chrome stripping; the stored track page and the PDF edition both consume the filtered body and the hidden-note count."
+config:
+  flowchart:
+    rankSpacing: 18
+    nodeSpacing: 14
+    wrappingWidth: 260
+---
+flowchart TD
+  SRC["`**Record note**<br/>source keeps every bullet`"]
+  HIDE["`**Hidden-note pass**<br/>drop tagged subtrees, count roots`"]
+  EMPTY["`**Emptied Notes heading**<br/>dropped too`"]
+  CHROME["`**record_chrome**<br/>walk line, legacy Source`"]
+  Q{{"`**Which surface?**`"}}
+  TRACK["`**Track page**<br/>always hides`"]
+  PDF["`**PDF edition**<br/>hides unless -U`"]
+  TMETA["`**Tally + meta line**<br/>· N hidden notes`"]
+  TREP["`**albums report**<br/>per-track total`"]
+  PMETA["`**Card meta + masthead**<br/>N hidden notes (-U restores)`"]
+  PREF["`**Ref note property**<br/>hidden_notes: N`"]
+  SRC ==> HIDE
+  HIDE --> EMPTY
+  EMPTY --> CHROME
+  CHROME --> Q
+  Q -->|"bob albums sync"| TRACK
+  Q -->|"bob ref create"| PDF
+  TRACK --> TMETA
+  TRACK -.->|"optional"| TREP
+  PDF --> PMETA
+  PDF --> PREF
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef proposed stroke-dasharray:5 3
+  class HIDE,EMPTY focus
+  class Q decision
+  class TMETA,PMETA,PREF,TREP outcome
+  class TREP proposed
