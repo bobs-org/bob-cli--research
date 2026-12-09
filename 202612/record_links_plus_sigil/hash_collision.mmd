@@ -1,0 +1,25 @@
+---
+title: "Why can a first-level - #stem not be a record link?"
+accTitle: "Hash at bullet start is already a drawer shortcut"
+accDescr: "A first-level capture bullet that begins with hash already names a drawer or section. The primary record-link gesture is a note that is only the sibling, so that position cannot also mean a record ref."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 240
+---
+flowchart TD
+  Q{{"`**First-level bullet<br/>starts with #stem?**`"}}
+  DRAW["`**Drawer / section**<br/>inserts a whole-bold title`"]
+  LINK["`**Record ref**<br/>writes a sibling wikilink`"]
+  BOTH["`**Both meanings**<br/>cannot share this position`"]
+  Q -->|"today, and Bryan's should"| DRAW
+  Q -->|"w9 #stem plan"| LINK
+  DRAW --> BOTH
+  LINK --> BOTH
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q decision
+  class BOTH risk
+  class DRAW,LINK muted

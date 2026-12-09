@@ -1,0 +1,31 @@
+---
+title: "What do # and + do on a record capture item?"
+accTitle: "Record-item hash versus plus routing"
+accDescr: "Today hash opens a task drawer or type menu and plus opens a parent-task picker that commit refuses. The proposal keeps hash for H2 sections and reclaims plus for same-album record refs."
+config:
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 10
+    wrappingWidth: 260
+---
+flowchart TD
+  subgraph TODAY["Today, grammar 43"]
+    direction TB
+    T1["`**- #** opens the task-drawer catalog`"]
+    T2["`**word #** opens the type menu, then refuses or tags`"]
+    T3["`**- +** and **word +** open the parent-task picker; commit refuses`"]
+    T1 --> T2 --> T3
+  end
+  subgraph PROPOSED["Proposed successor"]
+    direction TB
+    P1["`**- #** opens the record H2 section menu`"]
+    P2["`**- +stem** and **word +stem** open the record-ref menu; commit writes a wikilink`"]
+    P1 --> P2
+  end
+  TODAY --> PROPOSED
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class T1,T2,T3 risk
+  class P1,P2 outcome
+  style TODAY fill:none,stroke:#C0392B
+  style PROPOSED fill:none,stroke:#2E7D4F
