@@ -1,0 +1,37 @@
+---
+title: "What does `@sa` match today versus `@1sa`?"
+accTitle: "Today versus kind-filtered album completion"
+accDescr: "Plain `@sa` returns 38 mixed routes, 35 of them projects. A configured `@1` filter leaves the one album `sase_blog_zettel/`."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart LR
+  subgraph TODAY["Today, `@sa`"]
+    direction TB
+    SA["`**38 routes**<br/>prefix or substring sa`"]
+    P["`**35 projects**<br/>sase, sase_art, …`"]
+    N["`**2 notebooks**<br/>sase_ideas, …`"]
+    A["`**1 album**<br/>sase_blog_zettel/`"]
+    SA --> P
+    SA --> N
+    SA --> A
+  end
+  subgraph PROPOSED["Proposed, `@1sa`"]
+    direction TB
+    F["`**Kind digit 1**<br/>album filter`"]
+    Q["`**Query sa**<br/>unique album prefix`"]
+    Z["`**auto_apply**<br/>sase_blog_zettel/`"]
+    F --> Q
+    Q --> Z
+  end
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef proposed stroke-dasharray:5 3
+  class SA,P,N muted
+  class A,F,Q,Z outcome
+  class F,Q,Z proposed
+  style TODAY fill:none,stroke:#6B7280
+  style PROPOSED fill:none,stroke:#2E7D4F

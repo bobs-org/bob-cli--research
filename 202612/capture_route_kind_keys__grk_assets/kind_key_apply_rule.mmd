@@ -1,0 +1,30 @@
+---
+title: "When may bob auto-apply a kind-key route?"
+accTitle: "Kind-key auto-apply eligibility"
+accDescr: "A configured digit, a nonempty query, unique prefix or unique infix, a safe re-parse, and the auto-apply flag together offer auto_apply; every other branch keeps the filtered menu."
+config:
+  flowchart:
+    rankSpacing: 8
+    nodeSpacing: 10
+    wrappingWidth: 220
+---
+flowchart TD
+  DIGIT{{"`**Configured digit?**<br/>Next char is not a digit`"}}
+  UNIQUE{{"`**One match?**<br/>Prefix first, else infix`"}}
+  PARSE{{"`**Safe re-parse?**<br/>Same route field`"}}
+  MENU["`**Keep the filtered menu**`"]
+  OFFER["`**Offer auto_apply**`"]
+  DIGIT -->|"No, empty query,<br/>or unconfigured"| MENU
+  DIGIT -->|"Yes, query nonempty"| UNIQUE
+  UNIQUE -->|"Zero or several"| MENU
+  UNIQUE -->|"Exactly one"| PARSE
+  PARSE -->|"No"| MENU
+  PARSE -->|"Yes, flag on"| OFFER
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class DIGIT,UNIQUE,PARSE decision
+  class OFFER outcome
+  class MENU muted
+  class DIGIT,UNIQUE,PARSE,OFFER,MENU proposed
