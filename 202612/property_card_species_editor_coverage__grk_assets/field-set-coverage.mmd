@@ -1,0 +1,28 @@
+---
+title: "Which field.set options can the Schema Card write?"
+accTitle: "Album field.set coverage"
+accDescr: "Label, required, suggest, default, and description already write. Min and max always show. Numbered is painted only."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 12
+    wrappingWidth: 240
+---
+flowchart TD
+  SET["`**field.set**<br/>bob albums update`"]
+  L["`**label · required · suggest**<br/>Form and ! / s toggles write`"]
+  D["`**default · description**<br/>Edit-field form writes`"]
+  M["`**min / max**<br/>Always shown, any kind`"]
+  N["`**numbered**<br/>Painted only, no control`"]
+  SET --> L
+  L --> D
+  D --> M
+  D -.-> N
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef proposed stroke-dasharray:5 3
+  class SET focus
+  class L,D outcome
+  class M,N risk
+  class N proposed

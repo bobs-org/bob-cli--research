@@ -1,0 +1,32 @@
+---
+title: "Where should an authored type-specific field be edited?"
+accTitle: "Species editor routing"
+accDescr: "Identity and derived keys stay locked. Authored type-specific fields with a writer go to the species equals editor. Remaining loose keys stay on the generic plus editor."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 240
+---
+flowchart TD
+  Q1{{"`**Identity or derived?**`"}}
+  Q2{{"`**Type-specific authored?**`"}}
+  Q3{{"`**Writer op exists?**`"}}
+  LOCK["`**Locked row**<br/>YAML y for identity`"]
+  EQ["`**Species = editor**<br/>Modal, chip, or gesture`"]
+  PLUS["`**Generic + editor**<br/>Loose keys including created`"]
+  YAML["`**YAML y only**<br/>Until a writer ships`"]
+  Q1 -->|Yes| LOCK
+  Q1 -->|No| Q2
+  Q2 -->|No| PLUS
+  Q2 -->|Yes| Q3
+  Q3 -->|Yes| EQ
+  Q3 -->|No| YAML
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q1,Q2,Q3 decision
+  class EQ outcome
+  class LOCK,PLUS muted
+  class YAML risk
