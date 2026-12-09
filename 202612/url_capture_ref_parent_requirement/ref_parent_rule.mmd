@@ -1,0 +1,36 @@
+---
+title: "Which URL captures must name a parent?"
+accTitle: "Reference parent requirement decision flow"
+accDescr: "Decision flow for the proposed rule: Keep pull keeps its inbox default; bob capture items that queue a new reference job must name a parent via existing route syntax; library hits and plain tasks are exempt; a typed inbox token remains a deliberate file-later hatch."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 230
+---
+flowchart TD
+  ENTRY{{"`**Which entry point?**`"}}
+  KEEP["`**Keep pull unchanged**<br/>note @route, -P, prompt,<br/>else gkeep_inbox`"]
+  Q_JOB{{"`**Queues a new ref job?**`"}}
+  PASS["`**No rule applies**<br/>tasks, -R, library and<br/>spool hits stay as today`"]
+  Q_SRC{{"`**Parent named?**<br/>@route, @@route, -r`"}}
+  REQ["`**Refuse: ref_parent_required**<br/>whole batch, nothing written;<br/>Mac opens parent picker`"]
+  QUEUE["`**Queue under that parent**<br/>typed @mac_inbox stays a<br/>deliberate file-later hatch`"]
+
+  ENTRY -->|"bob gkeep pull"| KEEP
+  ENTRY -->|"bob capture<br/>(panel or CLI)"| Q_JOB
+  Q_JOB -->|"No"| PASS
+  Q_JOB -->|"Yes: not_found,<br/>legacy, unknown"| Q_SRC
+  Q_SRC -->|"No (today:<br/>silent mac_inbox)"| REQ
+  Q_SRC ==>|"Yes"| QUEUE
+  REQ -.->|"pick or type a route,<br/>then resubmit"| QUEUE
+
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef proposed stroke-dasharray:5 3
+
+  class ENTRY,Q_JOB,Q_SRC decision
+  class KEEP,PASS,QUEUE outcome
+  class REQ risk
+  class REQ proposed
