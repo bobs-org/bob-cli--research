@@ -1,0 +1,28 @@
+---
+title: "How does File under still file under mac_inbox?"
+accTitle: "File under default-inbox paths"
+accDescr: "After a pasted URL opens File under with mac_inbox selected, Return, Cmd-Return, and Esc all still land the reading task in mac_inbox."
+config:
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 10
+    wrappingWidth: 220
+---
+flowchart TD
+  PASTE["`**Paste a bare URL**`"]
+  OPEN["`**File under opens**<br/>mac_inbox is row 0`"]
+  Q{{"`**What key is pressed?**`"}}
+  RET["`**Return**<br/>inserts @mac_inbox`"]
+  CMD["`**Cmd-Return**<br/>inserts and submits`"]
+  ESC["`**Esc then Return**<br/>default parent, list stays closed`"]
+  INBOX["`**Reading task in mac_inbox**`"]
+  PASTE --> OPEN --> Q
+  Q -->|Return| RET --> INBOX
+  Q -->|Cmd-Return| CMD --> INBOX
+  Q -->|Esc| ESC --> INBOX
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q decision
+  class PASTE,OPEN focus
+  class RET,CMD,ESC,INBOX risk
