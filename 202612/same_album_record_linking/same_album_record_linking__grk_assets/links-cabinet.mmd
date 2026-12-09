@@ -1,0 +1,26 @@
+---
+title: "How should the Links cabinet show direction?"
+accTitle: "Record card Links cabinet layout"
+accDescr: "The cabinet header counts unique neighbors. Both-ways rows sit first, then outbound with excerpts from this note, then inbound with excerpts from the other note. Walk-line neighbors stay on the rail."
+config:
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 10
+    wrappingWidth: 240
+---
+flowchart TD
+  HEAD["`**Links · 3 out · 2 in**<br/>open at 1 to 10 neighbors`"]
+  BOTH["`**Both ways ⇄**<br/>Mayor vs Cockpit`"]
+  OUT["`**Out →**<br/>Fold into that zettel`"]
+  IN["`**In ←**<br/>Cited from a hub note`"]
+  RAIL["`**Walk rail ‹ ›**<br/>structural neighbors stay here`"]
+  HEAD --> BOTH
+  BOTH --> OUT
+  OUT --> IN
+  IN -.-> RAIL
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class HEAD focus
+  class BOTH,OUT,IN outcome
+  class RAIL muted

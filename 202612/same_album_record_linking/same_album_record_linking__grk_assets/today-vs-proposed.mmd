@@ -1,0 +1,37 @@
+---
+title: "What should #pho write on a restaurant note?"
+accTitle: "Today versus proposed hash on record notes"
+accDescr: "Today a hash opens task types and the capture is refused. The proposal opens sibling records and stores a titled wikilink the Links cabinet can read."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 16
+    wrappingWidth: 260
+---
+flowchart TD
+  subgraph TODAY["Today"]
+    direction TB
+    T1["`**Type #pho**<br/>after a space`"]
+    T2["`**task_type menu**<br/>PLAN plus refused P`"]
+    T3["`**record_marker_unsupported**<br/>capture writes nothing`"]
+    T1 --> T2
+    T2 --> T3
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    P1["`**Type #pho**<br/>after a space`"]
+    P2["`**record_mention menu**<br/>same-album siblings`"]
+    P3["`**Draft stores**<br/>[[eat/stem|Title]]`"]
+    P4["`**Links cabinet**<br/>Out and In from wikilinks`"]
+    P1 --> P2
+    P2 --> P3
+    P3 --> P4
+  end
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class T1,T2 muted
+  class T3 risk
+  class P1,P2,P3,P4 outcome
+  style TODAY fill:none,stroke:#C0392B
+  style PROPOSED fill:none,stroke:#2E7D4F
