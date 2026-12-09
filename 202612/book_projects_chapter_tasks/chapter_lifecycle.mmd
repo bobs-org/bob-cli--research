@@ -1,0 +1,28 @@
+---
+title: "What happens when a chapter is closed?"
+accTitle: "Chapter close, successor offer, and book-project surfacing"
+accDescr: "Closing a chapter unblocks the next chapter and offers it as a successor. Closing the last chapter removes hide from the project task so the book walks in PROJECTS until it is closed."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 14
+    wrappingWidth: 260
+---
+flowchart TD
+  CLOSE{{"`**Last open chapter?**`"}}
+  OFFER["`**Offer the next chapter**`"]
+  PICK["`**Picked**<br/>linked Next today`"]
+  TICKLER["`**Unpicked**<br/>Ready, morning tickler`"]
+  SURF["`**Unhide ^prj**<br/>walks in PROJECTS`"]
+  DONE["`**Close the book**<br/>status read`"]
+  CLOSE -->|"No"| OFFER
+  CLOSE -->|"Yes"| SURF
+  OFFER -->|"pick"| PICK
+  OFFER -->|"leave"| TICKLER
+  SURF -->|"close ^prj"| DONE
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class CLOSE decision
+  class OFFER,SURF focus
+  class PICK,TICKLER,DONE outcome

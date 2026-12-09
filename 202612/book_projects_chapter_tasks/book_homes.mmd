@@ -1,0 +1,30 @@
+---
+title: "Where does a filed book live?"
+accTitle: "Homes for a book reference, book project, and chapter tasks"
+accDescr: "The area parents the book project. The project hosts the reading task and the chapter chain. The reference note parents to the project, embeds the project task, and stores a bob-owned chapters catalog."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart TB
+  AREA["`**Area**<br/>gtd.md`"]
+  PRJ["`**Book project**<br/>gtd_four_thousand_weeks.md`"]
+  PRJTASK["`**Reading task**<br/>#task #prj #ref ^prj`"]
+  CHAIN["`**Chapter tasks**<br/>ch1 → ch2 → chN`"]
+  REF["`**Reference note**<br/>ref/books/…md`"]
+  CAT["`**Chapters catalog**<br/>bob-owned callout`"]
+  AREA -->|"parents"| PRJ
+  PRJ -->|"hosts"| PRJTASK
+  PRJ -->|"hosts"| CHAIN
+  REF -->|"parent follows ^prj"| PRJ
+  REF -->|"embeds"| PRJTASK
+  REF -->|"stores"| CAT
+  CAT -.->|"mirrors"| CHAIN
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class AREA,PRJ focus
+  class PRJTASK,CHAIN,CAT outcome
+  class REF muted
