@@ -1,0 +1,33 @@
+---
+title: "Does this project belong in @4, @5, or both @5 and @6?"
+accTitle: "Leaf versus root-parent derivation"
+accDescr: "A project is a leaf when its parent walk meets another project before an area and it does not set root true. Otherwise it is a root-parent note. Areas always join the root-parent domain."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 14
+    wrappingWidth: 240
+---
+flowchart TD
+  Q1{{"`**Is the note an area?**`"}}
+  Q2{{"`**Is it an open project?**`"}}
+  Q3{{"`**Does it set root: true?**`"}}
+  Q4{{"`**Parent walk hits a project first?**`"}}
+  AREA["`**@5 and @7**<br/>Area note`"]
+  SKIP["`**Out of these scopes**<br/>Inbox, notebook, album, prose`"]
+  ROOTP["`**@5 and @6**<br/>Root-parent project`"]
+  LEAF["`**@4 and @6**<br/>Leaf project`"]
+  Q1 -->|Yes| AREA
+  Q1 -->|No| Q2
+  Q2 -->|No| SKIP
+  Q2 -->|Yes| Q3
+  Q3 -->|Yes| ROOTP
+  Q3 -->|No| Q4
+  Q4 -->|Yes| LEAF
+  Q4 -->|No| ROOTP
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q1,Q2,Q3,Q4 decision
+  class AREA,ROOTP,LEAF outcome
+  class SKIP muted

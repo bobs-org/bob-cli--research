@@ -1,0 +1,33 @@
+---
+title: "Which notes does each capture digit offer?"
+accTitle: "Digit route scopes today and proposed"
+accDescr: "Shipped scopes filter albums, notebooks, and prose. The proposed sibling epic adds leaf projects, root-parent notes, all projects, and areas."
+config:
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 10
+    wrappingWidth: 200
+---
+flowchart TB
+  subgraph TODAY["Shipped by bob-cli-we"]
+    direction TB
+    A1["`**@1 Albums**<br/>8 record routes`"]
+    A2["`**@2 Notebooks**<br/>38 notebook routes`"]
+    A3["`**@3 Prose**<br/>2 root prose notes`"]
+    A1 --> A2 --> A3
+  end
+  subgraph NEXT["Proposed sibling epic"]
+    direction TB
+    A4["`**@4 Leaf projects**<br/>38 short-horizon projects`"]
+    A5["`**@5 Root-parent notes**<br/>17 areas plus 7 root projects`"]
+    A6["`**@6 Project notes**<br/>45 open projects`"]
+    A7["`**@7 Area notes**<br/>17 area notes`"]
+    A4 --> A5 --> A6 --> A7
+  end
+  A3 -.->|"same overlay"| A4
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class A1,A2,A3 focus
+  class A4,A5,A6,A7 outcome
+  style TODAY fill:none,stroke:#3B78C2
+  style NEXT fill:none,stroke:#2E7D4F
