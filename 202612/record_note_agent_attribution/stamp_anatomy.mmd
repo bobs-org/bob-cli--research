@@ -1,0 +1,35 @@
+---
+title: "Where does the agent name sit on a dated record note?"
+accTitle: "Dated note stamp anatomy"
+accDescr: "Today the italic lead is only the write minute. The proposal adds the actor inside that italic lead after a middle dot, leaving the observation body unchanged."
+config:
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 12
+    wrappingWidth: 200
+---
+flowchart LR
+  subgraph TODAY["Today"]
+    direction TB
+    T1["`**Italic stamp**<br/>write minute`"]
+    T2["`**Em dash**`"]
+    T3["`**Body**<br/>the observation`"]
+    T1 --> T2 --> T3
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    P1["`**Italic stamp**<br/>write minute`"]
+    P2["`**Italic actor**<br/>agent name`"]
+    P3["`**Em dash**`"]
+    P4["`**Body**<br/>the observation`"]
+    P1 --> P2 --> P3 --> P4
+  end
+  TODAY -.->|"body stays<br/>the reading line"| PROPOSED
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class T1,P1 focus
+  class P2 outcome
+  class T2,T3,P3,P4 muted
+  style TODAY fill:none,stroke:#6B7280
+  style PROPOSED fill:none,stroke:#2E7D4F

@@ -1,0 +1,21 @@
+---
+title: "In what order should the readers and writers ship?"
+accTitle: "Reader then writer ship order"
+accDescr: "Tolerant Mac and plugin parsers land first so existing stamps keep working. Bob writers emit the actor next. Bryan's config line turns the feature on last."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TD
+  A["`**1. Tolerant readers**<br/>Mac splitter and cabinet regex accept an optional actor`"]
+  B["`**2. Bob writers**<br/>capture and records update emit the new lead`"]
+  C["`**3. Config on**<br/>actor.env lists SASE_AGENT_NAME`"]
+  A ==> B ==> C
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class A focus
+  class B outcome
+  class C muted

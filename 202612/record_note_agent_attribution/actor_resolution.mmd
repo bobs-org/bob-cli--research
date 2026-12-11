@@ -1,0 +1,29 @@
+---
+title: "How does Bob decide the actor for a new dated note?"
+accTitle: "Actor resolution for dated record notes"
+accDescr: "CLI --actor wins, then the first valid configured environment value, otherwise the note stays unattributed."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Is --actor set?**`"}}
+  Q2{{"`**Is the flag empty?**`"}}
+  Q3{{"`**Does a configured env have a valid name?**`"}}
+  FLAG["`**Use the flag value**<br/>explicit attribution`"]
+  OFF["`**Write no actor**<br/>human default`"]
+  ENV["`**Use the env value**<br/>first valid name wins`"]
+  Q1 -->|Yes| Q2
+  Q1 -->|No| Q3
+  Q2 -->|Yes| OFF
+  Q2 -->|No| FLAG
+  Q3 -->|Yes| ENV
+  Q3 -->|No| OFF
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q1,Q2,Q3 decision
+  class FLAG,ENV outcome
+  class OFF muted
