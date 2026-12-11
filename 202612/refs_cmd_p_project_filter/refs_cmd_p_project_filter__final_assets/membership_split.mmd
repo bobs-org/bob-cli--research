@@ -1,0 +1,37 @@
+---
+title: "Which repo decides scope membership?"
+accTitle: "Ownership split for the Cmd-P scope filter"
+accDescr: "bob-cli computes each row's parent chain once per snapshot; Bob Refs filters locally with one membership predicate."
+config:
+  flowchart:
+    rankSpacing: 11
+    nodeSpacing: 12
+    wrappingWidth: 250
+---
+flowchart TB
+  subgraph BOB["bob-cli — phase 1, lands first"]
+    V["`**Bob vault**<br/>parent: links in frontmatter`"]
+    L["`**bob ref list -R all -A**<br/>row gains parent_chain`"]
+    V -->|"HomeResolver walk<br/>emits areas + projects"| L
+  end
+  subgraph MAC["bob-mac-capture — phase 2"]
+    C["`**RefsLibrary snapshot**<br/>908 PDF-backed RefItems`"]
+    R["`**RefsRanker.listing**<br/>kind scope, scope match, query`"]
+    P["`**Cmd-P picker**<br/>projects, areas, legacy parents`"]
+    F["`**committed scope route**<br/>in remembered view`"]
+    C ==> R
+    C -.->|"derives rows + counts"| P
+    P -.->|Return| F
+    F -.->|"route == parentRoute OR<br/>route in parent_chain"| R
+  end
+  L ==> C
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef proposed stroke-dasharray:5 3
+  class V,C,R focus
+  class L,P,F outcome
+  class L proposed
+  class P proposed
+  class F proposed
+  style BOB fill:none,stroke:#6B7280
+  style MAC fill:none,stroke:#6B7280
