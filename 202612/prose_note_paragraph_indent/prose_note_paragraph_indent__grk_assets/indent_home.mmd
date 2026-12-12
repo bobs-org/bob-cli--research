@@ -1,0 +1,30 @@
+---
+title: "Where should paragraph indent be implemented?"
+accTitle: "Paragraph indent implementation routing"
+accDescr: "Three decisions route indent away from Markdown source and the formatter into Bob Prose CSS with a classifier."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 12
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Change the Markdown?**`"}}
+  Q2{{"`**Write it in bob prose?**`"}}
+  Q3{{"`**Indent every paragraph?**`"}}
+  SRC["`**Source spaces**<br/>Becomes a code block`"]
+  FMT["`**Formatter**<br/>Fights the word invariant`"]
+  ALL["`**CSS on every p**<br/>Indents outline and TODO`"]
+  OK["`**Bob Prose look**<br/>Class plus CSS indent`"]
+  Q1 -->|Yes| SRC
+  Q1 -->|No| Q2
+  Q2 -->|Yes| FMT
+  Q2 -->|No| Q3
+  Q3 -->|Yes| ALL
+  Q3 -->|No| OK
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class Q1,Q2,Q3 decision
+  class SRC,FMT,ALL risk
+  class OK outcome
