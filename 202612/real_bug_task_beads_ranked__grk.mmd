@@ -1,0 +1,37 @@
+---
+title: "What is the sequential fix order?"
+accTitle: "Recommended sequential phase order"
+accDescr: "Left column is phases 1 to 5. Right column is phases 6 to 10. The epic runs the left column first, then the right."
+config:
+  flowchart:
+    rankSpacing: 8
+    nodeSpacing: 8
+    wrappingWidth: 160
+---
+flowchart TB
+  subgraph RIGHT["Phases 6 to 10"]
+    direction TB
+    T3["`**t3** silent percent-f`"]
+    PE["`**pe** child pickers`"]
+    IC["`**ic** gmail fail-whole`"]
+    RX["`**rx** rotten walkers`"]
+    CD["`**cd** emoji tracked`"]
+    T3 ==> PE ==> IC ==> RX ==> CD
+  end
+  subgraph LEFT["Phases 1 to 5"]
+    direction TB
+    V8["`**v8** drop notes`"]
+    J7["`**j7** md parents`"]
+    T4["`**t4** hash-task notes`"]
+    WS["`**ws** notebook error`"]
+    JP["`**jp** transfer rewrite`"]
+    V8 ==> J7 ==> T4 ==> WS ==> JP
+  end
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class V8 risk
+  class J7,T4,WS,JP,T3,PE focus
+  class IC,RX,CD outcome
+  style LEFT fill:none,stroke:#3B78C2
+  style RIGHT fill:none,stroke:#2E7D4F
