@@ -1,0 +1,31 @@
+---
+title: "Should Bob generate the spine from the album outline?"
+accTitle: "Generate headings or bind and check"
+accDescr: "Generating headings from section choices would overwrite authored pedagogical order. A compose binding checks alignment and leaves wording, extra headings, and nested splits to the author."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 18
+    wrappingWidth: 240
+---
+flowchart TD
+  Q1{{"`**Does the spine exist?**`"}}
+  Q2{{"`**Do headings already differ?**`"}}
+  GEN["`**Generate headings**<br/>from section choices`"]
+  SEED["`**One-shot stub headings**<br/>then stop generating`"]
+  BIND["`**Bind and check**<br/>Leave wording to Bryan`"]
+  Q1 -->|"No"| SEED
+  Q1 -->|"Yes"| Q2
+  Q2 -->|"Yes, they do"| BIND
+  Q2 -->|"Not yet"| BIND
+  SEED --> BIND
+  Q2 -.->|"rejected"| GEN
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef proposed stroke-dasharray:5 3
+  class Q1,Q2 decision
+  class SEED,BIND outcome
+  class GEN risk
+  class GEN proposed
+  class SEED proposed

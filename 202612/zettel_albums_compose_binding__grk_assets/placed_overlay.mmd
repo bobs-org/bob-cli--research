@@ -1,0 +1,36 @@
+---
+title: "What happens to an anchor when it is placed?"
+accTitle: "Placed overlay keeps role"
+accDescr: "Today status placed erases whether a zettel was an anchor or a fold. A placed date overlay keeps the role so host and beat structure survive dictation."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 28
+    wrappingWidth: 220
+---
+flowchart LR
+  subgraph PROP["Proposed"]
+    direction TB
+    P1["`**Anchor**`"]
+    P2["`**placed: 2026-12-13**`"]
+    P3["`**Still an anchor**`"]
+    P1 -->|"Place"| P2
+    P2 --> P3
+  end
+  subgraph TODAY["Today"]
+    direction TB
+    T1["`**Anchor**`"]
+    T2["`**status: placed**`"]
+    T3["`**Role erased**`"]
+    T1 -->|"Place"| T2
+    T2 --> T3
+  end
+  TODAY ~~~ PROP
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  class T1,P1 focus
+  class T2,T3 risk
+  class P2,P3 outcome
+  style TODAY fill:none,stroke:#C0392B
+  style PROP fill:none,stroke:#2E7D4F

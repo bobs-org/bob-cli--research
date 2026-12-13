@@ -1,0 +1,40 @@
+---
+title: "Who is allowed to write each compose-album surface?"
+accTitle: "Write ownership for compose albums"
+accDescr: "Record notes and the prose spine stay authored. Section tracks and the album index are bob-owned projections. The proposed compose cabinet paints at render time and placement updates records through bob records update."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart TB
+  subgraph AUTHORED["Authored"]
+    direction TB
+    REC["`**Record notes**<br/>Claim, role, host, notes`"]
+    SPINE["`**Prose spine**<br/>Order, wording, transitions`"]
+  end
+  subgraph BOB["Bob-owned projections"]
+    direction TB
+    TRACK["`**Section tracks**<br/>albums sync only`"]
+    INDEX["`**Album index**<br/>albums sync only`"]
+  end
+  subgraph PAINT["Render-time"]
+    CAB["`**Compose cabinet**<br/>Paints; writes nothing`"]
+  end
+  REC ==>|"Place sets placed date"| REC
+  CAB -.->|"bob records update"| REC
+  REC -->|"sync"| TRACK
+  REC -->|"sync"| INDEX
+  CAB -.->|"optional insert → line"| SPINE
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class REC,SPINE focus
+  class TRACK,INDEX outcome
+  class CAB muted
+  class CAB proposed
+  style AUTHORED fill:none,stroke:#3B78C2
+  style BOB fill:none,stroke:#2E7D4F
+  style PAINT fill:none,stroke:#6B7280
