@@ -1,0 +1,30 @@
+---
+title: "When is the display version unique to a commit?"
+accTitle: "Display version derivation"
+accDescr: "A clean tagged build stays the bare crate version. Any other git state adds distance or unknown, a nine-character SHA, and dirty when the tree is dirty."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 12
+    wrappingWidth: 240
+---
+flowchart TD
+  Q1{{"`**Tagged, distance 0,<br/>clean tree?**`"}}
+  Q2{{"`**Is a version tag<br/>visible?**`"}}
+  Q3{{"`**Is distance<br/>known?**`"}}
+  EXACT["`**Bare crate version**<br/>0.8.0`"]
+  DIST["`**tag + distance.gSHA**<br/>0.8.0+130.g9b60a310a`"]
+  UNK["`**tag + unknown.gSHA**<br/>never pretend it is the tag`"]
+  COUNT["`**base + count.gSHA**<br/>Mac has no version tags`"]
+  Q1 -->|Yes| EXACT
+  Q1 -->|No| Q2
+  Q2 -->|Yes| Q3
+  Q2 -->|No| COUNT
+  Q3 -->|Yes| DIST
+  Q3 -->|No| UNK
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q1,Q2,Q3 decision
+  class EXACT,DIST,COUNT outcome
+  class UNK risk

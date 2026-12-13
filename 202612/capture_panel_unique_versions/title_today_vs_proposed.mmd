@@ -1,0 +1,35 @@
+---
+title: "What should the capture-panel title show?"
+accTitle: "Capture panel title today versus proposed"
+accDescr: "Today stacks the menu-bar glyph, a tracked BOB wordmark, and a crate-only version in parentheses. The proposal keeps the glyph and puts unique bob-cli and Mac Capture versions on one line."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 28
+    wrappingWidth: 200
+---
+flowchart LR
+  subgraph TODAY["Today"]
+    direction TB
+    TG["`**Glyph**<br/>b with a dot`"]
+    TW["`**BOB**<br/>tracked small caps`"]
+    TV["`**(0.8.0)**<br/>crate version`"]
+    TG --> TW --> TV
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    PG["`**Glyph**<br/>b with a dot`"]
+    PC["`**bob-cli**<br/>0.8.0+130.g9b60a310a`"]
+    PA["`**Mac Capture**<br/>0.1.0+926.gca8f86cf8`"]
+    PG ==> PC
+    PC -.->|"middot"| PA
+  end
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class TG,PG focus
+  class TW,TV muted
+  class PC,PA outcome
+  style TODAY fill:none,stroke:#6B7280
+  style PROPOSED fill:none,stroke:#2E7D4F

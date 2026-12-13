@@ -1,0 +1,34 @@
+---
+title: "Where must uniqueness live?"
+accTitle: "Publish identity versus display identity"
+accDescr: "Cargo.toml and crates.io stay the daily train. build.rs and bundle.sh stamp a git display identity that bob --version, the panel title, and Settings show."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart TB
+  subgraph PUBLISH["Publish identity"]
+    direction TB
+    CARGO["`**Cargo.toml**<br/>0.8.0, agents never edit`"]
+    CRATES["`**crates.io train**<br/>one version per New York day`"]
+    CARGO --> CRATES
+  end
+  subgraph DISPLAY["Display identity"]
+    direction TB
+    STAMP["`**build.rs and bundle.sh**<br/>stamp git at compile time`"]
+    SHOW["`**bob --version**<br/>first line the Mac parses`"]
+    TITLE["`**Panel title and Settings**<br/>both products, unique per SHA`"]
+    STAMP ==> SHOW
+    SHOW --> TITLE
+  end
+  CRATES -.->|"same tagged SHA<br/>prints the bare version"| SHOW
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class CARGO,CRATES muted
+  class STAMP,SHOW focus
+  class TITLE outcome
+  style PUBLISH fill:none,stroke:#6B7280
+  style DISPLAY fill:none,stroke:#3B78C2
