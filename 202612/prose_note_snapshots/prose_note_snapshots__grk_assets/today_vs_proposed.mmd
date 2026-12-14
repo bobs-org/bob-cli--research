@@ -1,0 +1,40 @@
+---
+title: "What does a prose snapshot produce today, and what should it produce?"
+accTitle: "Today versus proposed prose snapshot"
+accDescr: "Today a terminal bob ref create files a PDF, reference, reading task, and projected source. The proposal starts from the Prose Card, stores original bytes, and lists editions in a derived Snapshots cabinet."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 28
+    wrappingWidth: 260
+---
+flowchart TB
+  subgraph TODAY["Today"]
+    direction TB
+    TNOTE["`**Prose note**<br/>author-owned Markdown`"]
+    TCLI["`**Terminal create**<br/>bob ref create, -f by hand`"]
+    TPDF["`**Library edition**<br/>PDF, ref, reading task`"]
+    TMISS["`**No cabinet**<br/>projected source.md only`"]
+    TNOTE ==> TCLI
+    TCLI ==> TPDF
+    TPDF --> TMISS
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    PNOTE["`**Prose note**<br/>author-owned Markdown`"]
+    PGEST["`**= editor or chip**<br/>previewed modal`"]
+    POUT["`**Library edition**<br/>original bytes, PDF, ref`"]
+    PCAB["`**Snapshots cabinet**<br/>open, compare, restore`"]
+    PNOTE ==> PGEST
+    PGEST ==> POUT
+    POUT --> PCAB
+  end
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class TNOTE,PNOTE,TCLI,PGEST focus
+  class TPDF,POUT,PCAB outcome
+  class TMISS muted
+  style TODAY fill:none,stroke:#3B78C2
+  style PROPOSED fill:none,stroke:#2E7D4F

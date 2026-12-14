@@ -1,0 +1,28 @@
+---
+title: "Which snapshot kind should the Prose editor take?"
+accTitle: "Prose snapshot kind decision"
+accDescr: "Proofreading in Highlights takes an edition with a live reading task. A PDF without review files the edition with the task born done. A rollback-only freeze stores original bytes and skips the PDF."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 16
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Proofread in Highlights?**`"}}
+  Q2{{"`**Need a PDF?**`"}}
+  REV["`**Edition with review**<br/>live reading task`"]
+  FILE["`**Edition, no review**<br/>task born done`"]
+  FREEZE["`**Freeze only**<br/>original bytes, no PDF`"]
+  Q1 -->|Yes| REV
+  Q1 -->|No| Q2
+  Q2 -->|Yes| FILE
+  Q2 -->|No| FREEZE
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class Q1,Q2 decision
+  class REV,FILE outcome
+  class FREEZE muted
+  class FREEZE proposed
