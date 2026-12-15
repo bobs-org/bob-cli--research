@@ -1,0 +1,30 @@
+---
+title: "When should a note bullet get a timestamp?"
+accTitle: "Note-stamp rule using the task creation minute"
+accDescr: "Stamp a later note only when the write minute differs from the task's stored creation minute. Date-only legacy tasks keep the existing predates-this-draft rule."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 14
+    wrappingWidth: 220
+---
+flowchart TD
+  NOTE{{"`**Stampable top-level note?**`"}}
+  SKIP["`**No stamp**<br/>Nested, requirement, wire, log`"]
+  MIN{{"`**Owner has a creation minute?**`"}}
+  LEGACY["`**Predates this draft**<br/>Keep today's existing-task rule`"]
+  EQ{{"`**Write minute equals creation minute?**`"}}
+  QUIET["`**No stamp**<br/>Same minute as birth`"]
+  STAMP["`**Leading italic stamp**<br/>YYYY-MM-DD HH:MM`"]
+  NOTE -->|No| SKIP
+  NOTE -->|Yes| MIN
+  MIN -->|No| LEGACY
+  MIN -->|Yes| EQ
+  EQ -->|Yes| QUIET
+  EQ ==>|No| STAMP
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class NOTE,MIN,EQ decision
+  class SKIP,QUIET,LEGACY muted
+  class STAMP outcome

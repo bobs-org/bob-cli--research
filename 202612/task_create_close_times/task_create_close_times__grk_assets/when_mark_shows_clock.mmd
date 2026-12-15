@@ -1,0 +1,26 @@
+---
+title: "When should a date mark show a clock?"
+accTitle: "Created and completion mark label grammar with times"
+accDescr: "A timed created or completion mark shows HH:MM only on that field's calendar day. Any other day keeps the existing day label and puts the time in the tooltip."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 16
+    wrappingWidth: 220
+---
+flowchart TD
+  HAS{{"`**Has companion time?**`"}}
+  DAY["`**Day grammar**<br/>today, yesterday, Dec 8`"]
+  TODAY{{"`**Field date is today?**`"}}
+  CLOCK["`**Clock label**<br/>19:15, full datetime on hover`"]
+  MIX["`**Day label**<br/>tooltip adds at 19:15`"]
+  HAS -->|No| DAY
+  HAS -->|Yes| TODAY
+  TODAY ==>|Yes| CLOCK
+  TODAY -->|No| MIX
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class HAS,TODAY decision
+  class CLOCK focus
+  class DAY,MIX outcome
