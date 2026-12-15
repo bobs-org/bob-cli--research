@@ -1,0 +1,27 @@
+---
+title: "Where should each layer of the bridge live?"
+accTitle: "Ownership of the Bob and SASE dispatch bridge"
+accDescr: "Generic auto-launch lives in SASE; a sase-org plugin types beads and mirrors; bob-cli writes the vault; bob-plugins render the marks."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 200
+---
+flowchart TB
+  AL["`**SASE auto-launch**<br/>Type field on ready beads`"]
+  WORK["`**sase bead work**<br/>Agent name is the bead id`"]
+  TYPE["`**sase-bob plugin**<br/>bob type and mirror chop`"]
+  CLI["`**bob sase CLI**<br/>List, show, project`"]
+  MARK["`**bob-plugins marks**<br/>Tag glyph and chips`"]
+  TYPE -->|"ready bob bead"| AL
+  AL -->|"launch"| WORK
+  CLI -->|"JSON of tagged tasks"| TYPE
+  WORK -->|"assignee and refs"| CLI
+  CLI -->|"managed SASE line"| MARK
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class AL,WORK focus
+  class TYPE,CLI outcome
+  class MARK muted

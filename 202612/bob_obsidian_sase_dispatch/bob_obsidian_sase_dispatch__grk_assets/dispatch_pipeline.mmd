@@ -1,0 +1,39 @@
+---
+title: "What happens after a Bob task is tagged #sase?"
+accTitle: "Bob task to SASE agent dispatch pipeline"
+accDescr: "A background mirror creates a bob-typed bead; small and medium beads auto-launch; large beads wait on TaskTriage; the worker stores evidence that Bob projects back onto the task."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 16
+    wrappingWidth: 160
+---
+flowchart TB
+  subgraph IN["Dispatch"]
+    direction LR
+    TAG["`**#sase tag**<br/>Human consent`"]
+    MIRROR["`**Mirror job**<br/>bob-typed bead`"]
+    Q{{"`**Medium or smaller?**`"}}
+    TAG ==> MIRROR
+    MIRROR --> Q
+  end
+  subgraph OUT["Work"]
+    direction LR
+    AUTO["`**Auto-launch**<br/>sase bead work`"]
+    GATE["`**TaskTriage**<br/>Person launches`"]
+    AGENT["`**Agent = bead-id**`"]
+    PROJ["`**Project evidence**<br/>onto the task`"]
+    AUTO ==> AGENT
+    GATE -->|Launch| AGENT
+    AGENT --> PROJ
+  end
+  Q -->|Yes| AUTO
+  Q -->|Large| GATE
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class TAG,MIRROR,GATE focus
+  class Q decision
+  class AUTO,AGENT,PROJ outcome
+  style IN fill:none,stroke:#3B78C2
+  style OUT fill:none,stroke:#2E7D4F

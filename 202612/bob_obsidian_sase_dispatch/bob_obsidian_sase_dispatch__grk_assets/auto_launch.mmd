@@ -1,0 +1,33 @@
+---
+title: "When should a ready task bead launch without a person?"
+accTitle: "Auto-launch versus TaskTriage decision"
+accDescr: "Human-origin bob beads at small or medium auto-launch; large work and agent-filed beads still wait on the human TaskTriage gate."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 20
+    wrappingWidth: 180
+---
+flowchart TD
+  READY["`**Bead becomes ready**`"]
+  Q1{{"`**Type auto-launches?**`"}}
+  Q2{{"`**Filed by a person?**`"}}
+  Q3{{"`**Size at most medium?**`"}}
+  AUTO["`**Launch now**<br/>Silent launched notice`"]
+  TRIAGE["`**TaskTriage gate**<br/>Launch, snooze, or close`"]
+  READY --> Q1
+  Q1 -->|No| TRIAGE
+  Q1 -->|Yes| Q2
+  Q2 -->|Agent-filed| TRIAGE
+  Q2 -->|Human origin| Q3
+  Q3 -->|Yes| AUTO
+  Q3 -->|Large or xlarge| TRIAGE
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class READY focus
+  class Q1,Q2,Q3 decision
+  class AUTO outcome
+  class TRIAGE risk
