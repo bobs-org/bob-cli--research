@@ -1,0 +1,37 @@
+---
+title: "What should the Prose Card show after the merge?"
+accTitle: "Beats and Outline cabinets today versus one union Outline"
+accDescr: "Today the album feeds a Beats cabinet and the post feeds an Outline cabinet. The proposal keeps both sources and paints one Outline cabinet."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 18
+    wrappingWidth: 240
+---
+flowchart TB
+  subgraph TODAY["Today"]
+    direction LR
+    TPOST["`**Prose note**<br/>author-owned headings`"]
+    TALBUM["`**Album sections**<br/>choice outline`"]
+    TOUT["`**Outline cabinet**<br/>word counts`"]
+    TBEATS["`**Beats cabinet**<br/>placed counts`"]
+    TPOST --> TOUT
+    TALBUM --> TBEATS
+  end
+  subgraph PROPOSED["Proposed"]
+    direction LR
+    PPOST["`**Prose note**<br/>author-owned headings`"]
+    PALBUM["`**Album sections**<br/>choice outline`"]
+    POUT["`**Outline cabinet**<br/>match, words, placed`"]
+    PPOST ==> POUT
+    PALBUM ==> POUT
+  end
+  TODAY --> PROPOSED
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class TPOST,TALBUM,PPOST,PALBUM focus
+  class TBEATS muted
+  class TOUT,POUT outcome
+  style TODAY fill:none,stroke:#6B7280
+  style PROPOSED fill:none,stroke:#2E7D4F
