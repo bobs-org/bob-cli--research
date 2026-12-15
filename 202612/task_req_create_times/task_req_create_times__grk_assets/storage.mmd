@@ -1,0 +1,32 @@
+---
+title: "How should a later requirement remember when it was added?"
+accTitle: "Storage choice for requirement create times"
+accDescr: "Three storage options. The recommended path is a note-stamp lead on the requirement body. Tasks created fields reopen a governing decision. A display-only overlay cannot persist."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 16
+    wrappingWidth: 220
+---
+flowchart TD
+  Q{{"`**What bytes remember<br/>a later requirement?**`"}}
+  STAMP["`**Note-stamp lead**<br/>*YYYY-MM-DD HH:MM* — text`"]
+  FIELDS["`**Tasks created fields**<br/>[created::] [created_at::]`"]
+  NONE["`**Display-only overlay**<br/>No stored bytes`"]
+  GOOD["`**Recommended**<br/>Reuse the note-stamp gate.<br/>ST7 already shortens a checkbox line.<br/>Promotion already strips the lead.`"]
+  RISK["`**Rejected**<br/>Reopens never-has [created::].<br/>Makes a requirement look like a task.`"]
+  FAIL["`**Rejected**<br/>mtime and git invent minutes.<br/>Nothing survives a reload honestly.`"]
+  Q ==> STAMP
+  Q -->|Tasks plus glyph| FIELDS
+  Q -->|No vault write| NONE
+  STAMP ==> GOOD
+  FIELDS --> RISK
+  NONE --> FAIL
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q decision
+  class STAMP,FIELDS,NONE focus
+  class GOOD outcome
+  class RISK,FAIL risk
