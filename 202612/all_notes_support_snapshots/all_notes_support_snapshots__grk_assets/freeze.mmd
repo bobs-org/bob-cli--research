@@ -1,0 +1,41 @@
+---
+title: "What is frozen before a reading copy prints?"
+accTitle: "Species freeze then optional print"
+accDescr: "A snapshot gesture freezes the species payload write-once, then optionally prints a reading copy from those frozen bytes; a render failure still leaves the version."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 14
+    wrappingWidth: 240
+---
+flowchart TD
+  GS["`**Snapshot gesture**<br/>gs, cabinet, CLI, ref create`"]
+  KIND{{"`**What is the freeze?**`"}}
+  FILE["`**One file**<br/>prose, record`"]
+  BUNDLE["`**Member bundle**<br/>album, track`"]
+  CACHE["`**SourceStore cache**<br/>area, project`"]
+  ARCH["`**Write-once archive**<br/>inputs plus projected.md`"]
+  MODE{{"`**Create a reading copy?**`"}}
+  PDF["`**Print from frozen bytes**<br/>auto same-day reread`"]
+  FAIL["`**Render failure**<br/>version kept · Retry`"]
+  CAB["`**Snapshots cabinet row**`"]
+  GS ==> KIND
+  KIND -->|"single note"| FILE
+  KIND -->|"compiled edition"| BUNDLE
+  KIND -->|"transclusions"| CACHE
+  FILE ==> ARCH
+  BUNDLE ==> ARCH
+  CACHE ==> ARCH
+  ARCH --> MODE
+  MODE -->|"Yes · default"| PDF
+  PDF -->|"verified"| CAB
+  MODE -.->|"No · markdown only"| CAB
+  PDF -.->|"failure"| FAIL
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class GS,FILE,BUNDLE,CACHE,PDF focus
+  class KIND,MODE decision
+  class ARCH,CAB outcome
+  class FAIL risk

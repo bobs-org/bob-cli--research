@@ -1,0 +1,28 @@
+---
+title: "Which notes should get the snapshot system?"
+accTitle: "Snapshot eligibility"
+accDescr: "Dedicated print kinds get archive-first snapshots; notebooks wait for a print profile; ordinary notes, hubs, dailies, and references keep generic ref create only."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 240
+---
+flowchart TD
+  Q1{{"`**Dedicated print kind?**`"}}
+  Q2{{"`**Print profile ready?**`"}}
+  IN["`**Eligible**<br/>gs, cabinet, freeze, reading copy`"]
+  WAIT["`**Defer**<br/>notebooks`"]
+  OUT["`**Out of v1**<br/>generic ref create stays`"]
+  Q1 -->|"Prose, album, record,<br/>track, area, project"| Q2
+  Q1 -->|"Ordinary, daily, period,<br/>root, bank, ref"| OUT
+  Q2 -->|"Yes"| IN
+  Q2 -->|"Not yet"| WAIT
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q1,Q2 decision
+  class IN outcome
+  class WAIT focus
+  class OUT muted
