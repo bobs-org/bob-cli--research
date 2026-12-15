@@ -1,0 +1,30 @@
+---
+title: "When does a %o: query expand?"
+accTitle: "Tag catalog unique expansion"
+accDescr: "Claimed accelerators and exact catalog names expand first so agent wins against agent_plan. Unique prefixes and segments expand next. Otherwise the menu stays."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 12
+    wrappingWidth: 240
+---
+flowchart TD
+  Q1{{"`**Claimed letter?**`"}}
+  Q2{{"`**Exact catalog name?**`"}}
+  Q3{{"`**Unique prefix or segment?**`"}}
+  ACC["`**Expand**<br/>%o:a to %o:agent`"]
+  EXACT["`**Expand**<br/>agent beats agent_plan`"]
+  PRE["`**Expand**<br/>the one remaining name`"]
+  MENU["`**Keep the menu**<br/>Underline the accelerator`"]
+  Q1 -->|Yes| ACC
+  Q1 -->|No| Q2
+  Q2 -->|Yes| EXACT
+  Q2 -->|No| Q3
+  Q3 -->|Yes| PRE
+  Q3 -->|No| MENU
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q1,Q2,Q3 decision
+  class ACC,EXACT,PRE outcome
+  class MENU muted
