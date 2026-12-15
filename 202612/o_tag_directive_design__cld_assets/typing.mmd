@@ -1,0 +1,27 @@
+---
+title: "What happens when Bryan types %o;a?"
+accTitle: "Typing flow for the %o tag directive in Mac Capture"
+accDescr: "bob answers every keystroke: it rewrites the semicolon alias, serves the tag menu from config, proves the unique expansion, and writes the tag at capture."
+config:
+  sequence:
+    actorMargin: 14
+    width: 118
+    messageMargin: 22
+---
+sequenceDiagram
+  autonumber
+  participant B as Bryan
+  participant M as Mac Capture
+  participant O as bob
+  participant V as Vault
+  B->>M: %o#59;
+  M->>O: capture-rewrite
+  O-->>M: %o: (alias)
+  M->>O: capture-complete
+  O-->>M: tag rows (config)
+  B->>M: a
+  M->>O: capture-complete
+  O-->>M: auto_apply %o:agent
+  B->>M: Return
+  M->>O: bob capture
+  O->>V: #35;agent after title
