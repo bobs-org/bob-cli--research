@@ -1,0 +1,38 @@
+---
+title: "When does Ctrl+Enter record a past Pomodoro?"
+accTitle: "Eligibility for the Record card"
+accDescr: "The Record card opens only for a non-recurring task whose open today link sits under an untimed placeholder. Gmail confirmation still runs first. Running sessions and every other Ctrl+Enter owner keep the existing complete."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 16
+    wrappingWidth: 220
+---
+flowchart TD
+  START["`**Ctrl+Enter or capture !**`"]
+  MAIL{{"`**Gmail task?**`"}}
+  REC{{"`**Recurring?**`"}}
+  LINK{{"`**Open today Task Link?**`"}}
+  PLACE{{"`**Untimed placeholder?**`"}}
+  MAILCARD["`**Mail Close Card first**`"]
+  TASKS["`**Tasks complete**`"]
+  PLAIN["`**Existing complete**`"]
+  RECORD["`**Record card then x=**`"]
+  START --> MAIL
+  MAIL -->|Yes| MAILCARD
+  MAILCARD --> REC
+  MAIL -->|No| REC
+  REC -->|Yes| TASKS
+  REC -->|No| LINK
+  LINK -->|No| PLAIN
+  LINK -->|Yes| PLACE
+  PLACE -->|"No, running or timed"| PLAIN
+  PLACE -->|Yes| RECORD
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class START focus
+  class MAIL,REC,LINK,PLACE decision
+  class RECORD outcome
+  class MAILCARD,TASKS,PLAIN muted

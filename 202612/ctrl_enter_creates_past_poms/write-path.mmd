@@ -1,0 +1,25 @@
+---
+title: "How does the Record card write?"
+accTitle: "Record card write path"
+accDescr: "The card asks bob for a legal x= draft, the person confirms duration and slot, and one bob capture records the placeholder and completes the task."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 14
+    wrappingWidth: 240
+---
+flowchart TD
+  KEY["`**Ctrl+Enter or submit !**`"]
+  ASK["`**Card asks bob for a draft**`"]
+  DRAFT["`**bob returns x=build1=!2 plus slots**`"]
+  CONFIRM["`**Enter, or a digit then Enter**`"]
+  WRITE["`**One bob capture writes the ledger**`"]
+  KEY --> ASK
+  ASK --> DRAFT
+  DRAFT --> CONFIRM
+  CONFIRM --> WRITE
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class KEY,ASK,DRAFT,CONFIRM focus
+  class WRITE outcome
