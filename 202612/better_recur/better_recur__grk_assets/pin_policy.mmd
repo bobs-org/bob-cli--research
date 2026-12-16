@@ -1,0 +1,34 @@
+---
+title: "Which children travel to the next occurrence?"
+accTitle: "Pin-by-species policy for recurring task children"
+accDescr: "Requirements, copy chips, run chips, and standing Depends-On copy and reset. Notes, logs, and wires stay with this sitting unless a note is marked pin."
+config:
+  flowchart:
+    rankSpacing: 10
+    nodeSpacing: 10
+    wrappingWidth: 220
+---
+flowchart TD
+  Q1{{"`**Species?**`"}}
+  Q2{{"`**Copy or run chip?**`"}}
+  Q3{{"`**Depends-On?**`"}}
+  Q4{{"`**Note with #pin?**`"}}
+  REQ["`**Requirement**<br/>copy, reset open`"]
+  CHIP["`**Chip**<br/>copy pinned`"]
+  DEP["`**Depends-On**<br/>copy standing`"]
+  PIN["`**Pinned note**<br/>copy`"]
+  LOCAL["`**This sitting**<br/>notes, logs, wires`"]
+  Q1 -->|req| REQ
+  Q1 -->|no| Q2
+  Q2 -->|yes| CHIP
+  Q2 -->|no| Q3
+  Q3 -->|yes| DEP
+  Q3 -->|no| Q4
+  Q4 -->|yes| PIN
+  Q4 -->|no| LOCAL
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q1,Q2,Q3,Q4 decision
+  class REQ,CHIP,DEP,PIN outcome
+  class LOCAL muted

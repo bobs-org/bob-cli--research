@@ -1,0 +1,40 @@
+---
+title: "Who writes the next occurrence on close?"
+accTitle: "Recurring close path today versus proposed"
+accDescr: "Today only Obsidian Ctrl+Enter reaches Tasks, which clones the line. The proposal routes every close path through a Bob spawn writer."
+config:
+  layout: dagre
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 16
+    wrappingWidth: 220
+---
+flowchart LR
+  subgraph TODAY["Today"]
+    direction TB
+    G1{{"`**Where is the close?**`"}}
+    OBS["`**Obsidian Ctrl+Enter**<br/>Tasks clones the line`"]
+    REF["`**Capture, CLI, Mac**<br/>refused`"]
+    LINE["`**Next line only**<br/>no children, no ids`"]
+    G1 -->|Obsidian| OBS
+    G1 -->|elsewhere| REF
+    OBS ==> LINE
+  end
+  subgraph PROPOSED["Proposed"]
+    direction TB
+    G2{{"`**Managed Done?**`"}}
+    BOB["`**Bob spawn writer**<br/>one plan, every surface`"]
+    NEXT["`**Next occurrence**<br/>pinned anatomy + last link`"]
+    G2 -->|Yes| BOB
+    BOB ==> NEXT
+  end
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class G1,G2 decision
+  class OBS,BOB focus
+  class LINE,NEXT outcome
+  class REF risk
+  style TODAY fill:none,stroke:#C0392B
+  style PROPOSED fill:none,stroke:#2E7D4F

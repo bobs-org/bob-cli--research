@@ -1,0 +1,24 @@
+---
+title: "How does last-time survive collect-done?"
+accTitle: "Occurrence chain through close and archive"
+accDescr: "Each occurrence mints its own block id. The new row LAST line points at the closed one, and collect-done rewrites that wiki link when the closed block moves to done."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 20
+    wrappingWidth: 260
+---
+flowchart TD
+  OPEN["`**Open occurrence**<br/>mint ^id if missing`"]
+  CLOSE["`**Managed Done**<br/>closed_at on this sitting`"]
+  NEXT["`**Next occurrence above**<br/>new ^id, LAST → closed`"]
+  ARCH["`**collect-done**<br/>rewrites LAST to done/`"]
+  OPEN ==> CLOSE
+  CLOSE ==> NEXT
+  NEXT -->|"later archive"| ARCH
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class OPEN focus
+  class CLOSE,NEXT outcome
+  class ARCH muted
