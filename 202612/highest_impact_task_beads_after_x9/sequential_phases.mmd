@@ -1,0 +1,38 @@
+---
+title: "In what order should the eight beads be fixed?"
+accTitle: "Sequential phase order for eight high-impact bug beads"
+accDescr: "Fix the periods-brief panic, then the cancel and reconcile writers that share prune.rs and structure.rs, then the Obsidian Task Split rollback, then the paired close-field twins."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TD
+  subgraph LEDGER["Ledger writers"]
+    direction TB
+    P1["`**1 xe**<br/>Period brief panic`"]
+    P2["`**2 xa**<br/>Cancel drops notes`"]
+    P3["`**3 xb**<br/>Broken list marker`"]
+    P4["`**4 xc**<br/>Indented prose lost`"]
+    P5["`**5 xd**<br/>Duplicate prose lost`"]
+    P1 ==> P2
+    P2 ==> P3
+    P3 ==> P4
+    P4 ==> P5
+  end
+  subgraph GESTURE["Obsidian gestures"]
+    direction TB
+    P6["`**6 ye**<br/>Task Split rollback`"]
+    P7["`**7 yk**<br/>Done drops text`"]
+    P8["`**8 yl**<br/>Stale completion`"]
+    P6 ==> P7
+    P7 ==> P8
+  end
+  P5 ==> P6
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class P1,P2,P3,P4,P5 focus
+  class P6,P7,P8 outcome
+  style LEDGER fill:none,stroke:#3B78C2
+  style GESTURE fill:none,stroke:#2E7D4F

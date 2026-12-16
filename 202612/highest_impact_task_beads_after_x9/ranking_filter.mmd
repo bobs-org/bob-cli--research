@@ -1,0 +1,32 @@
+---
+title: "Which ready task beads belong in this sequential round?"
+accTitle: "Filter for the post-x9 sequential bug epic"
+accDescr: "A ready task bead enters this round when it still reproduces, it deletes vault text, panics a daily command, or makes a shipped gesture a no-op, and the known fix is small or medium."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 12
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Ready task bead?**`"}}
+  Q2{{"`**Still reproduces?**`"}}
+  Q3{{"`**Deletes, panics, or no-ops?**`"}}
+  Q4{{"`**Small or medium fix?**`"}}
+  OUT["`**This round**<br/>Eight sequential phases`"]
+  LATER["`**Later backlog**<br/>Features, flakes, large probes`"]
+  CLOSE["`**Close with evidence**<br/>Already fixed on master`"]
+  Q1 -->|No| LATER
+  Q1 -->|Yes| Q2
+  Q2 -->|No| CLOSE
+  Q2 -->|Yes| Q3
+  Q3 -->|No| LATER
+  Q3 -->|Yes| Q4
+  Q4 -->|No| LATER
+  Q4 -->|Yes| OUT
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q1,Q2,Q3,Q4 decision
+  class OUT outcome
+  class LATER,CLOSE muted
