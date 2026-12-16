@@ -1,0 +1,40 @@
+---
+title: "Who owns what when the card toggles a tag?"
+accTitle: "Task Card tag ownership"
+accDescr: "bob-cli owns the tag vocabulary and the line-edit contract; bob-ledger-tools caches the catalog; the navigation plugin drafts toggles and writes one guarded editor transaction through a vector-pinned JS twin."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 20
+    wrappingWidth: 260
+---
+flowchart TB
+  subgraph BOBCLI["bob-cli (authority)"]
+    direction TB
+    CAT["`**Catalog**<br/>bob tags list -f json`"]
+    CONTRACT["`**Line contract**<br/>task_line_tags.rs + vectors`"]
+  end
+  subgraph LT["bob-ledger-tools"]
+    API["`**api.taskTags**<br/>cached, persisted snapshot`"]
+  end
+  subgraph NAV["bob-navigation-hotkeys"]
+    direction TB
+    STAGE["`**Tags stage**<br/>drafts toggles, swaps groups`"]
+    TWIN["`**JS twin**<br/>same vectors, byte parity`"]
+  end
+  LINE["`**Task line**<br/>one guarded editor transaction`"]
+  CAT -->|"rows, groups, hues, accelerators"| API
+  API -->|"catalog snapshot"| STAGE
+  STAGE -->|"Enter commits once"| TWIN
+  TWIN ==>|"canonical #tag bytes"| LINE
+  CONTRACT -.->|"shared vectors pin the bytes"| TWIN
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class CAT,CONTRACT focus
+  class API muted
+  class STAGE,TWIN muted
+  class LINE outcome
+  style BOBCLI fill:none,stroke:#3B78C2
+  style LT fill:none,stroke:#6B7280
+  style NAV fill:none,stroke:#6B7280
