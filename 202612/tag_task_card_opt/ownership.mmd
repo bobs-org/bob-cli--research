@@ -1,0 +1,35 @@
+---
+title: "Who owns the catalog and the write?"
+accTitle: "Task-card tag ownership"
+accDescr: "Bob owns the closed catalog and the line splice; the Task Card drafts toggles and commits once."
+config:
+  flowchart:
+    rankSpacing: 14
+    nodeSpacing: 18
+    wrappingWidth: 260
+---
+flowchart TB
+  subgraph BOB["Bob"]
+    direction TB
+    CAT["`**Catalog**<br/>capture.tags list`"]
+    WRITE["`**Writer**<br/>bob task tag`"]
+  end
+  subgraph CARD["Task Card"]
+    direction TB
+    ROW["`**Tags row**<br/>o opens the stage`"]
+    STAGE["`**Toggle stage**<br/>Space drafts`"]
+  end
+  CAT -->|"rows, hues, groups"| STAGE
+  ROW -->|"o or Enter"| STAGE
+  STAGE -.->|"one Enter commit"| WRITE
+  WRITE ==>|"canonical #tag bytes"| LINE["`**Task line**<br/>after title, before fields`"]
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class CAT,WRITE focus
+  class ROW muted
+  class STAGE muted
+  class STAGE proposed
+  class LINE outcome
+  style BOB fill:none,stroke:#3B78C2
+  style CARD fill:none,stroke:#6B7280

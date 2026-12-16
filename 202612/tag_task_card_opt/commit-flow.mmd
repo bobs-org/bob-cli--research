@@ -1,0 +1,37 @@
+---
+title: "How does a tag change land?"
+accTitle: "Task-card tag commit flow"
+accDescr: "Space drafts a toggle or group replace; Enter writes one splice; hide on a walk landing advances once."
+config:
+  flowchart:
+    rankSpacing: 8
+    nodeSpacing: 12
+    wrappingWidth: 180
+---
+flowchart TD
+  SPACE{{"`**Space?**`"}}
+  GROUP{{"`**Group mate on?**`"}}
+  DRAFT["`**Replace mate**`"]
+  TOGGLE["`**Toggle this tag**`"]
+  ENTER{{"`**Enter?**`"}}
+  WRITE["`**One splice**`"]
+  HIDE{{"`**Hide leaves walk?**`"}}
+  ADVANCE["`**Advance once**`"]
+  CLOSE["`**Close, stay**`"]
+  SPACE -->|Yes| GROUP
+  SPACE -->|No| ENTER
+  GROUP -->|Yes| DRAFT
+  GROUP -->|No| TOGGLE
+  DRAFT --> ENTER
+  TOGGLE --> ENTER
+  ENTER -->|Yes| WRITE
+  ENTER -->|No| CLOSE
+  WRITE --> HIDE
+  HIDE -->|Yes| ADVANCE
+  HIDE -->|No| CLOSE
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class DRAFT,TOGGLE focus
+  class SPACE,GROUP,ENTER,HIDE decision
+  class WRITE,ADVANCE,CLOSE outcome
