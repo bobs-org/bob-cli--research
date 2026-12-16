@@ -1,0 +1,32 @@
+---
+title: "When does a close open the Took card?"
+accTitle: "Took card eligibility"
+accDescr: "Three checks decide whether a close opens the Took card, joins the running session, or keeps today's close behavior."
+config:
+  flowchart:
+    rankSpacing: 18
+    nodeSpacing: 14
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Link in today's untimed ()?**`"}}
+  Q2{{"`**Any timed row open?**`"}}
+  Q3{{"`**Exempt row?**`"}}
+  PLAIN["`**Plain close**<br/>unchanged; no plan link today`"]
+  JOIN["`**Today's close**<br/>link joins the running session`"]
+  KEEP["`**Today's close**<br/>PRE/POST, Event Task, recurring`"]
+  ASK["`**Took card**<br/>record a past Pomodoro`"]
+  Q1 -->|"No"| PLAIN
+  Q1 -->|"Yes"| Q2
+  Q2 -->|"Yes"| JOIN
+  Q2 -->|"No"| Q3
+  Q3 -->|"Yes"| KEEP
+  Q3 -->|"No"| ASK
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  classDef proposed stroke-dasharray:5 3
+  class Q1,Q2,Q3 decision
+  class PLAIN,JOIN,KEEP muted
+  class ASK outcome
+  class ASK proposed

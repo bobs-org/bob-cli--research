@@ -1,0 +1,27 @@
+---
+title: "One eligible Obsidian close: ask first, write last"
+accTitle: "Took card gesture sequence"
+accDescr: "The card opens from local state and asks before any write; the plugin closes the task through its existing pipeline; bob writes the past Pomodoro last."
+config:
+  sequence:
+    actorMargin: 24
+    width: 110
+    boxMargin: 6
+    messageMargin: 24
+---
+sequenceDiagram
+  autonumber
+  actor B as Bryan
+  participant C as Cycler
+  participant K as Took card
+  participant X as bob
+  B->>C: Ctrl+Enter
+  C->>K: open from Today cache
+  K-->>X: dry run (slot table)
+  X-->>K: past_record offer
+  B->>K: 1 (Esc = keep open)
+  K->>C: took "1"
+  C->>C: close, successors
+  C->>X: capture --took 1 '!id'
+  X->>C: new row + gap offer
+  C->>B: receipt, walk, gap card
