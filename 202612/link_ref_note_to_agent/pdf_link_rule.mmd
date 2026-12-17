@@ -1,0 +1,28 @@
+---
+title: "When is the PDF agent link clickable?"
+accTitle: "PDF agent link click rule"
+accDescr: "A missing producer still captures the report. A name with an https sidecar URL becomes a clickable chip. A name without a URL prints as plain text."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 12
+    wrappingWidth: 260
+---
+flowchart TD
+  Q1{{"`**Has agent name?**`"}}
+  Q2{{"`**Is URL https?**`"}}
+  SKIP["`**Capture anyway**<br/>Omit producer stamp`"]
+  YAML["`**Stamp agent YAML**<br/>Name is durable`"]
+  CLICK["`**PDF chip is a click**<br/>Absolute sidecar URL`"]
+  TEXT["`**PDF prints the name**<br/>No dead click`"]
+  Q1 -->|No| SKIP
+  Q1 -->|Yes| YAML
+  YAML --> Q2
+  Q2 -->|Yes| CLICK
+  Q2 -->|No| TEXT
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class Q1,Q2 decision
+  class YAML,CLICK outcome
+  class SKIP,TEXT muted

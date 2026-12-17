@@ -1,0 +1,40 @@
+---
+title: "Who supplies the SASE agent name?"
+accTitle: "Producer name flow from commit to reference"
+accDescr: "The SASE file hook already has the committing agent name. It exports that name and a hosted page URL, then bob ref create stamps the reference note, Ref Card, and PDF."
+config:
+  flowchart:
+    rankSpacing: 12
+    nodeSpacing: 16
+    wrappingWidth: 260
+---
+flowchart TB
+  subgraph SASE["SASE host"]
+    RUN["`**Commit run dict**<br/>Already has agent_name`"]
+    ENV["`**Hook environment**<br/>FILE_HOOK_AGENT plus URL`"]
+  end
+  subgraph HOOK["research-highlights"]
+    CAP["`**bob_research_capture**<br/>Passes producer flags`"]
+  end
+  subgraph BOB["bob ref create"]
+    STAMP["`**YAML and marker**<br/>agent plus agent_url`"]
+  end
+  subgraph SURF["Reading surfaces"]
+    CARD["`**Ref Card byline**<br/>Name is the link`"]
+    PDF["`**PDF masthead chip**<br/>https sidecar URL`"]
+  end
+  RUN ==> ENV
+  ENV ==> CAP
+  CAP ==> STAMP
+  STAMP ==> CARD
+  STAMP ==> PDF
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef muted fill:#F3F4F6,stroke:#6B7280,stroke-width:1.5px,color:#1F2937
+  class RUN,ENV focus
+  class CAP,STAMP muted
+  class CARD,PDF outcome
+  style SASE fill:none,stroke:#3B78C2
+  style HOOK fill:none,stroke:#6B7280
+  style BOB fill:none,stroke:#6B7280
+  style SURF fill:none,stroke:#2E7D4F
