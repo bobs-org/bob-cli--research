@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Type preview · Task Card study</title>
+<style>
+:root{color-scheme:light;--bg:#f5f4f1;--panel:#fff;--ink:#23222a;--muted:#646271;--line:#dedce3;--accent:#6641c8;--tint:#f0eaff;--hover:#f6f5f8;--shadow:0 20px 52px -20px #2b213534,0 3px 6px #38274808}
+:root.dark{color-scheme:dark;--bg:#19191e;--panel:#24242a;--ink:#f3f1fb;--muted:#bcb8c8;--line:#454450;--accent:#c0a5ff;--tint:#413457;--hover:#303038;--shadow:0 20px 52px -20px #090811bb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.48 system-ui,sans-serif}
+header,main{margin:auto;width:min(100% - 52px,1050px)}
+header,.line,.row,footer,.search,.demo,.pill{display:flex;align-items:center}
+header{gap:12px;padding:26px 0;border-bottom:1px solid var(--line);font-weight:650}
+header b,.icon{display:grid;place-items:center;background:var(--tint);color:var(--accent);width:34px;height:34px;border-radius:10px;font-size:20px}
+header span,small,.sub,footer,.muted{color:var(--muted)}
+header span{font-weight:450}
+main{display:grid;grid-template-columns: 1fr minmax(450px,590px);gap:clamp(36px,6vw,90px);padding:54px 0 40px;align-items:start}
+h1{font-size:clamp(34px,4vw,48px);line-height:1.03;letter-spacing:-.055em;margin:12px 0 18px}
+p{margin:8px 0 22px}
+button,input{font:inherit;color:inherit}
+button{border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:6px 10px;cursor:pointer;font-size:13px;font-weight:560}
+button:hover{background:var(--hover)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.right{margin-left:auto}
+.demo{font-size:14px;gap:6px;width:100%;text-align:left;padding:9px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none}
+.demo:hover{color:var(--accent);background:transparent}
+.demo span{margin-left:auto;font-weight:450;color:var(--muted)}
+kbd{font:600 12px/1.2 ui-monospace,monospace;background:var(--panel);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;color:var(--ink);display:inline-block;min-width:23px;padding:3px 5px;text-align:center}
+.demo kbd:last-of-type{margin-right:6px}
+label{display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer;margin:20px 0}
+[type=checkbox]{margin:0;width:16px;height:16px;accent-color:var(--accent)}
+#current{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:26px 0 10px}
+#current strong{display:block;font-size:15px;overflow-wrap:anywhere}
+#current small{display:block;margin-top:4px}
+#card{overflow:hidden;border-radius:16px;box-shadow:var(--shadow);background:var(--panel);border:1px solid var(--line);padding:20px 18px 0;font-size:14px}
+.line{gap:12px;margin:0 4px 18px}
+h2{margin:0;line-height:1.25;font-size:19px;letter-spacing:-.03em}
+.sub,small{font-size:12px;line-height:1.5}
+.search{gap:9px;height:45px;border:1px solid var(--line);padding:0 12px;border-radius:9px;color:var(--muted);margin:0 3px 12px}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent)}
+#query{background:transparent;color:var(--ink);outline:none;border:0;min-width:0;flex:1;font-size:16px}
+#query::placeholder{color:var(--muted);font-size:14px}
+#echo{display:flex;align-items:center;gap:9px;max-width:65%;pointer-events:none}
+#rows{overflow:auto;max-height: min(470px,56vh);padding:2px 0}
+.row{padding:7px 12px;gap:7px;border-radius:7px;border-left:3px solid transparent;cursor:pointer;min-height:40px}
+.row:hover{background:var(--hover)}
+.row[aria-selected=true]{background:var(--tint);border-color:var(--accent)}
+.enter{color:var(--accent);width:20px;text-align:right;font-size:16px}
+.pill{display:inline-flex;gap:6px;border-radius:20px;padding:2px 9px 2px 7px;line-height:1.45;color:var(--ink);font-weight:560;max-width:100%;background:color-mix(in srgb,var(--hue) 14%,transparent);border:1px solid color-mix(in srgb,var(--hue) 42%,transparent)}
+.pill::before{content:"";display:block;border-radius:2px;min-width:8px;height:8px;background:var(--hue)}
+.pill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+u{text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+.badge{color:var(--muted);font-size:11px;border:1px solid var(--line);border-radius:5px;padding:2px 6px;background:var(--panel)}
+footer{gap:16px;font-size:12px;margin-top:9px;border-top:1px solid var(--line);padding:12px 2px;flex-wrap:wrap}
+#closed{text-align:center;padding:48px 0 64px}
+#closed button{background:var(--accent);color:var(--panel);padding:9px 16px;margin-top:16px}
+[hidden]{display:none!important}
+@media(max-width:800px){
+header,main{width: min(94%,590px)}header{padding:14px 0;font-size:14px;gap:6px}
+main{display:flex;flex-direction:column;padding:20px 0;gap:22px}
+#card{order:-1;width:100%;padding:14px 9px 0}#rows{max-height:46vh}aside{width:100%;padding:0 10px}h1{font-size:30px}
+footer{gap:6px 12px}header span{display:none}.icon{display:none}.line{gap:4px}.line .sub{min-height:36px}.row{padding:6px}.badge{font-size:10px}
+}
+</style>
+<header><b aria-hidden="true">↵</b> Task Card <span> / &nbsp;Type preview</span><button class="right" id="appearance">Dark mode</button></header>
+<main>
+<aside>
+<h1>Preview a type.<br>Enter to apply.</h1>
+<p class="muted">Try a shortcut in the filter or click an example. Watch the selected row as you keep typing.</p>
+<button class="demo" data-text="l"><kbd>l</kbd> CLEAN <span>L in CLEAN</span></button>
+<button class="demo" data-text="c"><kbd>c</kbd> CHORE <span>C for CHORE</span></button>
+<button class="demo" data-text="cl"><kbd>c</kbd><kbd>l</kbd> CLEAN <span>Keep typing</span></button>
+<button class="demo" data-text="b"><kbd>b</kbd> BUILD <span>Inherit from dev</span></button>
+<label><input id="today" type="checkbox">Show CLEAN in Today</label>
+<div id="current" role="status"><strong id="saved"></strong><small id="detail"></small></div>
+<small>Interactive study · One sample task with no live link. All changes stay in this page until reload.</small>
+</aside>
+<section id="card" aria-label="Type selector">
+<div id="open">
+<div class="line"><div class="icon" aria-hidden="true">◇</div><div><h2>Type</h2><div id="sub" class="sub"></div></div><button class="right" id="back">Back</button></div>
+<div class="search"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="5"/><path d="M10 10l5 5"/></svg>
+<input id="query" type="text" aria-label="Filter types" role="combobox" aria-expanded="true" aria-controls="rows" aria-autocomplete="list" aria-describedby="sub" placeholder="Type a shortcut or filter" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span id="echo" aria-hidden="true"></span></div>
+<div id="rows" role="listbox" aria-label="Types"></div>
+<footer><span><kbd>↵</kbd> <span id="hint">Apply</span></span><span><kbd>⌃D</kbd> Use default</span><span><kbd>esc</kbd> Cancel</span></footer>
+</div>
+<div id="closed" hidden><h2 id="result"></h2><button id="again">Reopen Type (t)</button></div>
+</section>
+</main>
+<script>
+"use strict";
+// Small fixed fixture. The real picker would join snapshot data to its existing rows.
+const $=id=>document.getElementById(id), input=$("query"), list=$("rows");
+const colors={PLAN:"#94939b",BUILD:"#d99700",READ:"#209b49",WRITE:"#8a68de",FIX:"#e04f4d",MEET:"#3483cc",CHORE:"#df598a",CLEAN:"#e4692b",TEST:"#28ab98"};
+const names=Object.keys(colors), claims={c:"CHORE",l:"CLEAN"};
+let active=null, visible=[], saved="WRITE", draft=false, composing=false;
+const defaultRow={name:"Use default",kind:"Default",key:"default"};
+function element(tag,cls,text){
+  const el=document.createElement(tag); el.className=cls; el.textContent=text||""; return el;
+}
+function resolve(q){
+  if(!/^[a-z]+$/.test(q)||q==="q")return null;
+  if(Object.hasOwn(claims,q))return claims[q];
+  const matches=names.filter(n=>n.toLowerCase().startsWith(q));
+  return matches.length===1?matches[0]:null;
+}
+function shortcut(name){
+  for (const [letter,target] of Object.entries(claims))if(name===target)return letter;
+  for(let n=1;n<=name.length;n++){
+    const s=name.slice(0,n).toLowerCase(); if(resolve(s)===name)return s;
+  }
+  return "";
+}
+function choices(q){
+  const rows=[defaultRow];
+  for(const group of ["Today","Recent"])for(const name of names){
+    const kind=["CHORE","TEST"].includes(name)||name==="CLEAN"&&!$("today").checked?"Recent":"Today";
+    if(kind===group)rows.push({name,kind,key:name});
+  }
+  const filtered=rows.filter(r=>{
+    const text=r===defaultRow?"use default build from dev":(r.name+" "+r.kind+" "+r.name).toLowerCase();
+    if(r.kind==="Recent")return r.name.toLowerCase().includes(q);
+    let i=0; for(const c of text)if(c===q[i])i++;
+    return i===q.length;
+  });
+  if(/^[a-z][a-z0-9 -]*$/.test(q)&&!names.includes(q.toUpperCase()))filtered.push({name:q.toUpperCase(),kind:"New",key:"new-"+q});
+  return filtered;
+}
+function pill(name,mark="",preview=false){
+  const p=element("span","pill"), label=element("span","",preview?"#"+name:name);
+  p.style.setProperty("--hue",Object.hasOwn(colors,name)?colors[name]:"#95959f");
+  if(mark){
+    const i=name.indexOf(mark.toUpperCase());
+    if(i>=0)label.replaceChildren(name.slice(0,i),element("u","",name.slice(i,i+mark.length)),name.slice(i+mark.length));
+  }
+  p.append(label); return p;
+}
+function render(edit=false){
+  const q=input.value.toLowerCase();
+  visible=choices(q.trim());
+  const match=resolve(q);
+  if(edit){
+    draft=Boolean(match&&visible.some(r=>r.key===match));
+    active=composing?null:draft?match:q===""?"default":null;
+  }
+  const selected=visible.find(r=>r.key===active);
+  const inherit=selected===defaultRow||selected?.name==="BUILD";
+  $("sub").textContent=!selected?"Choose a row with ↑ or ↓":inherit?"Use default · BUILD from dev · ledger unchanged":selected.name===saved?"Already set · ledger unchanged":"No live link · ledger unchanged";
+  $("echo").replaceChildren();
+  if(draft&&selected&&!composing)$("echo").append("→",pill(selected.name,"",true));
+  $("hint").textContent=selected?"Apply":"Choose with ↑ ↓ first";
+  input.removeAttribute("aria-activedescendant");
+  list.replaceChildren();
+  visible.forEach((r,i)=>{
+    const row=element("div","row"); row.id="item-"+r.key.replaceAll(" ","-");
+    row.setAttribute("role","option"); row.setAttribute("aria-selected",String(selected===r));
+    const col=element("div",""); col.style.minWidth="0";
+    if(r===defaultRow)col.append(r.name,element("div","sub","BUILD from dev"));
+    else{
+      col.append(pill(r.name,!q&&r.kind!=="New"?shortcut(r.name):""));
+      if(r.name==="BUILD")col.append(element("div","sub","Inherited from dev"));
+    }
+    row.append(col,element("span","right"));
+    if(r!==defaultRow)row.append(element("span","badge",r.kind));
+    if(r.name==="BUILD")row.append(element("span","badge","Default"));
+    const enter=element("span","enter",selected===r?"↵":""); enter.ariaHidden="true";row.append(enter);
+    row.onmousedown=e=>e.preventDefault();row.onclick=()=>{if(!composing)apply(r)};
+    list.append(row);
+    if(selected===r)input.setAttribute("aria-activedescendant",row.id);
+  });
+  if(!visible.length)list.append(element("p","muted","No matching types"));
+  const index=visible.indexOf(selected), node=list.children[index];
+  if(node&&node.offsetTop>=0){
+    const rect=node.getBoundingClientRect(), box=list.getBoundingClientRect();
+    if(rect.top<box.top)list.scrollTop+=rect.top-box.top;
+    if(rect.bottom>box.bottom)list.scrollTop+=rect.bottom-box.bottom;
+  }
+}
+function displaySaved(){
+  $("saved").textContent="Sample task · "+(saved||"BUILD");
+  $("detail").textContent=saved?"[type:: "+saved+"]":"Inherited from dev · no override";
+}
+function closePicker(message){
+  $("open").hidden=true;$("closed").hidden=false;$("result").textContent=message;
+  input.setAttribute("aria-expanded","false");$("again").focus({preventScroll:true});
+}
+function apply(row){
+  if(!row||$("open").hidden)return;
+  saved=row===defaultRow||row.name==="BUILD"?null:row.name;
+  displaySaved();closePicker(saved?"Applied "+saved:"Using BUILD from dev");
+}
+function start(query=""){
+  $("open").hidden=false;$("closed").hidden=true;
+  input.setAttribute("aria-expanded","true");input.value=query;composing=false;
+  input.focus({preventScroll:true});render(true);
+}
+input.addEventListener("compositionstart",()=>{composing=true;render(true)});
+input.addEventListener("compositionend",()=>{composing=false;render(true)});
+input.oninput=()=>render(true);
+input.onkeydown=e=>{
+  if(composing||e.isComposing||e.keyCode===229)return;
+  const ctrl=e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.shiftKey;
+  if(e.key==="Enter"){e.preventDefault();if(!e.repeat)apply(visible.find(r=>r.key===active));return}
+  if(ctrl&&e.key.toLowerCase()==="d"){e.preventDefault();if(!e.repeat)apply(defaultRow);return}
+  if(e.key==="Backspace"&&!input.value){e.preventDefault();if(!e.repeat)closePicker("Nothing changed");return}
+  const step=e.key==="ArrowDown"||ctrl&&e.key==="n"?1:e.key==="ArrowUp"||ctrl&&e.key==="p"?-1:0;
+  if(step&&visible.length){
+    e.preventDefault();draft=false;
+    const i=visible.findIndex(r=>r.key===active);
+    active=visible[i<0?(step>0?0:visible.length-1):(i+step+visible.length)%visible.length].key;
+    render();
+  }
+};
+document.onkeydown=e=>{
+  if(composing||e.isComposing||e.keyCode===229||e.repeat)return;
+  if($("open").hidden){
+    if(e.key==="t"&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();start()}
+    return;
+  }
+  if(e.key==="Escape"||e.key==="["&&e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey||e.target!==input&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&e.key.toLowerCase()==="q"){
+    e.preventDefault();closePicker("Nothing changed");
+  }
+};
+$("today").onchange=()=>{if(!$("open").hidden){render();input.focus({preventScroll:true})}};
+$("back").onclick=()=>closePicker("Nothing changed");
+$("again").onclick=()=>start();
+for(const b of document.querySelectorAll("[data-text]"))b.onclick=()=>{start(b.dataset.text);if(innerWidth<=800)$("card").scrollIntoView()};
+function scheme(dark){
+  document.documentElement.classList.toggle("dark",dark);
+  $("appearance").textContent=dark?"Light mode":"Dark mode";
+}
+$("appearance").onclick=()=>{scheme(!document.documentElement.classList.contains("dark"));if(!$("open").hidden)input.focus({preventScroll:true})};
+scheme(matchMedia("(prefers-color-scheme: dark)").matches);displaySaved();start();
+</script>
+</html>
