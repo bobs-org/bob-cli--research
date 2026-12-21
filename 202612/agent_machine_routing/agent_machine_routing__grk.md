@@ -43,7 +43,7 @@ flowchart TD
 
 *One bridge on the writer host reads the capture host and either runs the agent there, sends it to an enrolled machine, or holds the task with a named reason.*
 
-![Where a captured agent task runs](on_apollo_sase_host_capture__grk.png)
+![Where a captured agent task runs](agent_machine_routing__grk.png)
 
 Rendered with Mermaid CLI 12.0.0 at 575.7 × 874 px, fit 100%.
 
