@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Relation label descriptions: proposed screens</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1180px;padding:28px;background:#eef1f0;font:14px/1.4 Inter,"DejaVu Sans",sans-serif;color:#1d2523}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+h2{font-size:14px;font-weight:650;margin:0 0 8px}
+.card{background:#fff;border:1px solid #d5dcda;border-radius:14px;padding:14px;box-shadow:0 6px 22px rgba(20,40,35,.08)}
+.top{display:flex;justify-content:space-between;color:#5d6966;font-size:12px;margin-bottom:8px}
+.top b{color:#1d2523;font-size:13px}
+.sent{font-size:13px;margin-bottom:10px}
+.pill{display:inline-block;background:#d9f2e9;color:#0c5c45;border-radius:6px;padding:1px 7px;font-weight:600}
+.field{border:1px solid #b9c5c1;border-radius:8px;padding:8px 10px;margin-bottom:8px;display:flex;justify-content:space-between}
+.field.on{border:2px solid #2a9d7c;padding:7px 9px}
+.ph{color:#77837f}.caret{border-right:2px solid #2a9d7c;padding-right:1px}
+.row{height:48px;padding:5px 10px;border-radius:8px;border-left:3px solid transparent}
+.row.sel{background:#e3f5ee;border-left-color:#2a9d7c}
+.l1{display:flex;align-items:baseline;gap:8px;height:20px}
+.l1 .n{font-weight:620}.l1 .inv{color:#5d6966;font-size:12px}.l1 .r{margin-left:auto;font-size:12px;color:#5d6966;display:flex;gap:8px}
+.l2{color:#4c5855;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c{color:#a3341f}.d{color:#1f7a3d}
+.foot{border-top:1px solid #e3e8e6;margin-top:10px;padding-top:9px;font-size:12px;color:#5d6966;display:flex;gap:16px;flex-wrap:wrap}
+.foot b{color:#1d2523;font-weight:600}
+.eff{font-size:12.5px;margin:8px 2px 0}
+.q{font-weight:620;margin:10px 0 7px}
+.near{font-size:12.5px;color:#4c5855;margin:0 0 4px}
+.note{background:#fff;border:1px solid #d5dcda;border-radius:14px;padding:16px 16px 18px;margin-top:0}
+.chiprow{font-size:13px;display:flex;align-items:center;gap:7px;margin-left:16px}
+.sc{font-variant:small-caps;background:#edf0ef;border-radius:5px;padding:0 7px;color:#47524f;border-bottom:1px dotted #47524f}
+.chip{border:1px solid #cdd6d3;border-radius:6px;padding:1px 8px}
+.tip{margin:8px 0 0 100px;width:390px;background:#26302d;color:#f3f7f5;border-radius:8px;padding:9px 12px;font-size:12.5px}
+.tip div+div{margin-top:3px}.tip .m{color:#bccac5}
+</style>
+<div class="grid">
+<div><h2>1. Choosing: every label shows its meaning</h2><div class="card">
+<div class="top"><b>Relation</b><span>~ flips &nbsp; 6 hidden ⌃H</span></div>
+<div class="sent">Patch the old parser &nbsp;<span class="pill">superseded by</span>&nbsp; → Write a new parser</div>
+<div class="field on"><span class="ph"><span class="caret"></span>Search or name a relation</span></div>
+<div class="row"><div class="l1"><span class="n">implemented by</span><span class="inv">⇄ implements</span><span class="r"><span>321 links</span><span class="d">✓ completes</span><span>moves</span></span></div><div class="l2">The other task does everything it asked for.</div></div>
+<div class="row sel"><div class="l1"><span class="n">superseded by</span><span class="inv">⇄ supersedes</span><span class="r"><span>76 links</span><span class="c">⊘ cancels</span><span>moves</span></span></div><div class="l2">The other task replaces it: same goal, different approach.</div></div>
+<div class="row"><div class="l1"><span class="n">inspired by</span><span class="inv">⇄ inspires</span><span class="r"><span>53 links</span></span></div><div class="l2">The idea came from the other task; neither one waits on the other.</div></div>
+<div class="row"><div class="l1"><span class="n">merged into</span><span class="inv">⇄ merged from</span><span class="r"><span>26 links</span><span class="c">merges</span></span></div><div class="l2">A piece of a bigger effort; its notes now live in the other task.</div></div>
+<div class="row"><div class="l1"><span class="n">verified by</span><span class="inv">⇄ verifies</span><span class="r"><span>20 links</span><span class="d">✓ completes</span><span>moves</span></span></div><div class="l2">Its work is built; the other task checks that it really works.</div></div>
+<div class="eff c">⊘ Cancels “Patch the old parser” · moves 2 dependents</div>
+<div class="foot"><span><b>↩</b> insert</span><span><b>⇥</b> accept</span><span><b>⌃D</b> hide</span><span><b>⌃R</b> rename</span><span><b>esc</b> back</span></div>
+</div></div>
+<div><h2>2. Naming a new label: one question, once</h2><div class="card">
+<div class="top"><b>Relation</b><span>new label</span></div>
+<div class="sent">Add CSV export &nbsp;<span class="pill">builds on</span>&nbsp; → Add an export menu</div>
+<div class="q">What does it mean when one task “builds on” another?</div>
+<div class="field on"><span>It starts from the other task’s result.<span class="caret"></span></span></div>
+<div class="near">Say what sets it apart from the labels you already have.</div>
+<div class="foot"><span><b>↩</b> save and use</span><span><b>⌃D</b> one-off instead</span><span><b>esc</b> back</span></div>
+</div>
+<h2 style="margin-top:22px">3. Reading in Obsidian: the meaning is one hover away</h2>
+<div class="note"><div style="margin-bottom:6px">☐ &nbsp;Write a new parser</div>
+<div class="chiprow"><span style="color:#5d6966">linked from</span><span class="sc">supersedes</span><span class="chip">⊘ Patch the old parser</span></div>
+<div class="tip"><div><b>Patch the old parser</b> superseded by <b>Write a new parser</b></div><div class="m">The other task replaces it: same goal, different approach.</div></div>
+</div></div>
+</div></html>
