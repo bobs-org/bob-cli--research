@@ -1,0 +1,30 @@
+---
+title: "When does the relation card ask for a meaning?"
+accTitle: "When the relation card asks for a meaning"
+accDescr: "A one-off inserts with no meaning debt. A known, configured, or reserved label inserts immediately and warns only when it has no meaning. A new durable label stores a typed sentence, or stays on the card until Ctrl-M leaves it undescribed."
+config:
+  flowchart:
+    rankSpacing: 16
+    nodeSpacing: 22
+    wrappingWidth: 230
+---
+flowchart TD
+  Q1{{"`**One-off || label?**`"}}
+  Q2{{"`**New durable label?**`"}}
+  Q3{{"`**Sentence typed?**`"}}
+  ONE["`**Insert the link**<br/>No meaning debt`"]
+  KNOWN["`**Insert the link**<br/>Warn if undescribed`"]
+  STORE["`**Store the meaning**<br/>Then insert`"]
+  STAY["`**Stay on the card**<br/>Ctrl-M leaves it undescribed`"]
+  Q1 -->|Yes| ONE
+  Q1 -->|No| Q2
+  Q2 -->|No| KNOWN
+  Q2 -->|Yes| Q3
+  Q3 -->|Yes| STORE
+  Q3 -->|No| STAY
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class Q1,Q2,Q3 decision
+  class ONE,KNOWN,STORE outcome
+  class STAY risk

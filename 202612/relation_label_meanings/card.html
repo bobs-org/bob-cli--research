@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Relation card with meanings</title>
+<style>
+  :root {
+    --ink: #1c1915;
+    --muted: #6b645c;
+    --line: #e6e0d6;
+    --paper: #f7f4ee;
+    --card: #fffcf8;
+    --mint: #1f7a62;
+    --mint-soft: #e7f5ef;
+    --amber: #8a5a00;
+    --amber-soft: #fff4df;
+    --cancel: #8d3b32;
+    --cancel-soft: #fdeceb;
+    --shadow: 0 18px 50px rgba(60, 42, 20, 0.12);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "DejaVu Sans", "Source Sans 3", sans-serif;
+  }
+  body {
+    width: 880px;
+    padding: 28px 32px 32px;
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+  .lede {
+    margin: 0 0 18px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.45;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid #efe8dc;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .head {
+    padding: 16px 18px 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .title {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .knot { color: var(--mint); }
+  .sub {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .query {
+    margin: 12px 18px 4px;
+    padding: 8px 12px;
+    border: 1px solid #e4dccc;
+    border-radius: 10px;
+    background: #fff;
+    color: var(--ink);
+    font-size: 14px;
+  }
+  .query span { color: #b9b1a6; }
+  .row {
+    padding: 10px 18px 11px;
+    border-top: 1px solid transparent;
+  }
+  .row.selected {
+    background: var(--mint-soft);
+    box-shadow: inset 3px 0 0 var(--mint);
+  }
+  .row-top, .row-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: baseline;
+  }
+  .name {
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+  .count {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+  }
+  .meaning {
+    margin-top: 2px;
+    color: #4d463f;
+    font-size: 12.5px;
+    font-style: italic;
+    line-height: 1.35;
+  }
+  .row-meta {
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .pills { display: flex; gap: 6px; }
+  .pill {
+    border-radius: 999px;
+    padding: 1px 7px;
+    font-style: normal;
+    font-size: 11px;
+    letter-spacing: 0.01em;
+  }
+  .pill.cancel { background: var(--cancel-soft); color: var(--cancel); }
+  .pill.move { background: #f3f0ea; color: #4d463f; }
+  .pill.free { background: var(--amber-soft); color: var(--amber); }
+  .slot {
+    margin: 8px 12px 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #fff8f6;
+    border: 1px solid #f3d7d3;
+  }
+  .sentence {
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .sentence .dim { color: #8a8178; font-weight: 500; }
+  .slot .meaning {
+    color: #5c403c;
+    margin-top: 3px;
+  }
+  .effect {
+    margin-top: 3px;
+    color: var(--cancel);
+    font-size: 12px;
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 18px 12px;
+    color: var(--muted);
+    font-size: 11.5px;
+    border-top: 1px solid var(--line);
+  }
+  kbd {
+    font-family: "DejaVu Sans Mono", ui-monospace, monospace;
+    font-size: 11px;
+    color: var(--ink);
+  }
+</style>
+</head>
+<body>
+  <h1>Capture relation card, with a meaning under each label</h1>
+  <p class="lede">The label stays the thing you scan. The sentence says which neighbor to pick. The tinted line stays the effect.</p>
+  <div class="panel">
+    <div class="head">
+      <div class="title"><span class="knot">🪢</span> “Retire the parser” links to…</div>
+      <div class="sub">any task · ~ or = flips direction</div>
+    </div>
+    <div class="query">obsoleted <span>▎</span></div>
+    <div class="row">
+      <div class="row-top">
+        <div class="name">superseded by</div>
+        <div class="count">76</div>
+      </div>
+      <div class="meaning">T replaces S, so tasks waiting on S now wait on T.</div>
+      <div class="row-meta">
+        <div>⇄ supersedes</div>
+        <div class="pills">
+          <span class="pill cancel">⊘ cancels</span>
+          <span class="pill move">⛓ moves</span>
+        </div>
+      </div>
+    </div>
+    <div class="row selected">
+      <div class="row-top">
+        <div class="name">obsoleted by</div>
+        <div class="count">configured</div>
+      </div>
+      <div class="meaning">T makes S unnecessary, so tasks waiting on S are freed.</div>
+      <div class="row-meta">
+        <div>⇄ obsoletes</div>
+        <div class="pills">
+          <span class="pill cancel">⊘ cancels</span>
+          <span class="pill free">frees</span>
+        </div>
+      </div>
+    </div>
+    <div class="slot">
+      <div class="sentence"><span class="dim">⊘</span> Retire the parser — obsoleted by → New parser</div>
+      <div class="meaning">T makes S unnecessary, so tasks waiting on S are freed.</div>
+      <div class="effect">Cancels “Retire the parser” · dependents stay put</div>
+    </div>
+    <div class="foot">
+      <div><kbd>↩</kbd> link &amp; cancel</div>
+      <div><kbd>⌃M</kbd> edit meaning · <kbd>~</kbd> flips</div>
+    </div>
+  </div>
+</body>
+</html>
