@@ -1,0 +1,27 @@
+---
+title: "When does a sase Keep note leave the inbox?"
+accTitle: "Sase Keep note lifecycle"
+accDescr: "Launch files the note and stamps it. Pull archives it later and does not import it. A hold stays in Keep."
+config:
+  flowchart:
+    rankSpacing: 18
+    nodeSpacing: 16
+    wrappingWidth: 220
+---
+flowchart TD
+  OPEN["`**Open**<br/>sase label in Keep`"]
+  HOLD["`**Held**<br/>stays in Keep`"]
+  QUEUED["`**Queued**<br/>task filed, hourglass stamp`"]
+  STAMPED["`**Stamped**<br/>agent name and time`"]
+  ARCHIVED["`**Archived**<br/>pull says not imported`"]
+  OPEN -->|"route fails"| HOLD
+  OPEN -->|"launch files it"| QUEUED
+  QUEUED -->|"bind has a name"| STAMPED
+  QUEUED -->|"pull"| ARCHIVED
+  STAMPED -->|"pull"| ARCHIVED
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef risk fill:#FDECEC,stroke:#C0392B,stroke-width:1.5px,color:#5F1414
+  class OPEN decision
+  class QUEUED,STAMPED,ARCHIVED outcome
+  class HOLD risk
