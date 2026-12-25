@@ -1,0 +1,36 @@
+---
+title: "When does #agent launch, and when does the vault change?"
+accTitle: "Launch from a stable read, queue the vault link only when intent still matches"
+accDescr: "A finished capture launches on first look. A hand edit launches after the note stays still. The vault link is queued only if intent still matches. A changed intent updates the bead."
+config:
+  flowchart:
+    rankSpacing: 22
+    nodeSpacing: 28
+    wrappingWidth: 210
+---
+flowchart TD
+  SEE["`**See the tag**<br/>Read only, on the owner`"]
+  CAP{{"`**Finished capture?**`"}}
+  QUIET{{"`**Note stayed still?**`"}}
+  WAIT["`**Keep reading**<br/>No vault write yet`"]
+  LAUNCH["`**Launch the bead**<br/>From this snapshot`"]
+  SAME{{"`**Intent still same?**`"}}
+  QUEUE["`**Queue the link**<br/>During vault sync`"]
+  PROP["`**Update the bead**<br/>One reminder note`"]
+  SEE --> CAP
+  CAP -->|Yes| LAUNCH
+  CAP -->|No| QUIET
+  QUIET -->|Yes| LAUNCH
+  QUIET -->|No| WAIT
+  LAUNCH --> SAME
+  SAME -->|Yes| QUEUE
+  SAME -->|No| PROP
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  classDef proposed stroke-dasharray:5 3
+  class SEE,LAUNCH focus
+  class CAP,QUIET,SAME decision
+  class QUEUE,PROP outcome
+  class WAIT focus
+  class WAIT proposed
