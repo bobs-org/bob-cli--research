@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Add chips · Task templates in Bob</title>
+<style>
+*{box-sizing:border-box} :root{
+ color-scheme:light;--paper:#fff;--base:#f3f3ee;--ink:#202623;--dim:#606b68;--line:#dfe4df;
+ --well:#086b59;--on:#fff;--leaf:#075648;--mint:#e5f5eb;--edge:#9acdbc;--muted:#f6f8f6;
+ --wait:#8c5421;--ring:#5850c6;--shadow:0 16px 44px #253b3410,0 2px 4px #253b3405
+}
+:root[data-theme=dark]{color-scheme:dark;--paper:#202825;--base:#141a19;--muted:#26312d;--ink:#f5f7f0;--dim:#b2beb8;--line:#3c4b45;--well:#73ddbb;--on:#0f2a22;--leaf:#9aedd0;--mint:#173f35;--edge:#427b67;--wait:#f2c182;--ring:#bcb1ff;--shadow:none}
+body{background:var(--base);color:var(--ink);font:16px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Lato,sans-serif;margin:0}
+button{cursor:pointer;border:0;background:none;padding:0;color:inherit;font:inherit;border-radius:7px}
+button:hover{background:var(--muted)}button:focus-visible, input:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+main{width:min(1080px,92vw);margin:auto;padding:4vh 0 30px}
+header,.bar,.spread,.inline,.group,.actions,.foot,.chip,.point,.row,.receipt,.instruction{display:flex;align-items:center;gap:10px}
+header,.bar,.spread,.foot{justify-content:space-between} header{padding-bottom:18px;border-bottom:1px solid var(--line)}
+svg{width:18px;height:18px;vertical-align:middle;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.mark{display:grid;place-items:center;width:31px;height:31px;border-radius:10px;background:var(--well);color:var(--on)}
+.mark svg{width:21px;height:21px}
+.upper{font-weight:750;letter-spacing:.13em;text-transform:uppercase;font-size:11px;color:var(--dim)}
+.soft,small,.help{color:var(--dim);font-size:14px}
+h1{font:500 clamp(37px,5vw,59px)/1.02 Georgia,"Times New Roman",serif;letter-spacing:-.043em;margin:10px 0 14px}
+h2{font-size:23px;letter-spacing:-.02em;margin:0}p{margin:0}h3{margin:0;font-size:17px}
+.intro{margin:38px 0 26px;display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.intro p{max-width:640px;color:var(--dim)}
+.secondary,.primary,.link{font-size:14px;font-weight:650;padding:8px 13px;display:inline-flex;align-items:center;gap:8px}
+.secondary{background:var(--paper);border:1px solid var(--line)}
+.link{color:var(--leaf)}.primary{background:var(--well);color:var(--on);justify-content:center}.primary:hover{background:var(--leaf)}
+kbd{font-weight:600;line-height:1.3;font-family:inherit;font-size:12px;border-radius:4px;border:1px solid var(--line);box-shadow:0 1px 0 var(--line);padding:1px 5px;white-space:nowrap;background:var(--paper);color:var(--dim)}
+.workspace{background:var(--paper);border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow);overflow:hidden;display:grid;grid-template-columns:1.75fr 1fr}
+.note,.results{min-width:0;display:flex;flex-direction:column}
+.results{border-left:1px solid var(--line);background:color-mix(in srgb,var(--paper) 65%,var(--base))}
+.bar{border-bottom:1px solid var(--line);height:54px;padding:0 25px;font-size:14px;font-weight:650}
+.bar .inline svg{color:var(--leaf)}.body{padding:27px 32px 22px;flex-grow:1}
+.items{margin:13px 0 8px;padding:0;list-style:none}
+.row{align-items:baseline;padding:12px 0;gap:13px}.row b{font-weight:670}
+.box{border:1.4px solid var(--dim);width:15px;height:15px;flex:none;position:relative;top:2px;border-radius:4px;opacity:.74}
+.row small{display:block;margin-top:5px}.row .copy{display:flex;gap:7px 9px;align-items:center;flex-wrap:wrap}
+.chip{gap:0;border-radius:6px;font-size:14px;line-height:1.65;box-shadow:inset 0 0 0 1px var(--edge);background:var(--mint);color:var(--leaf);overflow:hidden;font-weight:650;vertical-align:baseline;display:inline-flex}
+.chip i{display:grid;place-items:center;width:24px;height:24px;background:var(--well);color:var(--on);align-self:stretch}
+.chip strong{padding:0 9px}.chip em{font-style:normal;font-size:12px;line-height:1.15;border-left:1px solid var(--edge);padding:0 8px}
+.chip:hover{background:color-mix(in srgb,var(--mint) 85%,var(--edge))}
+.chip:focus{outline:2px solid var(--ring);outline-offset:2px}
+.chip i svg{width:16px;height:16px;stroke-width:2.4}
+.help{border-top:1px solid var(--line);padding:15px 24px;font-size:13px;min-height:52px}
+.receipt{justify-content:flex-start;align-items:flex-start;margin-bottom:19px}
+.dot{width:10px;height:10px;background:var(--well);border-radius:50%;flex:none;margin-top:8px}
+.dot.wait{border:2px solid var(--wait);background:transparent}
+.waittext{color:var(--wait);font-size:14px}
+.results .body{padding:26px}.receipt small{display:block}
+.empty{margin-top:31px;display:grid;justify-items:start;gap:9px}.empty svg{width:36px;height:36px;color:var(--dim)}
+#count{font-variant-numeric:tabular-nums;color:var(--leaf);background:var(--mint);border-radius:50px;padding:1px 9px}
+.foot{align-items:flex-start;margin-top:21px;gap:15px;flex-wrap:wrap}
+label{cursor:pointer}input{accent-color:var(--well)}dialog{padding:0;border-radius:16px;border:1px solid var(--line);width:min(478px,91vw);color:var(--ink);background:var(--paper);box-shadow:0 24px 94px #09191238}dialog::backdrop{background:#0e242254}
+.pad{padding:23px}dialog h2{margin:3px 0 7px}dialog .bar{background:var(--muted);padding:0 22px}
+.actions{padding:14px 22px;border-top:1px solid var(--line);justify-content:end;flex-wrap:wrap}
+.point{align-items:flex-start;gap:13px;padding:10px 0}
+.point span.step{border:1px solid var(--edge);background:var(--mint);color:var(--leaf);border-radius:50%;min-width:25px;text-align:center;font-size:14px;line-height:23px}
+.stack{margin:17px 0}.pick{display:flex;align-items:center;width:100%;text-align:left;gap:13px;padding:11px 10px}.pick:hover,.pick:focus{background:var(--mint)}.pick small{display:block}
+#message{color:var(--leaf);font-weight:650}.muted{color:var(--dim)}.keyhelp{white-space:normal;color:var(--dim);font-size:13px;margin-top:10px}
+.warning{color:var(--wait);margin:18px 0 0}.demo{font-size:13px}.group{gap:5px}
+@media(max-width:780px){.workspace{grid-template-columns:1fr}.results{border-left:0;border-top:1px solid var(--line)}.intro{margin:24px 0}.bar,.body,.results .body,.help{padding-left:19px;padding-right:19px}.empty{margin-top:0}.hide-small{display:none}.row{padding:10px 0}main{padding-top:20px}}
+@media(max-width:420px){.secondary,.link{padding:8px}.demo{font-size:12px}.chip strong{padding:0 6px}.chip em{padding:0 6px}.row{gap:9px}.group .link{font-size:12px}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none"><defs>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="add" viewBox="0 0 24 24"><path d="M19 10V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h5M14 17h8m-4-4v8"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM13 2v6h6M8 12h7m-7 4h5"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/></symbol>
+<symbol id="icon-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+<symbol id="icon-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></symbol>
+</defs></svg>
+<main>
+<header>
+<div class="inline"><span class="mark"><svg><use href="#add"/></svg></span><b>Bob</b><span class="soft">/</span><span class="soft">Task templates</span></div>
+<div class="group"><button class="link" id="theme" aria-label="Switch light and dark themes"><svg><use href="#icon-theme"/></svg></button><button class="link" id="reset"><svg><use href="#icon-reset"/></svg> Reset</button></div>
+</header>
+<div class="intro">
+<div><div class="upper">Monday · 28 December 2026</div><h1>One morning, two drafts.</h1>
+<p>Try the week chip first. Then add it again, or take a second walk.</p></div>
+<button class="secondary" id="panel">Capture <kbd>⌃T</kbd></button>
+</div>
+<section class="workspace" aria-label="Interactive example">
+<div class="note">
+<div class="bar"><div class="inline"><svg><use href="#file"/></svg> gtd_daily</div><span class="upper">Obsidian</span></div>
+<div class="body"><h2>Morning review</h2>
+<ul class="items">
+<li class="row"><span class="box"></span><div><div class="copy"><b>Summarize yesterday</b><button class="chip" data-pick="day"></button></div><small>Done once the agent runs or the summary already exists.</small></div></li>
+<li class="row"><span class="box"></span><div><div class="copy"><b>Start last week’s review</b><button class="chip" data-pick="week"></button></div><small>The week needs Sunday’s summary first.</small></div></li>
+<li class="row"><span class="box"></span><div><div class="copy"><b>Take a movement break</b><button class="chip" data-pick="walk"></button></div><small>Add another walk whenever you like.</small></div></li>
+</ul></div>
+<div class="help" id="hint">Focus a chip and press <kbd>Ctrl</kbd> + <kbd>Enter</kbd>, or click it.</div>
+</div>
+<aside class="results">
+<div class="bar"><div class="inline"><svg><use href="#clock"/></svg> Created tasks</div><span id="count">0</span></div>
+<div class="body" id="items"></div>
+<div role="status" class="help" id="message">The checklist stays open.</div>
+</aside>
+</section>
+<div class="foot"><p class="soft demo">Offline simulation · no vault access or agent launches. <span class="hide-small">Use Capture if your browser owns Ctrl+T.</span></p>
+<label class="soft demo"><input type="checkbox" checked id="route"> Private review route available</label></div>
+</main>
+<dialog id="card" aria-labelledby="title"></dialog>
+<script>
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s)), modal=$('#card');
+const icons=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const state={day:false,week:false,landed:false,walk:0};
+const title={day:'Day summary',week:'Week draft',walk:'Add walk'};
+const names={day:'Summarize 27 Dec', week:'Draft 2026-W52',walk:'Take a walk'};
+let origin, page='', last='', lockUntil=0;
+function missing(k){
+ if(k==='walk')return ['walk'];
+ if(state[k])return [];
+ return k==='week'&&!state.day?['day','week']:[k]
+}
+function render(){
+ all('.chip').forEach(b=>{
+  const k=b.dataset.pick, n=missing(k).length;
+  const extra=n===2?'2 agents':!n?'Added':k==='walk'?'':'Agent';
+  b.innerHTML='<i>'+icons(n?'plus':'file')+'</i><strong>'+title[k]+'</strong>'+(extra?'<em>'+extra+'</em>':'');
+  b.title=!n?'Show existing task':(k==='walk'?'Add one walk to gtd_daily':'Preview '+missing(k).map(a=>names[a]).join(' and ')+' in gtd_daily');
+  b.setAttribute('aria-label',title[k]+' · '+b.title+(extra?' · '+extra:''));
+ });
+ let result='';
+ function row(name,sub,wait=false){
+   result+='<div class="receipt"><span class="dot '+(wait?'wait':'')+'"></span><div><b>'+name+'</b><div class="'+(wait?'waittext':'soft')+'">'+sub+'</div></div></div>'
+ }
+ if(state.day)row(names.day,state.landed?'Agent done · in Review':'Requested · Today');
+ if(state.week)row(names.week,state.landed?'Requested · Today':'Waiting for 27 Dec · Today',!state.landed);
+ if(state.walk)row(names.walk+(state.walk>1?' × '+state.walk:''),'Separate tasks · gtd_daily');
+ const count=Number(state.day)+Number(state.week)+state.walk;
+ $('#count').textContent=count;
+ $('#items').innerHTML=result||'<div class="empty">'+icons('add')+'<h3>Nothing added yet</h3><p class="soft">Agent requests and their order will appear here.</p></div>';
+ if(state.day&&!state.landed){
+   const finish=document.createElement('button');finish.className='secondary';finish.textContent='Simulate day agent finishing';
+   finish.onclick=()=>{state.landed=true;render();say(state.week?'The week agent can start.':'Sunday’s summary is ready.');focusChip('week')};$('#items').append(finish)
+ }
+}
+function say(text){$('#message').textContent=text}
+function focusChip(k){$('.chip[data-pick="'+k+'"]').focus({preventScroll:true})}
+function close(){page='';modal.close();if(origin)origin.focus({preventScroll:true})}
+function show(label,content,action,apply){
+ modal.innerHTML='<div class="bar"><span>'+label+'</span><button class="link" id="escape">Esc</button></div><div class="pad">'+content+'</div>'+(action?'<div class="actions"><button class="link" id="back">Cancel</button><button class="primary" id="apply">'+action+' ↵</button></div>':'');
+ $('#escape').onclick=close;
+ if(action){$('#apply').onclick=apply;$('#back').onclick=close}
+ if(!modal.open)modal.showModal();
+ ($('#apply')||$('.pick')||$('#escape')).focus();
+}
+function create(k){
+ if(last===k&&performance.now()<lockUntil)return;
+ last=k;lockUntil=performance.now()+350;
+ const newOnes=missing(k);
+ if(k!=='walk'&&!$('#route').checked){review(k);return}
+ for(const name of newOnes){if(name==='walk')state.walk++;else state[name]=true}
+ if(modal.open)close();render();
+ say(k==='walk'?'Added walk '+state.walk+' · gtd_daily':newOnes.length===2?'Added 2 · week waits for day':newOnes.length?'Added 1 · gtd_daily':'Already added · no changes')
+}
+function review(k){
+ const plan=missing(k);page='review';
+ const base='<h2 id="title">'+(plan.length?(plan.length===2?'Day, then week':names[k]):'Already added')+'</h2>';
+ if(!plan.length){show('gtd_daily',base+'<p>'+names[k]+' is in Created tasks. No second request was made.</p>','Got it',close);return}
+ if(k!=='walk'&&!$('#route').checked){show('gtd_daily',base+'<p class="warning">No private review route. Nothing added.</p><p class="keyhelp">In this demo, enable the private route to try again. Your original copy prompt stays available during rollout.</p>','Back to note',close);return}
+ const body=plan.map((a,i)=>'<div class="point"><span class="step">'+(i+1)+'</span><div><b>'+names[a]+'</b><div class="soft">'+(a==='walk'?'One new task':a==='week'&&!state.landed?'Request agent · waits for the day agent':'Request agent · ready')+'</div></div></div>').join('');
+ show('Task templates',base+'<div class="soft">gtd_daily'+(k==='walk'?'':' · private project · athena · @xlarge')+'</div><div class="stack">'+body+'</div><p class="soft">'+(k==='walk'?'Every use adds a new task.':'Both the checklist and your review steps stay open. The requests appear in Today.')+'</p>',k==='walk'?'Add walk':'Add '+plan.length+(plan.length===1?' task & request agent':' tasks & request agents'),()=>create(k))
+}
+function shelf(tasks){
+ page=tasks?'tasks':'bulk';
+ const rows=['day','week','walk'].map((k,i)=>'<button class="pick" data-key="'+k+'"><kbd>'+(i+1)+'</kbd><span><b>'+title[k]+'</b><small>'+names[k]+' · gtd_daily</small></span></button>').join('');
+ show('Capture · Templates','<h2 id="title">'+(tasks?'Task templates':'Bulk templates · %t')+'</h2>'+(tasks?rows+'<p class="keyhelp">Pick a number to preview. Return confirms.</p>':'<p class="soft">The original shelf keeps its shortcuts.</p><div class="stack"><button class="pick" id="switch"><kbd>Tab</kbd><span><b>Task templates</b><small>Open all three, or press ⌥2 for Week draft.</small></span></button></div>'));
+ if(!tasks)$('#switch').onclick=()=>shelf(true);
+ all('[data-key]').forEach(b=>b.onclick=()=>review(b.dataset.key))
+}
+function openPanel(){origin=$('#panel');shelf(false)}
+all('.chip').forEach(b=>b.onclick=()=>{origin=b;const k=b.dataset.pick;k==='walk'?create(k):review(k)});
+$('#panel').onclick=openPanel;
+$('#theme').onclick=()=>document.documentElement.dataset.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';
+$('#reset').onclick=()=>{last='';Object.assign(state,{day:false,week:false,walk:0,landed:false});$('#route').checked=true;render();say('Reset · checklist open.');focusChip('week')};
+modal.oncancel=e=>{e.preventDefault();close()};
+document.addEventListener('keydown',e=>{
+ if(e.isComposing)return;
+ const b=document.activeElement;
+ let action;
+ if(e.ctrlKey&&e.key.toLowerCase()==='t')action=modal.open?close:openPanel;
+ else if(!modal.open&&e.ctrlKey&&e.key==='Enter'&&b.matches('.chip'))action=()=>b.click();
+ else if(modal.open){
+   if(e.key==='Escape'||e.key==='q'||(e.ctrlKey&&e.key==='['))action=close;
+   else if(page==='bulk'&&e.key==='Tab'&&!e.shiftKey&&b===$('#switch'))action=()=>shelf(true);
+   else if((page==='tasks'||page==='bulk'&&e.altKey)&&/^Digit[123]$/.test(e.code))action=()=>review(['day','week','walk'][Number(e.code.slice(-1))-1]);
+   else if(page==='review'&&e.ctrlKey&&e.key==='Enter')action=()=>{};
+ }
+ if(action){e.preventDefault();if(!e.repeat)action()}
+ else if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault()
+});
+if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark';
+render();focusChip('week');
+</script>
+</body>
+</html>
