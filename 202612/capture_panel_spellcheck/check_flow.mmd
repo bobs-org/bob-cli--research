@@ -1,0 +1,30 @@
+---
+title: "Proposed: how one keystroke gets spell-checked"
+config:
+  flowchart:
+    rankSpacing: 26
+    nodeSpacing: 40
+    wrappingWidth: 240
+---
+flowchart TD
+  KEY["`**You type**<br/>draft changes`"]
+  PARSE["`**bob capture-parse**<br/>adds prose ranges`"]
+  PAINT["`**Paint colors**<br/>keep marks already shown`"]
+  CHECK["`**macOS spell checker**<br/>background, about 1 ms`"]
+  SAME{{"`**Same draft?**`"}}
+  MARK["`**Paint red underlines**<br/>skip the word being typed`"]
+  DROP["`**Drop the result**<br/>next check replaces it`"]
+  FIX["`**Command-;**<br/>pick a fix, or learn the word`"]
+  KEY --> PARSE
+  PARSE -->|"spans"| PAINT
+  PARSE -->|"prose only"| CHECK
+  CHECK --> SAME
+  SAME -->|"Yes"| MARK
+  SAME -->|"No"| DROP
+  MARK -.->|"when you ask"| FIX
+  classDef focus fill:#E8F1FB,stroke:#3B78C2,stroke-width:1.5px,color:#0F2E52
+  classDef decision fill:#FFF7E6,stroke:#C77C02,stroke-width:1.5px,color:#4A3000
+  classDef outcome fill:#E7F5EC,stroke:#2E7D4F,stroke-width:1.5px,color:#123D24
+  class KEY,PARSE,PAINT focus
+  class SAME decision
+  class CHECK,MARK,DROP,FIX outcome
