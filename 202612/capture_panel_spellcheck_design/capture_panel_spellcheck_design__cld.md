@@ -10,7 +10,7 @@ macOS. Let bob say which words to check, and let the app draw the marks. `⌘;` 
 nearest typo. Never autocorrect, and never block Return.
 
 Three findings change the plan from the
-[earlier report](capture_panel_spellcheck/capture_panel_spellcheck.md) on this question:
+[earlier report](../capture_panel_spellcheck/capture_panel_spellcheck.md) on this question:
 
 1. **macOS can already rewrite drafts today.** The editor leaves macOS text replacement
    on. In a test copy of the editor, a 7-character draft became 17 characters. Fix this
